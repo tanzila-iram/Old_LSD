@@ -1,0 +1,18 @@
+<h1>Listing lsd_decisionlifematches</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_decisionlifematch in @lsd_decisionlifematches %>
+  <tr>
+    <td><%= link_to 'Show', lsd_decisionlifematch %></td>
+    <td><%= link_to 'Edit', edit_lsd_decisionlifematch_path(lsd_decisionlifematch) %></td>
+    <td><%= link_to 'Destroy', lsd_decisionlifematch, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_decisionlifematch', new_lsd_decisionlifematch_path %>

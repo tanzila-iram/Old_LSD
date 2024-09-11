@@ -1,0 +1,225 @@
+  <div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Decision_Process.title_decision_process'%></div>
+	  	<div class="nav_buttons">
+			<a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="<%= lsd_decisions_path+"/show/decisionprocess?cb=1" %>"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="<%= @next_url %>"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	  </div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup">
+        	<%=t 'section.Decision_Process.txt_instructions_decision_process' %><br />
+			<div class="helplink">
+				<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+			</div>
+		</div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+      </div>
+      <div class="subtitle_green">
+		<%=link_to "#{t 'section.Decision_Process.title_inbox_decision_profile'}", edit_lsd_decision_path(@decisionId) %>
+	  </div>
+      <div class="note_yellow">
+        <table width="700" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td align="left" valign="top">
+       	    <strong><%=t 'section.Summary_Analytics.lbl_decision_date' %>:</strong>&nbsp;<%= @decisionCreateDate %><br />
+            	<strong><%=t 'section.Decision_Process.txt_inbox_decision_profile_name' %>:</strong>&nbsp;<%= h @lsd_decision.d_name %><br />
+              	<strong><%=t 'section.Decision_Process.txt_inbox_decision_profile_objective' %>:</strong>&nbsp;<%= h @lsd_decision.d_objective %><br /><br />
+				<table border="0" cellspacing="2" cellpadding="0">
+	              <tr>
+				<% if !@lsd_personality.nil? %>
+					<td width="80" align="center" valign="top">
+	            		<img src="/images/icon-small-<%= @lsd_personality.pt_dominanttype %>.gif" class="dominanttype" /><br />
+						<%=t 'section.Personality.txt_inbox_dominant_summary'%>
+						<div id="dom_tt" class="tt_left"><%=@title_domiant%></div>					</td>
+					<td width="14" align="center" valign="top">&nbsp;</td>
+					<td width="80" align="center" valign="top">
+	            		<img src="/images/icon-small-<%= @lsd_personality.pt_alternativetype %>.gif" class="alternativetype" /><br />
+						<%=t 'section.Personality.txt_inbox_alternative_summary'%>
+						<div id="alt_tt" class="tt_right"><%=@title_alternative%></div>					</td>
+				<% end %>
+					<td></td>
+			  		</tr>
+			  	</table>
+			</td>
+            <td width="307" align="center" valign="top"><strong><%=t "section.Decision_Profile.#{@lsd_decision.d_importance}" %></strong>
+              <table width="241" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center" valign="middle"><img src="/images/space_img_01.gif" alt=".." width="2" height="3" /></td>
+                </tr>
+                <tr>
+                  <td width="241" height="39" align="center" valign="middle" background="/images/background-score4.jpg">
+                  	<% if(@lsd_decision.d_importance.to_s == "opt_importance_somewhat_important") %>
+	                  	<img src="/images/medium_red_star.gif" width="40" height="31" />
+						<img src="/images/medium_white_star.gif" width="40" height="31" />
+						<img src="/images/medium_white_star.gif" width="40" height="31" />
+					<% end %>
+					<% if(@lsd_decision.d_importance.to_s == "opt_importance_important") %>
+						<img src="/images/medium_red_star.gif" width="40" height="31" />
+						<img src="/images/medium_red_star.gif" width="40" height="31" />
+						<img src="/images/medium_white_star.gif" width="40" height="31" />
+					<% end %>
+					<% if(@lsd_decision.d_importance.to_s == "opt_importance_very_important") %>
+						<img src="/images/medium_red_star.gif" width="40" height="31" />
+						<img src="/images/medium_red_star.gif" width="40" height="31" />
+						<img src="/images/medium_red_star.gif" width="40" height="31" />
+					<% end %>				  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+      <div class="subtitle_green">
+		<%=link_to "#{t 'section.Decision_Process.title_inbox_selected_tools'}", lsd_decisions_path+'/new/tools' %>
+	  </div>
+      <div class="note_yellow">
+        <table width="700" border="0" cellspacing="0" cellpadding="0">
+          <tr>            
+            <td align="left"><table  border="0" cellspacing="2" cellpadding="0" >
+              <tr>
+            <% if(@lsd_decision.d_selectedtools_text != "")
+				 if(@lsd_decision.d_selectedtools_text == "chk_selectedtools_all")
+			%>
+					<td width="80" align="center" valign="top">
+    	        <img src="/images/icon-chk_selectedtools_myscores.gif" width="72" height="71" /><br />
+						<%=t 'section.Select_Tool.chk_selectedtools_myscore' %></td>
+                    <td width="14" align="center" valign="top">&nbsp;</td>
+                <td width="80" align="center" valign="top"><img src="/images/icon-chk_selectedtools_mylifematch.gif" width="72" height="71" /><%=t 'section.Select_Tool.chk_selectedtools_mylifematch' %></td>
+                <td width="14" align="center" valign="top">&nbsp;</td>
+                <td width="80" align="center" valign="top">
+                  		<img src="/images/icon-chk_selectedtools_mypointsofview.gif" width="72" height="71" />
+						<%=t 'section.Select_Tool.chk_selectedtools_mypointsofview' %></td>
+                <td width="14" align="center" valign="top">&nbsp;</td>
+                <%    else 
+					     @tools = @lsd_decision.d_selectedtools_text.split "," 
+					   	 for tool in @tools								
+			%>
+							<td width="80" align="center" valign="top"><img src="/images/icon-<%= tool %>.gif" width="72" height="71" /><br />
+								<%=t "section.Select_Tool.#{tool}" %>							</td>
+                <td width="14" align="center" valign="top">&nbsp;</td>
+                <% 	 	 	end #if for
+					end #end if check all
+			    else
+			%>
+			&nbsp;
+			<%
+			    end #end if #no tools
+			%>				  
+                </tr>
+
+              </table></td>
+		    <td align="left" valign="top">&nbsp;</td>
+          </tr>
+        </table>
+      </div>
+      <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+      <div class="subtitle_green">
+        <table width="670" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td width="373">
+            	<%=link_to "#{t 'section.Decision_Process.title_inbox_alternatives'}", edit_lsd_decisionalternative_path(@decisionId) %>
+			</td>
+<% if(@hidden_tools["hide_scores"]==0) %>            
+			<td width="297">
+				<%=link_to "#{t 'section.Decision_Process.title_inbox_factors'}", edit_lsd_decisionfactor_path(@decisionId) %>
+			</td> 
+<% end %>
+          </tr>
+        </table>
+      </div>
+      <div class="note_yellow_content3">
+        <table width="720" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td><img src="/images/top-orange9.jpg" width="350" height="9" /></td>     
+			<td><img src="/images/space1.jpg" width="1" height="9" /></td>
+<% if(@hidden_tools["hide_scores"]==0) %>
+            <td><img src="/images/top-orange9.jpg" alt=".." width="350" height="9" /></td> 
+<% end %>
+          </tr>
+          <tr>
+            <td width="350" align="center" bgcolor="#FFFFFF"><table width="320" border="0" align="center" cellpadding="2" cellspacing="4">
+              	<% i=0 
+				   for decisionalternative in @alternatives 
+					  i=i+1
+				%>
+      <tr>
+                        <td width="21" align="center"><img src="/images/icon<%=i%>-small.gif" width="21" height="21" /></td>
+                        <td width="100%" height="22" align="left" class="whitetextbg">&nbsp;<%= decisionalternative.da_name %></td>
+              </tr>					  
+				<% end %>
+
+              </table></td>
+            <td>&nbsp;</td>
+<% if(@hidden_tools["hide_scores"]==0) %>			
+            <td width="350" align="center" bgcolor="#FFFFFF"><table width="320" border="0" align="center" cellpadding="2" cellspacing="4">
+              	<% i=0 
+				   for decisionfactor in @factors 
+					  i=i+1
+				%>
+      <tr>
+                        <td width="21" align="center"><img src="/images/icon<%=i%>-small.gif" width="21" height="21" /></td>
+                        <td width="100%" height="22" align="left" class="whitetextbg">&nbsp;<%= decisionfactor.df_name %></td>
+          </tr>					  
+				<% end %>
+
+              </table>
+            </td>
+<% end %>			  
+          </tr>
+          <tr>
+            <td><img src="/images/down-yellow9.jpg" width="350" height="9" /></td>
+            <td><img src="/images/space1.jpg" width="1" height="9" /></td>
+<% if(@hidden_tools["hide_scores"]==0) %>
+            <td><img src="/images/down-yellow9.jpg" width="350" height="9" /></td>
+<% end %>
+          </tr>
+        </table>
+      </div>
+      <div class="space"></div>
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="<%= lsd_decisions_path+"/show/decisionprocess?cb=1" %>"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="<%= @next_url %>"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t "section.#{@next_section}" %> -->
+		</div>
+  </div>
+</div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.whitetextbg').corners();
+		$('#endcontent_yellow').corners("bottom 9px");
+
+		$('.dominanttype, .alternativetype').hover(function() {
+			toggle_tip(this, 'show');
+		},
+		function() {
+			toggle_tip(this, 'hide');
+		});
+	});
+	function toggle_tip(cont, action) {
+		//alert($(cont).attr('id') +' - '+ action);
+		if($(cont).is('.dominanttype'))
+			thetip = $('#dom_tt');
+		else
+			thetip = $('#alt_tt');
+		if(action == 'show') {
+			offset = $(cont).offset();
+			thetop = offset['top']+100;
+			left = offset.left - 10;
+			thetip.css({top: thetop, left: left}).fadeIn('slow');
+		} else
+			thetip.fadeOut();
+	}
+</script>
+
+<% if @resetScoreFactors ==1 %>
+  <div class="errorExplanation" id="errorExplanation"><h2><%=t 'section.Factors.title_alert_update_message'%></h2><p><%=t 'section.Factors.txt_alert_update_message'%></p></div>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('#errorExplanation').jqmShow();
+	});
+  </script>
+  <% end %>

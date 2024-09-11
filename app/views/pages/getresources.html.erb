@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta id="viewport" name="viewport" content="width=320; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;" />
+</head>
+<body>
+
+<%  cont = 0
+    if !@checklist_resources.nil? 	  
+%>
+	<ul style="margin:0px;padding:0px">			   
+	<% for resource in @checklist_resources do 
+		cont+=1		
+	%>
+		<li style="list-style-type: none;">
+		  	<%= link_to (resource.name.to_s == "foo" ? resource.resource : resource.name), "http://#{resource.resource}" %>
+			<% if resource.sponsor==1 %>
+				<img src="/images/small_white_star.gif" alt="sponsor" width="16" height="17" class="with_tooltip" title="|<%=(t 'pages.Resources.txt_sponsor')%>"  />
+			<% end %>
+		</li>
+	<% end %>    
+<% end %>	
+<% if !@checklist_commissions.nil? %>	
+    <% for commresource in @checklist_commissions do 
+		cont+=1	
+	%>
+			<li style="list-style-type: none;">
+				<div class="">
+				<%= commresource.resource.gsub('target="_blank"', "") %>
+				</div>
+			</li>
+	<% end %>
+	</ul>
+<% end %>
+
+<% if cont ==0 %>
+<script type="text/javascript">
+  window.location.href="noresourcesfound://x";
+</script>
+<% end %>
+
+</body>
+</html>

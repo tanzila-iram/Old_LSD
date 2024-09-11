@@ -1,0 +1,337 @@
+<script type="text/javascript">
+	var pair = 2;
+	var nalts = new Array();
+	var nchecks = new Array();
+	var curvalue = "";
+</script>
+
+<%= link_to "removedecision", lsd_decisions_path+"/#{@decisionId}", :method => :delete, "style"=>"display:none", :id=>"removeform" %>
+
+<% form_for(@lsd_decisionfactor) do |f| %>
+<%= hidden_field_tag :comeback, "0" %>
+<%= hidden_field_tag :totalfactors, "5" %>
+  <div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Factors.title_factors' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%= edit_lsd_decisionalternative_path(@decisionId) %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#totalfactors').val(nchecks.length+nalts.length);$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#totalfactors').val(nchecks.length+nalts.length);$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup">
+        	<%=t 'section.Factors.txt_instructions_factors' %><br />
+			<div class="helplink">
+			<% if(!@help_factors.nil? && @help_factors.size>0) %>
+				<%=link_to (t 'section.Factors.txt_instructions_factors_link_to_factors'), "#helplist", :onclick=>"$('#factorshelp').show();helplist_display=1;" %>
+				&nbsp;&nbsp;&nbsp;
+			<% end %>
+				<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+			</div>			
+        </div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+          <div class="space_6"></div>
+      </div>
+      <div class="space_12"></div> 
+      <div class="note_yellow">
+        <table border="0" align="center" cellpadding="0" cellspacing="11">
+          <tr>
+          	<td align="center"></td>
+            <td width="448" height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+            	<%= f.text_field :df_name, 'value' => "", 'class'=>"textfield_1", 'id'=>'factor_1', 'maxlength'=>"80" %>
+			  <input type="hidden" name="factor_list_1" id="factor_list_1" value="0" />
+			</td>
+          </tr>
+          <tr>
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor2" type="text" class="textfield_1" id="factor_2" maxlength="80" />
+				<input type="hidden" name="factor_list_2" id="factor_list_2" value="0" />
+			</td>
+          </tr>
+          <tr>
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor3" type="text" class="textfield_1" id="factor_3" maxlength="80" />
+				<input type="hidden" name="factor_list_3" id="factor_list_3" value="0" />
+			</td>
+          </tr>
+          <tr>
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor4" type="text" class="textfield_1" id="factor_4" maxlength="80" />
+				<input type="hidden" name="factor_list_4" id="factor_list_4" value="0" />
+			</td>
+          </tr>		  
+          <tr>
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor5" type="text" class="textfield_1" id="factor_5" maxlength="80" />
+				<input type="hidden" name="factor_list_5" id="factor_list_5" value="0" />
+			</td>
+          </tr>		  
+		  <tr class="pair_2" style="display: none">
+          	<td align="center"></td>
+            <td width="448" height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor6" type="text" class="textfield_1" id="factor_6" maxlength="80" />
+				<input type="hidden" name="factor_list_6" id="factor_list_6" value="0" />
+			</td>
+          </tr>
+          <tr class="pair_2" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor7" type="text" class="textfield_1" id="factor_7" maxlength="80" />
+				<input type="hidden" name="factor_list_7" id="factor_list_7" value="0" />
+			</td>
+          </tr>
+          <tr class="pair_3" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor8" type="text" class="textfield_1" id="factor_8" maxlength="80" />
+				<input type="hidden" name="factor_list_8" id="factor_list_8" value="0" />
+			</td>
+          </tr>	    		
+          <tr class="pair_3" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor9" type="text" class="textfield_1" id="factor_9" maxlength="80" />
+				<input type="hidden" name="factor_list_9" id="factor_list_9" value="0" />
+			</td>
+          </tr>
+          <tr class="pair_4" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor10" type="text" class="textfield_1" id="factor_10" maxlength="80" />
+				<input type="hidden" name="factor_list_10" id="factor_list_10" value="0" />
+			</td>
+          </tr>
+		  <tr class="pair_4" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor11" type="text" class="textfield_1" id="factor_11" maxlength="80" />
+				<input type="hidden" name="factor_list_11" id="factor_list_11" value="0" />
+			</td>
+          </tr>		
+          <tr class="pair_5" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor12" type="text" class="textfield_1" id="factor_12" maxlength="80" />
+				<input type="hidden" name="factor_list_12" id="factor_list_12" value="0" />
+			</td>
+          </tr>		  
+          <tr class="pair_5" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor13" type="text" class="textfield_1" id="factor_13" maxlength="80" />
+				<input type="hidden" name="factor_list_13" id="factor_list_13" value="0" />
+			</td>
+          </tr>
+		  <tr class="pair_6" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor14" type="text" class="textfield_1" id="factor_14" maxlength="80" />
+				<input type="hidden" name="factor_list_14" id="factor_list_14" value="0" />
+			</td>
+          </tr>
+		  <tr class="pair_6" style="display: none">
+          	<td align="center"></td>
+            <td height="32" align="center" valign="middle" background="/images/background-factors.jpg">
+       	    <input name="factor15" type="text" class="textfield_1" id="factor_15" maxlength="80" />
+				<input type="hidden" name="factor_list_15" id="factor_list_15" value="0" />
+			</td>
+          </tr>
+	      <tr>
+	      	<td align="center">&nbsp;</td>
+            <td height="30" align="right"><input type="button" id="btn_addmore" name="button" class="button_yellow2" value="<%=t 'section.Factors.btn_add_more' %>" onclick="jQuery('.pair_'+pair).show(); $('#totalfactors').val(pair); pair++; if(pair==7)$(this).hide();" /></td>
+          </tr>
+  <% if(!@help_factors.nil? && @help_factors.size>0) %>
+          <tr>
+		  	<td align="center" width="30">&nbsp;</td>
+            <td height="69" width="448" align="center" background="/images/background_define_your_factor.jpg">
+       		 <div class="space-padding1"> <%=t 'section.Factors.hlp_checklist' %></div>
+   		      <input type="button" name="button2" class="button_yellow3b" value="<%=t 'section.Factors.btn_consider_this' %>" id="showfactorshelp" />
+			</td>
+          </tr>
+          <tr>
+		  	<td align="center" width="30">&nbsp;</td>
+                       <td>
+       		  <div id="factorshelp" style="display:none">
+			     <div class="note_yellow6_alternatives">
+				   <table width="428" border="0" cellspacing="0" cellpadding="0">
+				   <tr>
+		             <td align="center">&nbsp;</td>
+		             <td height="20" align="left">
+                                <% topIds = Array.new %>
+		            	<ul class="ui-accordion-container" id="helplist">
+                                  <% if !@topFactors.empty? %>
+                                      <li>
+                                        <a href="#"><%=t 'section.Factors.txt_lnk_topfactors' %></a>
+                                        <div>
+                                          <%  for topfactor in @topFactors do
+                                                topIds << topfactor.id
+                                          %>
+                                          <label><input type="checkbox" value="<%="#{topfactor.id}_&&_#{topfactor.df_name}"%>" id="check_alt_<%="#{topfactor.id}"%>" class="checkalternative" /><%=topfactor.df_name%></label>
+                                          <% end %>
+                                        </div>
+                                      </li>
+                                  <% end %>
+							<% for i in 0 .. @checklistcategories.size-1 do %>
+                                                        <% if @factorsIdHash[@checklistcategories[i]] != "" and @factorsNameHash[@checklistcategories[i]] != "" %>
+							<li><a href="#"><%=@categorynamesHash[@checklistcategories[i]]%></a><div>
+							<%
+								factorsIdHash_array = @factorsIdHash[@checklistcategories[i]].split ";"
+								factorsNameHash_array = @factorsNameHash[@checklistcategories[i]].split "_&&_"
+							%>
+                                                        <% end %>
+                                                        
+							<% for j in 1 .. factorsIdHash_array.size-1 do %>
+								<% if !topIds.include?(factorsIdHash_array[j].to_i) %>
+								<label><input type="checkbox" value="<%="#{factorsIdHash_array[j]}_&&_#{factorsNameHash_array[j]}"%>" id="check_alt_<%="#{factorsIdHash_array[j]}"%>" class="checkalternative" /><%=factorsNameHash_array[j]%></label>
+								<% end %>
+							<% end %>
+								</div></li>
+						<% end %>
+						</ul>
+		             </td>
+		          </tr>
+				  </table>
+				</div>
+				<div class="endcontent_yellow_alternatives"></div>
+
+  	  		</div>
+			</td>
+          </tr>
+		</table>
+	  </div>
+      <div class="note_inf_yellow"></div>
+      <div class="space_12"></div> 	  
+	  
+  <% else %>        
+  </table>
+	  </div>	 	  
+  <% end #end factors help list %>
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%= edit_lsd_decisionalternative_path(@decisionId) %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#totalfactors').val(nchecks.length+nalts.length);$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#totalfactors').val(nchecks.length+nalts.length);$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Factors.title_factors_importance' %> -->
+		</div>
+    </div>
+  </div>
+<% end %>
+
+<script type="text/javascript">
+	var helplist_display = 0;
+	$(document).ready(function() {
+		$('#helplist').accordion({autoHeight: false});
+		$('.textfield_1').focus(function() {
+			curvalue = this.value;
+		}).blur(function() {
+			oldvalue = curvalue; // due to possible delay in execution vs. curvalue new val
+			if (this.value != oldvalue) {
+				if (this.value != '') {
+					soptions = $('#helplist input:checkbox');
+					found = false;
+					for (i = 0; i < soptions.length; i++) {
+						option = soptions[i].value.split('_');
+						if (this.value.toLowerCase() == option[2].toLowerCase()) {
+							$("#helplist :checkbox[value='"+ soptions[i].value +"']").attr('checked', 'checked');
+							$('#factor_list_' + $(this).attr('id').split('_')[1]).val(option[0]);
+							nchecks.push(option[2]);
+							found = true;
+							break;
+						}
+					}
+					if (!found) {
+						salts = $(".textfield_1");
+						for (i = 0; i < salts.length; i++) {
+							if (!$(salts[i]).is('#' + $(this).attr('id'))) {
+								if (this.value.toLowerCase() == salts[i].value.toLowerCase()) {
+									alert("<%=t 'Alerts.txt_item_already_in_list' %>");
+									this.value = oldvalue;
+									found = true;
+									return;
+								}
+							}
+						}
+						
+						if (!found) {
+							index = $.inArray(oldvalue, nalts);
+							if (index != -1) 
+								nalts.splice(index, 1);
+							nalts.push(this.value);
+							$('#factor_list_' + $(this).attr('id').split('_')[1]).val(0);
+						}
+					}
+				} 
+				if (oldvalue != '') {
+					index = $.inArray(oldvalue, nalts);
+					if (index != -1) 
+						nalts.splice(index, 1);
+					else {
+						soptions = $("#helplist :checked");
+						found = false;
+						for (i = 0; i < soptions.length; i++) {
+							if (oldvalue.toLowerCase() == soptions[i].value.toLowerCase().split('_')[2]) {
+								$("#helplist :checkbox[value='"+ soptions[i].value +"']").removeAttr('checked');
+								if(this.value == '')
+									$('#factor_list_' + $(this).attr('id').split('_')[1]).val('');
+								nchecks.splice($.inArray(soptions[i].value, nchecks), 1);
+								break;
+							}
+						}
+					}
+				}
+			}
+		});
+
+		$('#helplist input:checkbox').click(function() {
+			option = this.value.split('_');
+			if(this.checked == true) {
+				if(nchecks.length + nalts.length == 15) {
+					alert("<%=t 'Alerts.txt_max_15_options' %>");
+					this.checked = false;
+				} else {
+					nchecks.push(option[2]);
+					if(Math.ceil((nchecks.length+nalts.length-3) / 2) >= pair) {
+						limit = Math.ceil((nchecks.length+nalts.length-3) / 2);
+						for(pair=2; pair<=limit; pair++) {
+							$('.pair_'+pair).show();
+						}
+						if(pair==7) $('#btn_addmore').hide();
+					}
+					tfield = $(".textfield_1[value='']").eq(0);
+					tfield.val(option[2]);
+					$('#factor_list_'+tfield.attr('id').split('_')[1]).val(option[0]);
+					$("#helplist :checkbox[value='"+this.value+"']").attr('checked','checked'); // check all the same checkboxes
+				}
+			} else {
+				nchecks.splice($.inArray(option[2], nchecks), 1);
+				salts = $(".textfield_1");
+				for(i=0; i<salts.length; i++ ) {
+					if (option[2].toLowerCase() == salts[i].value.toLowerCase()) {
+						salts[i].value = "";
+						$('#factor_list_'+$(salts[i]).attr('id').split('_')[1]).val('');
+						break;
+					}
+				}
+				$("#helplist :checkbox[value='"+this.value+"']").removeAttr('checked'); // uncheck all the same checkboxes
+			}
+		});
+		
+		$('#showfactorshelp').click(function() {
+			if (helplist_display == 0) {
+				$('#factorshelp').show();
+				helplist_display = 1;
+			}
+			else {
+				$('#factorshelp').hide();
+				helplist_display = 0;
+			}
+		});				
+		
+		$('#endcontent_yellow').corners("bottom 9px");
+
+                $('#factor_1').focus();
+	});
+</script>

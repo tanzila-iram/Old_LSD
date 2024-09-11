@@ -1,0 +1,165 @@
+<%= javascript_tag "var AUTH_TOKEN = #{form_authenticity_token.inspect};" if protect_against_forgery? %>
+
+<div id="content_home_left">
+  <div id="content_gray">
+    <table width="690" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+          <td></td>
+        </tr>
+    </table>
+  </div>
+
+  <div id="content_green">
+    <div id="upcontent_green"></div>
+    <div class="space"></div>
+
+    <div class="note_green">
+        <table width="690" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td colspan="3" align="center" valign="middle" class="line-table-border-dotted"><img src="/images/<%=@images_lang%>/img_gotsomething.gif" alt="" />
+            <table width="690" border="0" cellpadding="5">
+              <tr>
+                <td  class="buttons_features" align="center">
+                    <%= t 'pages.Forums.txt_subtitle' %>
+                </td>
+              </tr>
+              <tr>
+                <td align="center">
+                    <%=t 'pages.Forums.txt_change_comments_language'%>&nbsp;
+                    <% for locale in @other_locales do %>
+                            <a href="?lang=<%=locale%>">&nbsp;<%=t "topbar.#{locale}"%></a>  &nbsp;
+                    <% end %>
+                </td>
+              </tr>
+            </table>
+          </tr>
+        </table>
+		<br/>
+        <div id="content_foro">
+          <!-- section forum form -->
+          <div id="content_foro_form" align="center">
+              <table>
+                <tr>
+                  <td align="center" valign="middle">
+                    <% form_tag "", :id=>"comment_form", :method=> :post do %>
+                    <table border="0" align="left" cellpadding="2" cellspacing="0">
+                      <% if session[:user_login].nil? %>
+                      <tr>
+                        <td>
+                          <table>
+                            <tr><td style="width: 96px; text-align: left;"><%= t 'section.Personal_information.lbl_publicname' %>:</td><td><input id="lsd_simoncomments_sc_publicname" name="lsd_simoncomments[sc_publicname]" /></td></tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <% end %>
+                      <tr>
+                        <td colspan="2" align="center">
+                          <% if !session[:user_login].nil? %>
+                          <input id="lsd_simoncomments_sc_publicname" name="lsd_simoncomments[sc_publicname]" value="<%= session[:user_publicname].nil? ? session[:user_login] : session[:user_publicname] %>" type="hidden" />
+                          <% end %>
+                          <input id="lsd_simoncomments_lsd_users_id" name="lsd_simoncomments[lsd_users_id]" value="<%= !session[:user_id].nil? ? session[:user_id] : 0 %>" type="hidden" />
+                          <textarea id="lsd_simoncomments_sc_message" name="lsd_simoncomments[sc_message]" cols="40" rows="2"></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" align="center">
+                          <input type="button" name="button2" class="button_green_add_comment" value="<%=t 'section.Summary_Analytics.btn_add_comment' %>" onclick="validate_submit();" />
+                        </td>
+                      </tr>
+                    </table>
+                    <% end %>
+                  </td>
+                </tr>
+              </table>
+              <!-- div del formulario para enviar comentarios a las decisiones -->
+              <div id="addcomment_2" style="display:none;">
+              </div>
+              <!-- end -->
+          </div>
+          <!-- section for forum messages -->
+          <div id="content_foro_messages">
+            <% if @comments %>
+              
+                    <div id="last_insert_comment"></div>
+                    <table align="left" width="690">
+                      <% for comment in @lsd_simoncomments do %>
+                        <% if comment.state.to_s == "active" %>
+                        <tr>
+                          <td><%= "<img src=\"/images/simon1.gif\">" if comment.sc_ownersimon.to_i == 1 %>
+                          <strong>
+                          <%= comment.sc_publicname %></strong><br /><!--<%#= comment.dc_owner.to_i == 1 ? "&nbsp;(#{t 'section.Summary_Analytics.txt_comment_owner'})" : "&nbsp;" %></strong><br />-->
+                            <small><%= comment.sc_creationdate.to_s[0, 10] %></small></td>
+                          <% if session[:user_id].to_i == 10 %>
+                          <td width="135" align="right">
+                            <div id="link_deletecommentforum_<%= comment.id %>"><%= link_to t('section.Summary_Analytics.lnk_delete_comment'), {:controller => "lsd_simoncomments", :action => "destroy", :id => comment.id}, {:confirm => t('section.Summary_Analytics.txt_confirm_delete')} %></div>
+                          </td>
+                          <% end %>
+                        </tr>
+                        <tr>
+                          <td class="table_comments" <%= "colspan=\"2\"" if session[:user_id].to_i == 10 %>><%= comment.sc_message %></td>
+                        </tr>
+                        <% end %>
+                      <% end %>
+                    </table>                   
+            <%  else %>
+              <table>
+                <tr>
+                  <td align="left">
+                    <strong><div id="subtitle">&nbsp;</div></strong>
+                  </td>
+                </tr>
+              </table>
+              <div id="last_insert_comment"></div>
+              <table id="withoutcomment" align="center" >
+                <tr>
+                  <td align="center" valign="top"><%=t 'section.Summary_Analytics.txt_no_comments' %></td>
+                </tr>
+              </table>
+            <%  end %>
+          </div>
+        </div>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+    <div id="endcontent_green"><img src="/images/foot-green.gif" alt=".." /></div>
+  </div>
+</div>
+
+
+
+<script  type="text/javascript">
+//<!--
+  $(document).ready(function() {
+    $('#register_for_comments').click(function(){
+      location.href="<%= url_for :controller => 'lsd_users', :action => 'new' %>";
+    });
+  });
+
+  function validate_submit() {
+    twords = $('#lsd_simoncomments_sc_message').val().split(' ');
+    if(twords.length > 1 && $("#lsd_simoncomments_sc_publicname").val() != ""){
+        var sc_publicname = $("#lsd_simoncomments_sc_publicname").val();
+        var sc_user_id = $("#lsd_simoncomments_lsd_users_id").val();
+        var sc_mess = $("#lsd_simoncomments_sc_message").val();
+        var varpost = 'lsd_simoncomments[sc_publicname]='+sc_publicname+'&lsd_simoncomments[lsd_users_id]='+sc_user_id+'&lsd_simoncomments[sc_message]='+sc_mess+'&authenticity_token='+encodeURIComponent(AUTH_TOKEN)+''
+
+        $.ajax({
+            type: "POST",
+            url: "<%= url_for(:action => 'create', :controller => 'lsd_simoncomments') %>",
+            async:true,
+            data: varpost,
+            success: function(datos){
+                if (datos == 'error')
+                  alert('Your information can\'t be send');
+                else
+                  $('#last_insert_comment').prepend(datos);
+                $("#lsd_simoncomments_sc_message").val('');
+                $("#withoutcomment").hide();
+            }
+        });
+    }
+    else
+        alert(<%=(!session[:user_id].nil? ? "'"+(t "section.Summary_Analytics.txt_comment_null")+"'" : "'"+(t "section.Summary_Analytics.txt_comment_null_public")+"'") %>);
+    return false;
+  }
+//-->
+</script>

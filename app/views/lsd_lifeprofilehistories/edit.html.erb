@@ -1,0 +1,12 @@
+<h1>Editing lsd_lifeprofilehistory</h1>
+
+<% form_for(@lsd_lifeprofilehistory) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.submit "Update" %>
+  </p>
+<% end %>
+
+<%= link_to 'Show', @lsd_lifeprofilehistory %> |
+<%= link_to 'Back', lsd_lifeprofilehistories_path %>

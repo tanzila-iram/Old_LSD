@@ -1,0 +1,30 @@
+<div id="content_home_left">
+  <div id="content_green">
+    <div id="upcontent_green"><%=t 'Breadcrumbs.page_othersimonities' %></div>
+	
+    <div class="subtitle_green"></div>
+    <div class="note_green">
+    	<table class="table_text_simonites_opinion" width="660" border="0" align="center" cellpadding="0" cellspacing="0">
+			<% for testimonial in @lsd_testimonials do %>
+<tr>
+	          <td class="opinion_others_border"><br />
+	            <table width="660" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td><%=testimonial.t_testimonial%></td>
+                </tr>
+              </table>
+	            <table  width="660" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td height="20" align="right" valign="bottom"><%=testimonial.t_author%></td>
+                  </tr>
+                </table>
+       	        <br /></td>
+          </tr>
+			<% end %>
+      </table>
+    </div>    
+    <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+    <div id="endcontent_green"><img src="/images/foot-green.gif" alt=".." /></div>
+  </div>
+
+</div>

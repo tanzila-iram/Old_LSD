@@ -1,0 +1,2 @@
+module LsdFavoriteactivitiesHelper
+end

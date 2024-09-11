@@ -1,0 +1,247 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let Simon Decide</title>
+<%= stylesheet_link_tag 'style' %>
+<%= javascript_include_tag '/javascripts/jquery.js' %>
+<%= javascript_include_tag '/javascripts/jquery.dimensions.js' %>
+<%= javascript_include_tag '/javascripts/jquery.validate.js' %>
+<%= javascript_include_tag '/javascripts/jquery.checkimg.js' %>
+<%= javascript_include_tag '/javascripts/jquery.corners.js' %>
+<%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
+
+<!-- js for fbconnect -->
+<script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
+<%= javascript_include_tag '/javascripts/lsd_functions-fbconnect.js' %>
+<!-- end fbconnect -->
+
+<script type="text/javascript">
+//<!--
+$(document).ready(function() {
+	//for validating fields
+	$("#<%=@jQuery%>").validate();
+	$('#simon_tooltip').show();
+});
+//-->
+</script>
+</head>
+<body>
+<div id="head">
+	  <div id="language">
+		<table border="0" align="right" cellspacing="0" cellpadding="0">
+  		<tr>
+               <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
+               <td class="social_links"><a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
+               <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
+               <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
+               <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
+               <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
+    	 <td>
+    	<% other_locales = LOCALES_AVAILABLE.clone()
+		   other_locales.delete("#{session[:locale]}")
+			form_tag "", :id=>"change_language", :method=>:get do %>
+		<%= hidden_field_tag :locale %>
+		  	<% 	for locale in other_locales do %>		
+				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
+			<% 	end #for
+			  end #end form locale %>
+		 </td>
+         <td><span class="line-header">|</span>&nbsp;&nbsp;
+        	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
+			<span class="line-header">|</span>
+	        <a href="<%= lsd_lifeprofiles_path+"/show" %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
+		 </td>
+         <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
+				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
+			<% end #end form %>	  
+		</td>
+  	  </tr>
+	 </table>		
+    </div>	
+  	<div id="simon"><img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" /></div>
+  	<div id="header_left">
+		<div id="logo"><a href="/"><img src="/images/logo-let-simon-decide_<%=I18n.locale%>.gif" alt="let simon decide decision making" width="361" height="62" border="0" /></a></div>
+		<img src="/images/exclamation_mark.gif" id="excmark" alt="<%=t 'topbar.simon_tip_exclamation'%>" onclick="toggle_simon_tooltip();" />
+		<div id="simon_tooltip"><div><%=t "section.SimonBubble.#{@simonBubbleSays}"%></div></div>
+	</div>
+</div>
+<div id="menuorange"><img src="/images/border_mydecisions_01.gif" alt="<%=t 'topbar.my_decisions'%>" /><%= link_to "#{t 'topbar.my_decisions'}", lsd_decisions_path %><img src="/images/border_mydecisions_02.gif" alt=".." />
+	<div id="headcontent"><%=t 'section.decision_name' %>: <%= @decisionName %></div>
+</div>
+<div id="submenucontent">
+	<a href="/"><%=t 'Breadcrumbs.home'%></a> <img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.my_decisions'}", lsd_decisions_path %><img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+    <%=link_to "#{t 'Breadcrumbs.decision_profile'}", edit_lsd_decision_path(session[:user_decision]) %> <img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+    <%=link_to "#{t 'Breadcrumbs.decision_tools'}", lsd_decisions_path+"/new/tools" %> <img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.decision_alternatives'}", "#" %> 
+<% if(@hidden_tools["hide_scores"]==0) %>
+	<img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.decision_factors'}", @decision_scorefactors %> 
+<% end %>
+<% if(@hidden_tools["hide_scores"]==0) %>
+	<img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.decision_scorefactors'}", @decision_scorefactors %>
+<% end %>
+	<img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.decision_lifematch'}", "#" %>
+</div>
+<div id="content_internal">
+    <div id="menu_left">
+    <p class="title_menuleft"><%=t 'section.where_you_are' %></p>
+    <div class="main_menu">
+      <ul>
+		<li><a href="<%=edit_lsd_decision_path(@decisionId) %>" class="lititle"><%=t 'section.Decision_Profile.lnk_decision_profile_menu' %></a></li>
+        <li><a href="<%=lsd_decisions_path+'/new/tools'%>" class="lititle"><%=t 'section.Select_Tool.lnk_select_tools_menu' %></a></li>
+        <li><a href="<%=edit_lsd_decisionalternative_path(@decisionId)%>" class="lititle"><%=t 'section.Alternatives.lnk_alternatives_menu' %></a></li>
+<% if(@hidden_tools["hide_scores"]==0 && session[:user_decisionNavigation][3]==1) %> 
+		<li><a href="<%=edit_lsd_decisionfactor_path(@decisionId)%>" class="lititle"><%=t 'section.Factors.lnk_factors_menu' %></a></li> 
+		<li><a href="<%=lsd_decisionfactors_path+'/new/importance'%>"><%=t 'section.Score_Factors.lnk_score_factors_importance_menu' %></a></li>
+<% end %>
+      </ul>
+    </div>
+<% if(@hidden_tools["hide_scores"]==0) %>
+    <div class="main_menu">
+      <ul>
+        <li class="lititle"><%=t 'section.Score_Factors.lnk_score_factors_menuMain'%></li>
+		<li><a href="<%=new_lsd_decisionscorefactor_path%>"><%=t 'section.Score_Factors.title_score_factors' %></a></li>
+      </ul>
+    </div>
+<% end %>
+    <div id="note_menu">
+      <ul>
+        <li class="lisubtitle"><%=t 'section.Select_Tool.lnk_life_match_menu'%></li>
+        <li class="limenutitle"><a href="<%=new_lsd_decisionmatchgoal_path%>"><%=t 'section.Match_Goals.lnk_match_goals_menu' %></a></li>
+        <li class="limenutitle"><a href="<%=new_lsd_decisionmatchsituation_path%>"><%=t 'section.Match_Situations.lnk_match_situations_menu' %></a></li>
+        <li class="limenutitle"><a href="<%=edit_lsd_decisionmatchpersonality_path(session[:user_decision])%>"><%=t 'section.Match_Personality.lnk_match_personality_menu' %></a></li>
+        <li class="liselected2"><a href="#"><%=t 'section.Match_Activities.lnk_match_activities_menu' %></a></li>	
+      </ul>
+    </div>
+<% if(@hidden_tools["hide_pointofview"]==0 && session[:user_decisionNavigation][10]==1 && session[:user_decisionNewTools][0]==0 && session[:user_decisionNewTools][1]==0) %>	
+    <div class="main_menu">
+      <ul>
+        <li><a href="<%=edit_lsd_decisionpointofview_path(session[:user_decision])%>" class="lititle">
+		<%=t 'section.Match_Points_of_View.lnk_pointsofview_menu'%></a> </li>
+      </ul>
+    </div>
+<% end %>	
+<% if session[:user_decisionNavigation][11]==1 && session[:user_decisionNewTools][0]==0 && session[:user_decisionNewTools][1]==0  && session[:user_decisionNewTools][2]==0 %>  
+    <div class="main_menu">
+      <ul>
+        <li><a href="<%=(session[:factorflag]==0)? lsd_decisions_path+'/show/simonsays' : '#'%>" <%=(@selected_simon_says.nil?)? 'class="lititle"':'' %>>
+        	<%=t 'section.Decision_Processing.title_simon_says'%></a></li>
+      </ul>
+    </div>
+<% end %>
+<% if session[:user_decisionNavigation][12]==1 && session[:user_decisionNewTools][0]==0 && session[:user_decisionNewTools][1]==0  && session[:user_decisionNewTools][2]==0  %>	
+	<div class="main_menu">
+      <ul>
+        <li><a href="<%=(session[:factorflag]==0)? lsd_decisions_path+'/show/decisionsummary' : '#'%>" <%=(@selected_summary_analytics.nil?)? 'class="lititle"':'' %>>
+			<%=t 'section.Summary_Analytics.title_summary'%></a>
+		</li>
+      </ul>
+    </div>
+<% end %>
+    <div><img src="/images/left-menu-inf.jpg" alt=".." width="170" height="25" /></div>
+  </div>
+
+<%= yield  %>
+
+</div>
+<div id="footer">
+      <div id="footer_menu">
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.about' %></li>
+        <li><%= link_to "#{t 'pages.Promise.title_promise'}", :action => 'promise' %></li>
+        <li><%= link_to "#{t 'topbar.features'}", :action => 'features' %></li>
+        <li><%= link_to "#{t 'topbar.check_lists'}", :action => 'checklists', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.resources'}", :action => 'resources' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.community' %></li>
+        <li><%= link_to "#{t 'topbar.help_others'}", :action => 'helpothers', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.forum'}", (t 'Emailer.simonURL') + "blog" %></li>
+        <li><%= link_to "#{t 'topbar.poll'}", { :controller => "pages", :action => "simonspoll"} %></li>
+        <li><%= link_to "#{t 'topbar.testimonials'}", :action => 'othersimonities', :controller => 'pages' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.connect' %></li>
+        <li><a href="http://www.facebook.com/LetSimonDecide" target="_new">Facebook</a></li>
+        <li><a href="http://twitter.com/LetSimonDecide" target="_new">Twitter</a></li>
+        <li><a href="http://itunes.apple.com/app/let-simon-decide/id356263563?mt=8" target="_new">iPhone App</a></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.rules'%></li>
+        <li><%= link_to "#{t 'pages.Rules.title_rules'}", :action => 'simonrules' %></li>
+        <li><%= link_to "#{t 'pages.Privacy.title_privacy_policy'}", :action => 'privacy' %></li>
+        <li><%= link_to "#{t 'pages.Terms.title_terms_of_use'}", :action => 'terms' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.team' %></li>
+        <li><%= link_to "#{t 'pages.About.title_about'}", :action => 'about' %></li>
+        <li><%= link_to "#{t 'pages.ContactUs.title_contact_us'}", :action => 'contactus' %></li>
+        <li><%= link_to "#{t 'topbar.press'}", :action => 'press', :controller => 'pages' %></li>
+      </ul>
+    </div>
+    <div id="footertext_trademark"><%=t 'bottombar.copy_right' %> <%=t 'bottombar.trademark' %></div>
+    <div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
+</div>
+
+<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
+
+<div id="helpdialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%= t 'Helpdialog.help' %></h3></div>
+	<div class="jqmnContent"><p></p></div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<div id="generic_email" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'bottombar.title_generic_email'%></h3></div>
+	<div class="jqmnContent">
+		<p>
+			<%  form_tag "/lsd_emailer/genericemail/new", :id=>"new_lsd_generic_email", :class=>"new_lsd_generic_email", :action=>"genericemail", :method=> :post do %>
+			<input type="hidden" id="fk_fld" />   	
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>
+				  <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />					
+					<%=t 'Emailer.txt_lbl_send_email_subject_form'%><%=session[:user_publicname]+ " "+(t "bottombar.txt_generic_email_subject")%><br />
+				  </td>
+		        </tr>
+				<tr>
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_to'%><br />
+		          	<input name="email[to]" type="text" id="gemail_to" class="emailto" value="" style="width: 211px; font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
+				  </td>
+		        </tr>		        
+		          <td colspan="2" align="left">		          	
+				    <%=t 'Emailer.txt_lbl_send_email_message'%><br />
+		          	<textarea name="email[msg]" id="gemail_msg" class="emailmsg" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"></textarea>
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input id="btn_gemail" type="button" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" onclick="sendgEmail('<%='/lsd_emailer/sendgemail/new'%>', '<%=t 'Alerts.txt_min_1_recipient'%>', '<%=t 'Alerts.txt_provide_valid_emails'%>', '<%=t 'bottombar.txt_msg_email_ok'%>' )" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+		</p>	
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+	try {
+	 var pageTracker = _gat._getTracker("UA-3020179-5");
+	 pageTracker._trackPageview();
+	}
+	catch(err) {}
+</script>
+</body>
+</html>

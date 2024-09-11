@@ -1,0 +1,318 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let Simon Decide</title>
+<%= stylesheet_link_tag 'style' %>
+<%= javascript_include_tag '/javascripts/jquery.js' %>
+<%= javascript_include_tag '/javascripts/jquery.dimensions.js' %>
+<%= javascript_include_tag '/javascripts/jquery.validate.js' %>
+<%= javascript_include_tag '/javascripts/jquery.corners.js' %>
+<%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag '/javascripts/jquery.ui.js' %>
+<%= javascript_include_tag '/javascripts/jquery.ui.datepicker.js' %>
+<% if (session[:locale] == 'es-MX') %>
+<%= javascript_include_tag '/javascripts/jquery.ui.datepicker-es.js' %>
+<% end %>
+<%= javascript_include_tag '/javascripts/jquery.cluetip.js' %>
+<%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
+
+<!-- js for fbconnect -->
+<script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
+<%= javascript_include_tag '/javascripts/lsd_functions-fbconnect.js' %>
+<!-- end fbconnect -->
+
+<script type="text/javascript">
+	var showofn = true;
+	var validcode = 0;
+</script>
+<script type="text/javascript">
+//<!--
+$(document).ready(function() {
+	//for validating fields
+	$("#<%= @jQuery %>").validate({debug: true, rules: {
+			"change_password": {
+				minlength: 6,
+				maxlength: 15,
+                alphanumeric: ""
+			},
+			"password_confirmation": {
+				minlength: 6,
+				equalTo: "#change_password"
+			},
+			"lsd_userprofile[up_postalcode]": {
+				oneofn: ['lsd_userprofile_up_city', '<%=t "Alerts.txt_userprofile_postal_code_city"%>']
+			},
+			"lsd_userprofile[up_city]": {
+				oneofn: ['lsd_userprofile_up_postalcode', '<%=t "Alerts.txt_userprofile_postal_code_city"%>']
+			},
+			"lsd_userprofile[up_promo_code]": {
+				hasusercode: ['<%=t "Alerts.txt_user_profile_entervalidusercode"%>']
+			}
+		}, //end rules
+		messages: {
+			"lsd_userprofile[up_publicname]": "<%=t 'Alerts.txt_publicname_required'%>",
+			"lsd_userprofile[up_birthday]": "<%=t 'Alerts.txt_birthdate_required'%>",
+			"lsd_userprofile[up_countrycode]": "<%=t 'Alerts.txt_country_required'%>",
+			"lsd_userprofile[up_collegeyear]": "<%=t 'Alerts.txt_collegeyear_required'%>",
+			"chk_promo_code": "<%=t 'Alerts.txt_user_profile_selecthaveusercode'%>",
+			"lsd_userprofile[up_promo_code]": "<%=t 'Alerts.txt_user_profile_enterusercode'%>",			
+			"change_password": {
+				minlength: jQuery.format("<%=t 'Alerts.txt_password_min_lenght'%>"),
+				maxlength: jQuery.format("Muy Largo"),
+				alphanumeric: "<%=t 'Alerts.txt_password_alfanumeric'%>" 
+			},
+			"password_confirmation": {
+				equalTo: "<%=t 'Alerts.txt_passwordconfirmation_same'%>"
+			}
+		},
+		errorLabelContainer: "#alertError ul",
+		errorClass: 'fld_invalid',
+		errorElement: 'li',
+		invalidHandler: function(form, validator) {
+			var errors = validator.numberOfInvalids();
+			if(errors > 0 )
+				$('#alertError').jqmShow();
+		}
+	});
+	
+	$.extend($.validator, {
+		messages: {
+			required: "<%=t 'Alerts.txt_is_required'%>",
+			equalTo: "<%=t 'Alerts.txt_user_profile_samevale'%>",
+			minlength: $.format("<%=t 'Alerts.txt_minvalue'%>"),
+			maxlength: $.format("Muy largo 2"),
+			alphanumeric: "<%=t 'Alerts.txt_password_alfanumeric'%>" 
+		}
+	});
+	$.validator.addMethod("hasusercode", function(value,element,params){
+		if (showofn) {
+			if (validcode == 2){	
+				if($(element).val()=="<%=t 'section.Personal_information.txt_usercode_input'%>");
+					$(element).val("");
+				return true;
+			}
+			else if (validcode == 0 || validcode == 3) {
+				return false;
+			}
+			else{
+				return true;
+			}				
+		} else {
+			showofn = true;
+			return true;
+		}
+	}, $.format((showofn)?"<%=t 'Alerts.txt_user_profile_entervalidusercode'%>":"") );
+	
+	$.validator.addMethod("oneofn", function(value, element, params) {
+		if (showofn) {
+			if ($(element).val() == '') {
+				if ($('#' + params[0]).val() != '') {
+					return true;
+				}
+				$('#' + params[0]).addClass('fld_invalid');
+				showofn = false;
+				return false;
+			}
+			$('#' + params[0]).removeClass('fld_invalid');
+			return true;
+		} else {
+			showofn = true;
+			return true;
+		}
+	}, $.format((showofn)?"<%=t 'Alerts.txt_either_is_required'%>":"") );		
+	
+	//regla agregada para validar si el campo de password es alfanumerico, jucachap.
+	$.validator.addMethod("alphanumeric", function(value, element, param){
+	    if(!String(value) == ''){
+	      resp = /^((?=.*\d)(?=.*[a-z])(?!.*\s)).{1,15}$/.test(value) ;
+	      if(!resp){
+	          return false;
+	      }
+	      else{
+	          return true;
+	      }
+	    }
+	    else{
+	      return true;
+	    }
+	});
+	
+	$('#errorExplanation').jqm({ 
+		overlay: 70,
+		modal: true,
+		onShow: function(h) {
+			h.w.fadeIn('normal');
+		},
+		onHide: function(h) {
+			h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); }); 
+		} 
+	});
+	$('#alertError').jqm({ 
+		overlay: 70,
+		modal: true,
+		onShow: function(h) {
+			h.w.fadeIn('normal');
+		},
+		onHide: function(h) {
+			h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); }); 
+		} 
+	});
+	$('.with_tooltip').cluetip({
+		splitTitle:"|",
+		showTitle: false,
+		dropShadow: false,
+		width: 200,
+		fx: { open: 'fadeIn', openSpeed: 'slow' },
+		leftOffset: 10,
+		topOffset: 10
+	});
+});
+//-->
+</script>
+</head>
+<body>
+<div id="head">
+ 
+	  <div id="language">
+		<table border="0" align="right" cellspacing="0" cellpadding="0">
+  		<tr>
+                <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
+	        <td class="social_links"><a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
+	        <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
+	        <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
+	        <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
+	        <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
+    	 <td>
+    	<% other_locales = LOCALES_AVAILABLE.clone()
+		   other_locales.delete("#{session[:locale]}")
+           		form_tag "", :id=>"change_language", :method=>:get do %>
+		<%= hidden_field_tag :locale %>
+		<%= hidden_field_tag :userprofile, "0" %>
+		  	<% 	for locale in other_locales do %>		
+				<a href="#" onclick="<%if @disable_navegation > 0 %>$('#userprofile').val('1');<%end%> $('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
+			<% 	end #for
+			  end #end form locale %>
+		 </td>
+         <td><span class="line-header">|</span>&nbsp;&nbsp;
+        	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
+			<span class="line-header">|</span>
+	        <a href="<%=@disable_navegation == 0 ? lsd_lifeprofiles_path+'/show':'javascript:showmessage();' %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
+		 </td>
+         <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
+				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
+			<% end #end form %>	  
+		</td>
+  	  </tr>
+	 </table>		
+    </div>
+  <div id="simon"><img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" /></div>
+  <div id="header_left">
+	<div id="logo"><a href="<%=@disable_navegation == 0 ? '/':'javascript:showmessage();' %>"><img src="/images/logo-let-simon-decide_<%=I18n.locale%>.gif" alt="let simon decide decision making" width="361" height="62" border="0" /></a></div>
+	<img src="/images/exclamation_mark.gif" id="excmark" alt="<%=t 'topbar.simon_tip_exclamation'%>" onclick="toggle_simon_tooltip();" />
+	<div id="simon_tooltip"><div><%=(!@simonmessage.nil? && @simonmessage.show==1 )? @simonmessage.msg : ''%></div></div>
+  </div>
+</div>
+<div id="menuorange"><img src="/images/border_mydecisions_01.gif" alt="<%=t 'topbar.my_decisions'%>" /><%= link_to "#{t 'topbar.my_decisions'}", (@disable_navegation == 0 ? lsd_decisions_path : "javascript:showmessage();") %><img src="/images/border_mydecisions_02.gif" alt=".." /></div>
+<div id="submenucontent">
+	<a href="<%=@disable_navegation==0 ? '/':'javascript:showmessage();' %>"><%=t 'Breadcrumbs.home'%></a> <img src="/images/arrow.gif" alt=".." width="5" height="9" />
+	<a href="#"><%=t 'Breadcrumbs.my_account_profile'%></a>
+</div>
+
+<%= yield  %>
+
+
+<div id="footer">
+      <div id="footer_menu">
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.about' %></li>
+        <li><%= link_to "#{t 'pages.Promise.title_promise'}", :action => 'promise' %></li>
+        <li><%= link_to "#{t 'topbar.features'}", :action => 'features' %></li>
+        <li><%= link_to "#{t 'topbar.check_lists'}", :action => 'checklists', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.resources'}", :action => 'resources' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.community' %></li>
+        <li><%= link_to "#{t 'topbar.help_others'}", :action => 'helpothers', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.forum'}", (t 'Emailer.simonURL') + "blog" %></li>
+        <li><%= link_to "#{t 'topbar.poll'}", { :controller => "pages", :action => "simonspoll"} %></li>
+        <li><%= link_to "#{t 'topbar.testimonials'}", :action => 'othersimonities', :controller => 'pages' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.connect' %></li>
+        <li><a href="http://www.facebook.com/LetSimonDecide" target="_new">Facebook</a></li>
+        <li><a href="http://twitter.com/LetSimonDecide" target="_new">Twitter</a></li>
+        <li><a href="http://itunes.apple.com/app/let-simon-decide/id356263563?mt=8" target="_new">iPhone App</a></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.rules'%></li>
+        <li><%= link_to "#{t 'pages.Rules.title_rules'}", :action => 'simonrules' %></li>
+        <li><%= link_to "#{t 'pages.Privacy.title_privacy_policy'}", :action => 'privacy' %></li>
+        <li><%= link_to "#{t 'pages.Terms.title_terms_of_use'}", :action => 'terms' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.team' %></li>
+        <li><%= link_to "#{t 'pages.About.title_about'}", :action => 'about' %></li>
+        <li><%= link_to "#{t 'pages.ContactUs.title_contact_us'}", :action => 'contactus' %></li>
+        <li><%= link_to "#{t 'topbar.press'}", :action => 'press', :controller => 'pages' %></li>
+      </ul>
+    </div>
+    <div id="footertext_trademark"><%=t 'bottombar.copy_right' %> <%=t 'bottombar.trademark' %></div>
+    <div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
+</div>
+
+<div class="errorExplanation" id="alertError"><h2><%=t 'Alerts.txt_warning'%></h2><p><ul></ul></p><div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div></div>
+<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
+
+<% if !session[:user_publicname].nil? %>
+<div id="generic_email" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'bottombar.title_generic_email'%></h3></div>
+	<div class="jqmnContent">
+		<p>
+			<%  form_tag "/lsd_emailer/genericemail/new", :id=>"new_lsd_generic_email", :class=>"new_lsd_generic_email", :action=>"genericemail", :method=> :post do %>
+			<input type="hidden" id="fk_fld" />   	
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>
+				  <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />					
+					<%=t 'Emailer.txt_lbl_send_email_subject_form'%><%=session[:user_publicname]+ " "+(t "bottombar.txt_generic_email_subject")%><br />
+				  </td>
+		        </tr>
+				<tr>
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_to'%><br />
+		          	<input name="email[to]" type="text" id="gemail_to" class="emailto" value="" style="width: 211px; font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
+				  </td>
+		        </tr>		        
+		          <td colspan="2" align="left">		          	
+				    <%=t 'Emailer.txt_lbl_send_email_message'%><br />
+		          	<textarea name="email[msg]" id="gemail_msg" class="emailmsg" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"></textarea>
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input id="btn_gemail" type="button" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" onclick="sendgEmail('<%='/lsd_emailer/sendgemail/new'%>', '<%=t 'Alerts.txt_min_1_recipient'%>', '<%=t 'Alerts.txt_provide_valid_emails'%>', '<%=t 'bottombar.txt_msg_email_ok'%>' )" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+		</p>	
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+<% end %>
+
+<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+	try {
+		 var pageTracker = _gat._getTracker("UA-3020179-5");
+		 pageTracker._trackPageview();
+	}
+	catch(err) {}
+</script>
+
+</body>
+</html>

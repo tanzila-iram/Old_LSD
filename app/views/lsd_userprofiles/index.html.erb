@@ -1,0 +1,18 @@
+<h1>Listing lsd_userprofiles</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_userprofile in @lsd_userprofiles %>
+  <tr>
+    <td><%= link_to 'Show', lsd_userprofile %></td>
+    <td><%= link_to 'Edit', edit_lsd_userprofile_path(lsd_userprofile) %></td>
+    <td><%= link_to 'Destroy', lsd_userprofile, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_userprofile', new_lsd_userprofile_path %>

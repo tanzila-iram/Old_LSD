@@ -1,0 +1,132 @@
+
+<div id="content_internal">
+<% form_for(@lsd_user) do |f| %>
+<input type="hidden" name="lsd_user[user_lang]" value="<%=I18n.locale%>">
+ <div class="content_left_update_user">
+   <div class="upcontent_yellow2_update_user"><%=t 'section.Register.title_register_edit_user' %></div>
+   <div class="content_yellow4_update_user">
+    <div class="content_yellow3_update_user">
+    
+	<% if @dont_show_form %>
+	
+      <table width="385" border="0" align="center">
+      <tr>
+        <td height="70" align="center"><%=t 'server_errors.error_404.title'%><br />
+      </tr>
+    </table>
+    <div class="note_green3_update_user">
+    
+	<% else %>
+	
+    <table width="385" border="0" align="center">
+      <tr>
+        <td height="70" align="left"><%=t 'section.Register.txt_free_membership'%><br />
+      </tr>
+    </table>
+    <div class="note_green3_update_user">
+    <table width="370" height="232" border="0" align="center">
+        <tr>
+          <td width="170"><%=t 'section.Register.lbl_register_username' %>:</td>
+          <td align="left"><%= f.text_field :login, 'class'=>"input1 required email with_tooltip", 'value' => "#{@lsd_user.login}",'maxlength'=>"90", "title"=>"|"+(t 'section.Register.hlp_register_username') %></td>
+        </tr>
+        <tr>
+          <td><%=t 'section.Register.lbl_register_pswd' %>:</td>
+          <td align="left">
+              <%= f.password_field :password, 'value' => "", 'class'=>"input6 with_tooltip", 'maxlength'=>"15", "title"=>"|"+(t 'section.Register.hlp_register_pswd') %>
+          </td>
+        </tr>
+        <tr>
+          <td><%=t 'section.Register.lbl_register_pswd_confirm' %>:</td>
+          <td align="left">
+              <%= f.password_field :password_confirmation, 'value' => "", 'class'=>"input6 required", 'maxlength'=>"15" %>
+          </td>
+        </tr>
+        <tr>
+          <td valign="middle"><%=t 'section.Personal_information.lbl_publicname' %>:</td>
+          <td valign="middle"><input type="text" name="lsd_userprofile[up_publicname]" value="<%= "#{@lsd_user_profile.up_publicname}" %>" class="input1 required with_tooltip" maxlength="28" title="|<%=(t 'section.Personal_information.txt_publicname_help')%>" maxlength="20" /></td>
+        </tr>
+        <tr>
+          <td><%=t 'section.Personal_information.lbl_age' %>:</td>
+          <td align="left">
+            <input type="text" name="lsd_userprofile[up_birthday]" id='up_birthday' class="required with_tooltip" value="<%= @lsd_user_profile.up_birthday %>" size="10" title="|<%=(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection')%>" readonly />
+          </td>
+        </tr>
+        <tr>
+          <td><%=t 'section.Register.lbl_hear_about_us' %></td>
+          <td align="left"><%= select_tag "lsd_user[user_hearaboutus]",
+                               options_for_select([
+                                    ["#{t 'section.Register.opt_hear_about_us_tradeshow'}", "opt_hear_about_us_tradeshow"],
+                                    ["#{t 'section.Register.opt_hear_about_us_article'}", "opt_hear_about_us_article"],
+                                    ["#{t 'section.Register.opt_hear_about_us_friend'}", "opt_hear_about_us_friend"],
+                                    ["#{t 'section.Register.opt_hear_about_us_searchengine'}", "opt_hear_about_us_searchengine"],
+                                    ["#{t 'section.Register.opt_hear_about_us_webadvertising'}", "opt_hear_about_us_webadvertising"],
+                                    ["#{t 'section.Register.opt_hear_about_us_printadvertising'}", "opt_hear_about_us_printadvertising"],
+                                    ["#{t 'section.Register.opt_hear_about_us_telephone'}", "opt_hear_about_us_telephone"],
+                                    ["#{t 'section.Register.opt_hear_about_us_email'}", "opt_hear_about_us_email"],
+                                    ["#{t 'section.Register.opt_hear_about_facebook'}", "opt_hear_about_facebook"],
+                                    ["#{t 'section.Register.opt_hear_about_us_other'}", "opt_hear_about_us_other"]], @lsd_user.user_hearaboutus.to_s), "style"=>'width: 186px', "class"=>'required' %>
+          </td>
+        </tr>
+          <tr>
+          <td colspan="2" align="center">
+           <%=link_to (t 'pages.Terms.title_terms_of_use'), "/pages/terms?reg=1",:popup => ['', 'height=400,width=750,location=0,status=0,toolbar=0,menubar=0,resizable=1,scrollbars=1'] %>
+           &nbsp;&nbsp;&nbsp;&nbsp;
+           <%=link_to (t 'pages.Privacy.title_privacy_policy'), "/pages/privacy?reg=1",:popup => ['', 'height=400,width=750,location=0,status=0,toolbar=0,menubar=0,resizable=1,scrollbars=1'] %>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center">
+           <label>
+             <input name="checkbox" type="checkbox" id="checkbox" value="1" class="required" checked />
+            <%= I18n.t 'section.Register.chk_register_accept_terms' %></label>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center"><input type="submit" value="<%=t 'section.Register.btn_next_form_edit_user' %>" name="commit" id="lsd_user_submit" class="button_green2" /></td>
+        </tr>
+    </table>
+    <% end %>
+    </div>
+    <div class="update_user_end_yellow3"></div>
+   </div>
+   </div>
+   <div class="endcontent_yellow2_update_user"></div>
+   </div>
+   <div id="or"></div>
+    <div id="content_green2_update_user">
+    <div id="upcontent_green2_update_user"><%=t 'section.Register.hlp_register_edit_fbconnect' %></div>
+    <div class="note_inf_green2_update_user">
+     <div class="note_inf_green_update_user">
+     	<a href="<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>">
+          <img id="decision_btn_h" src="/images/decision_btn_normal_home.jpg" alt="decision button" border="0" />
+          <img src="/images/decision_btn_pressed_home.jpg" style="display:none;" alt="decision button-pressed" border="0" />
+        </a>
+     </div>
+     <div class="end_white_greenflied"></div>
+     </div>
+     <div class="endcontent_green2_update_user"><img src="/images/update_user_greenend.gif" alt=".." /></div>
+  </div>
+  <div class="errorExplanation" id="alertError"><h2><%=t 'Alerts.txt_warning'%></h2><p><ul><%=flash[:notice_user] if !flash[:notice_user].nil? %></ul></p></div>
+
+  <br /><br />
+  </div>
+<% end %>  
+<script type="text/javascript">
+	$(document).ready(function() {
+	<% if !flash[:notice_user].nil? %>
+		$('.errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('.errorExplanation').jqmShow();
+	<% end %>
+                // decision button for homepage
+        $('#decision_btn_h, #img_decison_trigger').bind('mousedown', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_pressed_home.jpg');
+		}).bind('mouseup', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+		}).bind('mouseout', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+		});
+	});
+</script>
+
+
+

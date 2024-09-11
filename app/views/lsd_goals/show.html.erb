@@ -1,0 +1,71 @@
+  <div id="content_yellow2">
+    <div id="upcontent_orange2">$title_your_goals</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">$txt_instructions_your_goals</div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="525" height="10" /></div>
+    </div>
+        <div class="content_yellow2_no_pading">
+           <div class="space_small"></div>
+    <div class="note_yellow2">
+      <table border="0" align="center" cellspacing="6">
+	<%	i = 0
+		for goal in @lsd_goal 
+			i = i + 1
+	%>
+	    <tr>
+          <td height="34"><img src="/images/icon1.gif" alt=".." width="32" height="32" /></td>
+          <td width="446" align="center" background="/images/background-alternatives.jpg">
+          	<%= goal.g_goals.to_s %>
+          </td>
+        </tr>
+        <tr>
+          <td height="32">&nbsp;</td>
+          <td align="center"><br />
+            <table width="254" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td colspan="3" align="center"><img src="/images/slider.jpg" width="254" height="32" /></td>
+              </tr>
+			  <tr>
+                <td width="33%" align="right"><input type="radio" name="goalprogress<%= i %>" id="goalprogress<%= i %>" value="opt_goal_progress_far" <% if(goal.g_goalprogress.to_s == "opt_goal_progress_far" ) %> checked <% end %> /></td>
+                <td width="33%" align="center"><input type="radio" name="goalprogress<%= i %>" id="goalprogress<%= i %>" value="opt_goal_progress_half" <% if(goal.g_goalprogress.to_s == "opt_goal_progress_half" ) %> checked <% end %> /></td>
+                <td align="left"><input type="radio" name="goalprogress<%= i %>" id="goalprogress<%= i %>" value="opt_goal_progress_done"  <% if(goal.g_goalprogress.to_s == "opt_goal_progress_done" ) %> checked <% end %> /></td>
+              </tr>
+              <tr>
+                <td width="33%" align="left">$opt_goal_progress_far</td>
+                <td width="33%" align="center">$opt_goal_progress_half</td>
+                <td align="right">$opt_goal_progress_done</td>
+              </tr>
+            </table>
+            <br /></td>
+        </tr>	
+	<% end #end for %>
+		
+      </table>
+    </div>
+    <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
+    
+    <div id="endcontent_orange2">
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td height="54"><table width="551" border="0" cellpadding="0" cellspacing="4">
+              <tr>
+                <td width="50" align="center" valign="middle">
+                	<%= link_to '$lnk_opt_back', @back_url %>
+				</td>
+                <td width="1" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="189" align="center" valign="middle"><a href="#">$term.Page17.text23</a></td>
+                <td width="2" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="129" align="left" valign="middle">$term.Page17.text24<br />
+                  $term.Page17.text25<br /></td>
+                <td width="1" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="50" align="center" valign="middle">
+                	<%= link_to '$lnk_opt_next', @next_url %>
+				</td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+    </div>
+  </div>

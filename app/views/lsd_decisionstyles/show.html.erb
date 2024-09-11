@@ -1,0 +1,37 @@
+  <div id="content_2cols">
+    <table width="750" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="center" valign="top"><img src="/images/top-yellow9.jpg" width="750" height="10" /></td>
+      </tr>
+      <tr>
+        <td align="center" valign="top" bgcolor="#ECC013"><h4><%=t 'section.Decision_Style.title_decision_style_results' %>:</h4></td>
+      </tr>
+      <tr>
+        <td height="378" align="center" valign="top" background="/images/background-life-profile.gif"><h4><br />
+			<% if flash[:from_edit] %>
+			<img src="/images/decisions-animation.gif" alt=".." width="306" height="275" class="stage1" />
+			<% end %>
+            <img src="/images/decisions-<%= @lsd_decisionstyle.ds_style %>.gif" alt=".." width="306" height="277" class="stage2" <%= flash[:from_edit]? "style='display:none'" : "" %> /><br />
+            <span class="txt_decisions stage2" <%= flash[:from_edit]? "style='display:none'" : "" %>><%=t "section.Decision_Style.#{@lsd_decisionstyle.ds_style}" %></span> </h4>
+        </td>
+      </tr>
+     
+    </table>
+    <div id="endcontent_yellow">
+    	<div class="nav_buttons_bottom">
+			<a href="<%=@back_url%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="<%=@next_url%>"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+    </div>
+	<div class="space"></div>
+</div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#endcontent_yellow').corners("bottom 9px");
+		<% if flash[:from_edit] %>
+		setTimeout( function(){
+			$('.stage1').hide();
+			$('.stage2').fadeIn('slow');
+		}, 6000 ); 
+		<% end  %>
+	});
+</script>

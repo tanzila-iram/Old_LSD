@@ -1,0 +1,23 @@
+<div id="content_home_left">
+	<div id="content_green">
+		<div id="upcontent_green"><%=t 'pages.Press.title_press' %></div>
+
+		<div class="subtitle_green"></div>
+		<div class="note_green">
+		<table width="690" border="0" cellspacing="0" cellpadding="0">
+		<% for press in @lsd_press do %>
+		<tr>
+			<td width="232" align="left" valign="top" class="line-table-border-dotted"><img src="/images/press/<%=press.p_logo%>"/></td>
+			<td align="left" valign="top" class="line-table-border-dotted">
+			  <div class="checklist_category_key"><%=press.p_title%></div>
+				<div class="" style="width: 458px; overflow:auto;"><%=press.p_description%></div>
+				<div style="text-align: right"><%=link_to (t 'pages.Home.lnk_see_more'), press.p_link, { :target => "_new" } %></div>
+			</td>
+		</tr>
+		<% end %>
+		</table>
+		</div>
+		<div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+		<div id="endcontent_green"><img src="/images/foot-green.gif" alt=".." /></div>
+	</div>
+</div>

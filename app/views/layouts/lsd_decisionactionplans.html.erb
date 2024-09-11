@@ -1,0 +1,373 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let Simon Decide</title>
+<%= stylesheet_link_tag 'style' %>
+<%= stylesheet_link_tag 'style_print', :media=>'print'  %>
+<%= javascript_include_tag '/javascripts/jquery.js' %>
+<%= javascript_include_tag '/javascripts/jquery.dimensions.js' %>
+<%= javascript_include_tag '/javascripts/jquery.validate.js' %>
+<%= javascript_include_tag '/javascripts/jquery.corners.js' %>
+<%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
+
+<!-- js for fbconnect -->
+<script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
+<%= javascript_include_tag '/javascripts/lsd_functions-fbconnect.js' %>
+<!-- end fbconnect -->
+
+<script type="text/javascript">
+//<!--
+$(document).ready(function() {
+	var defvals = new Array("<%=t 'Emailer.txt_lbl_send_email_from'%>", "<%=t 'Emailer.txt_lbl_send_email_to'%>", "<%=t 'Emailer.txt_lbl_send_email_message'%>", "<%=t 'section.Recommend_Simon.txt_write_introduction'%>");
+	//for validating fields
+	$("#<%=@jQuery%>").validate();
+	
+	$('#simon_tooltip').show();
+	
+	//for validating email summary fields
+	$("#new_lsd_emailer").validate();
+	
+	var hpclosed = true;
+	$('#helpdialog').jqDrag('.jqDrag').jqm({ 
+		overlay: 0,
+		onShow: function(h) {
+			/* callback executed when a trigger click. Show notice */
+				hbpos = $('#lnk_help').offset();
+				$('#helpdialog').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
+				h.w.slideDown();
+				hpclosed = !hpclosed;
+		},
+		onHide: function(h) {
+			/* callback executed on window hide. Hide notice, overlay. */
+			h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+			hpclosed = !hpclosed;
+		} 
+	});
+	$('#lnk_help').click(function() {
+		if(hpclosed) {
+			$('#helpdialog').jqmShow();
+		} else {
+			$('#helpdialog').jqmHide();
+		}
+		return false;
+	});
+	
+	$('#errorExplanation').jqm({ 
+		overlay: 70,
+		modal: true,
+		onShow: function(h) {
+				h.w.fadeIn('normal');
+		},
+		onHide: function(h) {
+			h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); }); 
+		} 
+	});
+
+	$('.emailto').val(defvals[1]).focus(function() {
+		if(this.value == defvals[1]) {
+			this.value = "";
+		}
+	}).blur(function() {
+		if(this.value == "") {
+			this.value = defvals[1];
+		}
+	});
+	$('.emailmsg').focus(function() {
+		if($(this).text() == defvals[2]) {
+			$(this).text("");
+		}
+	}).blur(function() {
+		if($(this).text() == "") {
+			if($(this).is('#fk_emailmsg_recommend'))
+				$(this).text(defvals[3]);
+			else
+				$(this).text(defvals[2]);
+		}
+	});
+	
+	/** email form validation **/
+	$('#new_lsd_emailer_recommend').submit(function() {
+		epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i
+		$('#new_lsd_emailer_recommend :text').each(function() {
+			this.value = $.trim(this.value);
+		});
+		$('#new_lsd_emailer_recommend textarea').html($.trim($('#new_lsd_emailer_recommend textarea').html()));
+		if($('#emailfrom_recommend') == defvals[0]) {
+			alert("<%=t 'Alerts.txt_provide_name' %>");
+			return false;
+		}
+		if ($('#new_lsd_emailer_recommend .emailto').val() != defvals[1]) {
+			em2ch = $('#new_lsd_emailer_recommend .emailto').val().split(/\,\s*/);
+			
+			for( i=0; i<em2ch.length; i++ ) {
+				em2ch[i] = $.trim(em2ch[i]);
+				if (em2ch[i] != "") {
+					if (!epat.test(em2ch[i])) {
+						alert("<%=t 'Alerts.txt_provide_valid_emails' %>");
+						return false;
+					}
+				}
+			} 
+		} else {
+			alert("<%=t 'Alerts.txt_min_1_recipient' %>");
+			return false;
+		}
+		$('#emailmsg_recommend').val($('#fk_emailmsg_recommend').html());
+		return true;
+	});
+
+	//CODE FOR RECOMMEND SIMON EMAIL
+	var emailclosed = true;
+	$('#emaildialog_recommend').jqDrag('.jqDrag').jqm({ 
+		overlay: 0,
+		onShow: function(t) {
+			tbpos = $('#lnk_recommend').offset();
+			$('#emaildialog_recommend').css({left: parseInt(tbpos.left)-25 +'px', top: parseInt(tbpos.top)- 310 +'px'});
+			t.w.fadeIn('slow');
+			emailclosed = !emailclosed;
+		},
+		onHide: function(t) {
+			t.w.fadeOut("slow", function() { if(t.o) t.o.remove(); }); 
+			emailclosed = !emailclosed;
+		} 
+	});
+	$('#lnk_recommend').click(function() {
+		if(emailclosed) {
+			$('#emaildialog_recommend').jqmShow();
+			$('#emailfrom_recommend').trigger('blur');
+		} else {
+			$('#emaildialog_recommend').jqmHide();
+		}
+		return false;
+	});
+});
+//-->
+</script>
+</head>
+<body>
+<div id="head">
+	  <div id="language">
+		<table border="0" align="right" cellspacing="0" cellpadding="0">
+  		<tr>
+                    <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
+                    <td class="social_links"><a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
+                    <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
+                    <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
+                    <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
+                    <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
+    	 <td>
+    	<% other_locales = LOCALES_AVAILABLE.clone()
+		   other_locales.delete("#{session[:locale]}")
+                        form_tag "", :id=>"change_language", :method=>:get do %>
+		<%= hidden_field_tag :locale %>
+		  	<% 	for locale in other_locales do %>		
+				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
+			<% 	end #for
+			  end #end form locale %>
+		 </td>
+         <td><span class="line-header">|</span>&nbsp;&nbsp;
+        	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
+			<span class="line-header">|</span>
+	        <a href="<%= lsd_lifeprofiles_path+"/show" %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
+		 </td>
+         <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
+				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
+			<% end #end form %>	  
+		</td>
+  	  </tr>
+	 </table>		
+    </div>
+  	<div id="simon"><img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" /></div>
+  	<div id="header_left">
+		<div id="logo"><a href="/"><img src="/images/logo-let-simon-decide_<%=I18n.locale%>.gif" alt="let simon decide decision making" width="361" height="62" border="0" /></a></div>
+		<img src="/images/exclamation_mark.gif" id="excmark" alt="<%=t 'topbar.simon_tip_exclamation'%>" onclick="toggle_simon_tooltip();" />
+		<div id="simon_tooltip"><div><%=t "section.SimonBubble.#{@simonBubbleSays}"%></div></div>
+	</div>
+</div>
+<div id="menuorange"><img src="/images/border_mydecisions_01.gif" alt="<%=t 'topbar.my_decisions'%>" /><%= link_to "#{t 'topbar.my_decisions'}", lsd_decisions_path %><img src="/images/border_mydecisions_02.gif" alt=".." />
+	<div id="headcontent"><%=t 'section.decision_name' %>: <%= @decisionName %></div>
+</div>
+<div id="submenucontent">
+	<a href="/"><%=t 'Breadcrumbs.home'%></a> <img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.my_decisions'}", lsd_decisions_path %><img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{@decisionName}", "#" %><img src="/images/arrow.gif" alt=".." width="5" height="9" /> 
+	<%=link_to "#{t 'Breadcrumbs.decision_actionplan'}", "#" %>
+</div>
+<div id="content_internal">
+  
+  
+<%= yield  %>
+
+</div>
+
+<div id="footer">
+      <div id="footer_menu">
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.about' %></li>
+        <li><%= link_to "#{t 'pages.Promise.title_promise'}", :action => 'promise' %></li>
+        <li><%= link_to "#{t 'topbar.features'}", :action => 'features' %></li>
+        <li><%= link_to "#{t 'topbar.check_lists'}", :action => 'checklists', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.resources'}", :action => 'resources' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.community' %></li>
+        <li><%= link_to "#{t 'topbar.help_others'}", :action => 'helpothers', :controller => 'pages' %></li>
+        <li><%= link_to "#{t 'topbar.forum'}", (t 'Emailer.simonURL') + "blog" %></li>
+        <li><%= link_to "#{t 'topbar.poll'}", { :controller => "pages", :action => "simonspoll"} %></li>
+        <li><%= link_to "#{t 'topbar.testimonials'}", :action => 'othersimonities', :controller => 'pages' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.connect' %></li>
+        <li><a href="http://www.facebook.com/LetSimonDecide" target="_new">Facebook</a></li>
+        <li><a href="http://twitter.com/LetSimonDecide" target="_new">Twitter</a></li>
+        <li><a href="http://itunes.apple.com/app/let-simon-decide/id356263563?mt=8" target="_new">iPhone App</a></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.rules'%></li>
+        <li><%= link_to "#{t 'pages.Rules.title_rules'}", :action => 'simonrules' %></li>
+        <li><%= link_to "#{t 'pages.Privacy.title_privacy_policy'}", :action => 'privacy' %></li>
+        <li><%= link_to "#{t 'pages.Terms.title_terms_of_use'}", :action => 'terms' %></li>
+      </ul>
+      <ul class="list">
+        <li class="title-list"><%=t 'topbar.team' %></li>
+        <li><%= link_to "#{t 'pages.About.title_about'}", :action => 'about' %></li>
+        <li><%= link_to "#{t 'pages.ContactUs.title_contact_us'}", :action => 'contactus' %></li>
+        <li><%= link_to "#{t 'topbar.press'}", :action => 'press', :controller => 'pages' %></li>
+      </ul>
+    </div>
+    <div id="footertext_trademark"><%=t 'bottombar.copy_right' %> <%=t 'bottombar.trademark' %></div>
+    <div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
+</div>
+
+<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
+
+<div id="helpdialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'Helpdialog.action_plan' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<div id="emaildialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Action_Plan.txt_title_send_email' %></h3></div>
+	<div class="jqmnContent">
+			<%  form_tag "/lsd_emailer/decisionactionplan/new", :id=>"new_lsd_emailer", :class=>"new_lsd_emailer", :action=>"decisionactionplan", :method=> :post do %>            	
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>		        	
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />
+					<%=t 'Emailer.txt_lbl_send_email_subject_form'%>
+					<%=@user_public_name.nil? ? "_":@user_public_name%> <%=t 'section.Action_Plan.txt_title_send_email_subject'%>
+				  </td>
+		        </tr>				 
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_to'%><br />
+					<input name="email[to]" type="text" id="emailto" class="required emailto" value="" style="width: 211px; font-face: Arial; font-size:11px;" />
+				  </td>
+		        </tr>		        
+		          <td colspan="2" align="left">
+		          	<%=t 'Emailer.txt_lbl_send_email_message'%><br />
+		          	<textarea name="email[message]" id="emailmsg" class="emailmsg" style="width: 211px;height: 80px; font-face: Arial; font-size: 11px;"" rows="3"></textarea>
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input type="submit" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+			
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<div id="emaildialog_recommend" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Recommend_Simon.title_recomend_simon'%></h3></div>
+	<div class="jqmnContent">
+		<p>
+			<%  form_tag "/lsd_emailer/recommendsimon/new", :id=>"new_lsd_emailer_recommend", :class=>"new_lsd_emailer", :action=>"recommendsimon", :method=> :post do %>
+			<input type="hidden" id="fk_fld" />   	
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />
+					<%=t 'Emailer.txt_lbl_send_email_subject_form'%>
+					<%=@user_public_name.nil? ? "_":@user_public_name%> <%=t 'section.Recommend_Simon.txt_title_send_email_subject'%>
+				  </td>
+		        </tr>
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_to'%><br />
+		          	<input name="email[to]" type="text" id="emailto_recommend" class="required emailto" value="" style="width: 211px; font-face: Arial; font-size:11px;" />
+					</td>
+		        </tr>		        
+		          <td colspan="2" align="left">		          	
+				    <%=t 'Emailer.txt_lbl_send_email_message'%><br />
+		          	<textarea name="email[fkmsg]" id="fk_emailmsg_recommend" class="emailmsg" style="width: 211px;height: 80px; font-face: Arial; font-size: 11px;"" rows="3"><%=t 'section.Recommend_Simon.txt_write_introduction'%></textarea>
+					<input type="hidden" name="email[message]" id="emailmsg_recommend" value="<%=t 'section.Recommend_Simon.txt_write_introduction'%>" />
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input id="btn_sendrecommend" type="submit" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+		</p>	
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<div id="generic_email" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'bottombar.title_generic_email'%></h3></div>
+	<div class="jqmnContent">
+		<p>
+			<%  form_tag "/lsd_emailer/genericemail/new", :id=>"new_lsd_generic_email", :class=>"new_lsd_generic_email", :action=>"genericemail", :method=> :post do %>
+			<input type="hidden" id="fk_fld" />   	
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>
+				  <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />					
+					<%=t 'Emailer.txt_lbl_send_email_subject_form'%><%=session[:user_publicname]+ " "+(t "bottombar.txt_generic_email_subject")%><br />
+				  </td>
+		        </tr>
+				<tr>
+		          <td valign="middle">
+		          	<%=t 'Emailer.txt_lbl_send_email_to'%><br />
+		          	<input name="email[to]" type="text" id="gemail_to" class="emailto" value="" style="width: 211px; font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
+				  </td>
+		        </tr>		        
+		          <td colspan="2" align="left">		          	
+				    <%=t 'Emailer.txt_lbl_send_email_message'%><br />
+		          	<textarea name="email[msg]" id="gemail_msg" class="emailmsg" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"></textarea>
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input id="btn_gemail" type="button" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" onclick="sendgEmail('<%='/lsd_emailer/sendgemail/new'%>', '<%=t 'Alerts.txt_min_1_recipient'%>', '<%=t 'Alerts.txt_provide_valid_emails'%>', '<%=t 'bottombar.txt_msg_email_ok'%>' )" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+		</p>	
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+	try {
+	 var pageTracker = _gat._getTracker("UA-3020179-5");
+	 pageTracker._trackPageview();
+	}
+	catch(err) {}
+</script>
+</body>
+</html>

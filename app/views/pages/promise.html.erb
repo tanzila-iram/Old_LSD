@@ -1,0 +1,36 @@
+<script type="text/javascript">
+//<!--
+$(document).ready(function() {
+	$('#simon_tooltip').html('<div><%=t "section.SimonBubble.promise"%></div>').slideDown('slow');
+});
+//-->
+</script>
+
+<div id="content_home_left">
+  <div id="content_green">
+    <div id="upcontent_green">
+      	<%=t 'pages.Promise.title_promise' %>
+    </div>
+    <div class="space"></div>
+    <div class="note_green">
+      <table width="690" border="0" cellpadding="0" cellspacing="5">
+        <tr>
+          <td  class="line-table-border-dotted"align="center"><img src="/images/<%=@images_lang%>/titlle-why-simon.gif" alt=".." /> </tr>
+        <tr>
+          <td>
+          	<br />
+          	<% for i in 1..5 do %>
+				<%=t "pages.Promise.txt_why_#{i}"%><br /><br />
+		<% end %>
+        </tr>
+        <tr>
+          <td align="center"><a href="http://en.wikipedia.org/wiki/Let_Simon_Decide" target="_blank"><%=t "pages.Promise.lnk_wiki"%></a></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+  </div>
+
+  <div id="endcontent_yellow_pages"><img src="/images/foot-green.gif" alt=".." /></div>
+</div>

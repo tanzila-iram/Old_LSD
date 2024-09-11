@@ -1,0 +1,245 @@
+<div id="content_internal">
+<% form_for(@lsd_userprofile, :html=>{:class=>"cmxform"}) do |f| %>
+<%= hidden_field_tag :comeback, "0" %>
+
+	<div id="sidebar3" >
+		<div align="left">
+			<%=t 'section.Personal_information.hlp_top_yellow_box' %><br />
+		</div>
+	</div>
+    <div id="facebook_sidebar">
+    <% if @put_button_link_accounts %>
+      <div class="upcontent_inside_blue1"></div>
+      <div id="facebook_connect">
+        <p><%=t 'section.Register.txt_connect_facebook'%></p>
+        <div class="light">
+          <fb:login-button size="medium" background="light" length="short" onlogin="link_using_fb();"></fb:login-button>
+		</div>
+        <p><%=t 'section.Register.txt_connect_facebook_desicion'%></p>
+       </div>	   	   
+	   <div class="endcontent_inside_blue1"></div>     
+    <% end %>
+	</div>     
+         
+  <table width="760" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+      <td width="750"><div id="content_gray">
+          <div id="upcontent_green"><%=t 'section.Personal_information.title_personal_information' %></div>
+          <div class="space_green"></div>
+          <div class="note_green_back">
+            <div class="note_green">
+              <table width="654" border="0" cellspacing="2" cellpadding="1">
+                <tr>
+                  <td><%=t 'section.Login.lbl_login_username' %>:</td>
+                  <td><%= @user_login %></td>
+				  <td>&nbsp;</td>
+				  <td>&nbsp;</td>
+				</tr>
+				<tr>
+                  <td valign="middle"><%=t 'section.Personal_information.lbl_firstname' %>:</td>
+                  <td valign="middle"><%= f.text_field :up_firstname, 'class'=>"input2", 'size'=>"28", 'maxlength'=>"20" %></td>
+				  <td><%=t 'section.Personal_information.lbl_lastname' %>:</td>
+                  <td align="left"><%= f.text_field :up_lastname, 'class'=>"input2", 'size'=>"28", 'maxlength'=>"20" %></td>				  				  
+                </tr>
+				<tr>
+                  <td valign="middle"><%=t 'section.Personal_information.lbl_publicname' %>:</td>
+                  <td valign="middle"><%= f.text_field :up_publicname, 'class'=>"input2 required with_tooltip", 'size'=>"28", "title"=>"|"+(t 'section.Personal_information.txt_publicname_help'), 'maxlength'=>"20" %></td>
+				  <td><%=t 'section.Personal_information.lbl_country' %>:</td>
+                  <td align="left"><select name="lsd_userprofile[up_countrycode]" class="selectlist_196 required" >
+                  	<option value=""><%=t 'section.Personal_information.opt_country' %></option>
+                  	<% for country in @countries do %>
+						<option value="<%=country.key%>" <%=(@lsd_userprofile.up_countrycode.to_s==country.key)?"selected":""%>><%=t "section.Personal_information.#{country.key}" %></option>
+					<% end %>					 
+                    </select>
+				  </td>				  				  
+                </tr>
+                <tr>
+                  <td><%=t 'section.Personal_information.lbl_gender' %>:</td>
+                  <td><%= select_tag "lsd_userprofile[up_gender]", options_for_select([["#{t 'section.Personal_information.opt_gender_not_specified'}", "opt_gender_not_specified"], ["#{t 'section.Personal_information.opt_gender_female'}", "opt_gender_female"], ["#{t 'section.Personal_information.opt_gender_male'}", "opt_gender_male"]], ["#{@lsd_userprofile.up_gender}"]) %>
+				  </td>				  				  
+				  <td align="left" rowspan="2"><%=t 'section.Personal_information.lbl_postal_code' %> <%=t 'section.Personal_information.hlp_or' %><br /><%=t 'section.Personal_information.lbl_city' %>:</td>
+                  <td valign="top" rowspan="2">
+                  	<%= f.text_field :up_postalcode, 'class'=>"input2 citypost", 'size'=>"28", 'maxlength'=>"10" %><br />
+					<%= f.text_field :up_city, 'class'=>"input2 citypost", 'size'=>"28", 'style'=>'margin-top: 7px;', 'maxlength'=>"50" %>
+				  </td>
+                </tr>
+                <tr>
+                  <td><%=t 'section.Personal_information.lbl_age' %>:</td>
+                  <td align="left">
+					<%= f.text_field :up_birthday, 'id'=>'up_birthday','class'=>"required with_tooltip", 'size'=>"10", "readonly"=>"readonly", "title"=>"|"+(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection') %>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="70" align="left"><%=t 'section.Personal_information.lbl_language' %>:</td>
+                  <td width="220"><select name="lsd_userprofile[up_language]" class="with_tooltip" title="|<%=t 'section.Personal_information.hlp_language'%>">
+					<% for locale in LOCALES_AVAILABLE do %>
+						<option value="<%=locale%>" <%=(locale==@lsd_userprofile.up_language.to_s)?"selected":"" %>><%=t "topbar.#{locale}"%> </option>
+					<% end %>
+					</select>
+				  </td>	
+				  <% if (!@lsd_userprofile.up_promo_code.nil?) %>
+				  <td valign="top"><%="#{t 'section.Personal_information.lbl_usercode'}:"%></td>
+				  <td valign="top"><%="#{@lsd_userprofile.up_promo_code}"%></td>
+				  <% else %>
+				  <td colspan="2"></td>
+				  <% end %>
+                </tr>
+                <tr>
+                  <td width="124"><img src="/images/spacer-transparent.gif" width="124" height="1" alt="spacer" /></td>
+                  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				  <td width="72"><img src="/images/spacer-transparent.gif" width="72" height="1" alt="spacer" /></td>
+				  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				</tr>
+              </table>
+            </div>
+            <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+          </div>
+          <div class="endcontent_2"><img src="/images/foot-green.gif" alt=".." width="750" height="8" /></div>
+          <div class="space"></div>
+		  
+		  <div class="endcontent_2"><img src="/images/top-green.gif" alt=".." width="750" height="8" /></div>
+          <div class="note_green_back">
+            <div class="note_title2"><%=t 'section.Personal_information.hlp_type_only_if_you_want_to_modify' %></div>
+            <div class="note_green">
+              <table width="654" border="0" cellspacing="2" cellpadding="1">
+                <tr>                  
+				  <td valign="top"><%=t 'section.Personal_information.lbl_change_password' %>:</td>
+                  <td valign="top"><input name="change_password" type="password" class="input2 with_tooltip" id="change_password" title="|<%= t 'section.Personal_information.hlp_change_password' %>" maxlength="15" /></td>
+				  <td valign="top"><%=t 'section.Personal_information.lbl_confirmation' %>:</td>
+                  <td valign="top"><input name="password_confirmation" type="password" class="input2" id="password_confirmation" maxlength="15"/></td>
+                </tr>
+				<tr>
+                  <td width="124"><img src="/images/spacer-transparent.gif" width="124" height="1" alt="spacer" /></td>
+                  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				  <td width="72"><img src="/images/spacer-transparent.gif" width="72" height="1" alt="spacer" /></td>
+				  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				</tr>
+              </table>
+            </div>
+            <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+          </div>
+          <div class="endcontent_2"><img src="/images/foot-green.gif" alt=".." width="750" height="8" /></div>
+          <div class="space"></div>
+		  
+          <div class="endcontent_2"><img src="/images/top-green.gif" alt=".." width="750" height="8" /></div>
+          <div class="note_green_back">
+            <div class="note_title2"><%=t 'section.Additional_Information.title_additional_information' %></div>
+            <div class="note_green">
+              <table width="654" border="0" cellspacing="2" cellpadding="1">
+                <tr>
+                  <td colspan="4"><%=t 'section.Additional_Information.hlp_this_information_will_help_simon' %></td>
+                </tr>
+                <tr>
+                  <td><%=t 'section.Additional_Information.lbl_marital_status' %>:</td>
+                  <td><%= select_tag "lsd_userprofile[up_maritalstatus]", options_for_select([["", ""], 
+               	  ["#{t 'section.Additional_Information.opt_maritalstatus_single'}", "opt_maritalstatus_single"], 
+                  ["#{t 'section.Additional_Information.opt_maritalstatus_married'}", "opt_maritalstatus_married"],
+				  ["#{t 'section.Additional_Information.opt_maritalstatus_divorced'}", "opt_maritalstatus_divorced"],
+				  ["#{t 'section.Additional_Information.opt_maritalstatus_widow'}", "opt_maritalstatus_widow"],
+                                  ["#{t 'section.Additional_Information.opt_maritalstatus_domestic_partner'}", "opt_maritalstatus_domestic_partner"],
+                  ["#{t 'section.Additional_Information.opt_maritalstatus_other'}", "opt_maritalstatus_other"]],
+                  ["#{@lsd_userprofile.up_maritalstatus}"]), :class=>'selectlist_196' %>
+                  </td>
+                  <td><%=t 'section.Additional_Information.lbl_occupation' %>:</td>
+                  <td>
+				  	<select name="lsd_userprofile[up_occupation]" id="lsd_userprofile_up_occupation" class="requied selectlist_196">
+				  		<option value=""></option>					
+						<% @occupation.each {|key, value| %>
+							 <option value="<%=key%>" <%=@lsd_userprofile.up_occupation==key ? "selected":"" %>><%=value%></option>
+						<% } %>
+					</select>
+				  </td>
+                </tr>
+                <tr>
+                  <td height="35"><%=t 'section.Additional_Information.lbl_income' %>:</td>
+                  <td><%= select_tag "lsd_userprofile[up_income]", options_for_select([["", ""], 
+               	  ["#{t 'section.Additional_Information.opt_income_under25k'}", "opt_income_under25k"], 
+                  ["#{t 'section.Additional_Information.opt_income_25k_to_50k'}", "opt_income_25k_to_50k"],
+                  ["#{t 'section.Additional_Information.opt_income_50k_to_75k'}", "opt_income_50k_to_75k"], 
+                  ["#{t 'section.Additional_Information.opt_income_75k_to_100k'}", "opt_income_75k_to_100k"],
+                  ["#{t 'section.Additional_Information.opt_income_100k_to_150k'}", "opt_income_100k_to_150k"], 
+                  ["#{t 'section.Additional_Information.opt_income_150K_and_above'}", "opt_income_150K_and_above"]],
+                  ["#{@lsd_userprofile.up_income}"]), :class=>'selectlist_196' %>
+                  </td>
+                  <td><%=t 'section.Additional_Information.lbl_education' %>:</td>
+                  <td>
+                  	<%= select_tag "lsd_userprofile[up_education]", options_for_select([["", ""],
+			      ["#{t 'section.Additional_Information.opt_education_high_school'}", "opt_education_high_school"], 
+                  ["#{t 'section.Additional_Information.opt_education_college'}", "opt_education_college"],
+                  ["#{t 'section.Additional_Information.opt_education_masters'}", "opt_education_masters"], 
+                  ["#{t 'section.Additional_Information.opt_education_phd'}", "opt_education_phd"]],
+                  ["#{@lsd_userprofile.up_education}"]), :class=>'selectlist_196' %>
+                  </td>
+                </tr>
+				<tr id="collegeYear" <%=@lsd_userprofile.up_education=="opt_education_college" && @lsd_userprofile.up_occupation=="opt_occupation_student" ? "" : "style=\"display:none\""%> >
+                  <td height="35">&nbsp;</td>
+                  <td>&nbsp;</td>
+                  <td><%=t 'section.Additional_Information.lbl_still_in_college' %>:</td>
+                  <td><%= select_tag "lsd_userprofile[up_collegeyear]", options_for_select([["",""],
+					["#{t 'section.Additional_Information.opt_college_freshman'}", "opt_college_freshman"], 
+                  	["#{t 'section.Additional_Information.opt_college_sophomore'}", "opt_college_sophomore"],
+                  	["#{t 'section.Additional_Information.opt_college_junior'}", "opt_college_junior"], 
+                  	["#{t 'section.Additional_Information.opt_college_senior'}", "opt_college_senior"]],
+                  	["#{@lsd_userprofile.up_collegeyear}"]), :class=>'selectlist_196' %>			  
+                  </td>
+                </tr>
+				<tr>
+                  <td colspan="4">
+                  	<%=t 'section.Additional_Information.txt_research_panels' %>
+					<p align="center">
+					<input type="radio" name="lsd_userprofile[up_panelparticipate]" id="lsd_userprofile_up_panelparticipate" value="1" <%=(@lsd_userprofile.up_panelparticipate==1)?"checked":""%> /><%=t 'section.Additional_Information.opt_research_panels_yes' %>
+					&nbsp;&nbsp;&nbsp;&nbsp;
+					<input type="radio" name="lsd_userprofile[up_panelparticipate]" id="lsd_userprofile_up_panelparticipate" value="0" <%=(@lsd_userprofile.up_panelparticipate==0)?"checked":""%> /><%=t 'section.Additional_Information.opt_research_panels_no' %>					
+					</p>
+				  </td>
+                </tr>
+                <tr>
+                  <td width="124"><img src="/images/spacer-transparent.gif" width="124" height="1" alt="spacer" /></td>
+                  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				  <td width="72"><img src="/images/spacer-transparent.gif" width="72" height="1" alt="spacer" /></td>
+				  <td width="220"><img src="/images/spacer-transparent.gif" width="220" height="1" alt="spacer" /></td>
+				</tr>
+              </table>
+            </div>
+            <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+          </div>
+           <div class="space_green"></div>
+           
+          <div id="endcontent_yellow">
+            <div class="nav_buttons_bottom">			
+				<a href="#" onclick="$('#edit_lsd_userprofile_<%=session[:user_id]%>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_r.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.come_back_later' %>" /></a>
+	  	    </div>			 
+          </div>
+        </div>
+      <td valign="bottom">&nbsp;</td>
+    </tr>
+  </table>
+  
+<% end %> 
+</div>
+
+<script type="text/javascript">
+	$(document).ready(function() {		
+		$('#lsd_userprofile_up_education').change(function() {
+			if(this.value == 'opt_education_college' && $('#lsd_userprofile_up_occupation').val() == 'opt_occupation_student')
+				$('#collegeYear').show();
+			else
+				$('#collegeYear').hide();
+		});
+		$('#lsd_userprofile_up_occupation').change(function() {
+			if(this.value != 'opt_occupation_student'){
+				$('#collegeYear').hide();
+				$('#lsd_userprofile_up_collegeyear').val('');	
+			}				
+			else
+				if($('#lsd_userprofile_up_education').val() == 'opt_education_college')
+					$('#collegeYear').show();
+				else
+					$('#collegeYear').hide();			
+		});
+		
+		$('#endcontent_yellow').corners("bottom 9px");
+		$('#sidebar2, #sidebar3').corners("9px");
+		$('#up_birthday').datepicker({mandatory: true, buttonImageOnly: true, yearRange: '<%=@yearArray[0]%>:<%=@yearArray[(@yearArray.size-1)]%>', gotoCurrent: true, buttonImage: '/images/calendar.gif', showOn: 'both', dateFormat: 'yy-mm-dd', buttonText: "<%= t 'section.Personal_information.lbl_select_date' %>" });
+	});
+</script>

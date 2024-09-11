@@ -1,0 +1,228 @@
+<% form_for(@lsd_decision) do |f|  %>
+<%= hidden_field_tag :submit_decisiontools, 'value' => 1  %>
+<%= hidden_field_tag :comeback, "0" %>
+<%= hidden_field_tag :actualtools, @tools.join(",").to_s %>
+  <div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+      	
+      	<div class="nav_title"><%=t 'section.Select_Tool.title_select_tools' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=@back_url%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+		</div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup"><%=t 'section.Select_Tool.txt_instructions_your_tools' %></div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+      </div>
+      <div class="space"></div>
+      <div class="note_tool_recommended"><img src="/images/simonrecommendation.gif" /><br /><%=t 'section.Select_Tool.txt_simon_recommends'%></div>
+	  <div class="note_yellow_tools">
+        <table width="618" border="0" cellpadding="2" cellspacing="0">
+          <tr>
+            <td width="72" align="left" valign="middle"><img src="/images/icon-chk_selectedtools_myscores.gif" width="72" height="71" /></td>
+            <td width="20" valign="top">
+            	<%= check_box_tag("lsd_decision[d_selectedtools][]", "chk_selectedtools_myscores", ((!@tools.nil? && @tools.include?("chk_selectedtools_myscores")) || (@tools.size==0 && @lsd_decision.lsd_checklist_id>0)) ? "checked" : false, :id=>'check_myscores', :class=>'checktools') %>
+			</td>
+            <td valign="top">
+            	<strong><%=t 'section.Select_Tool.chk_selectedtools_myscores' %></strong><br /><%=t 'section.Select_Tool.hlp_inbox_myscores' %><br /><br />
+				<div style="float:left"><%=t 'section.Select_Tool.hlp_inbox_myscores_time' %></div><div style="float:right"><%=link_to "#{t 'section.Select_Tool.lnk_more'}", "#", "class"=>"lnk_helpbox", "id"=>"lnk_help_scores" %></div>
+			</td>
+          </tr>
+        </table>
+      </div>
+      <div class="note_inf_yellow-tools"><img src="/images/down-yellow-tools.jpg" alt=".." width="639" height="10" /></div>
+     <div class="space"></div>
+	 
+	  <div class="note_tool_recommended">
+	 	<% if @recommendedtool["tool"]=="lifematch" %>
+		<img src="/images/simonrecommendation.gif" /><br /><%=t 'section.Select_Tool.txt_simon_recommends'%>
+		<% end %>
+	  </div>
+      <div class="note_yellow_tools">
+        <table width="618" border="0" cellpadding="2" cellspacing="0">
+          <tr>
+            <td width="72" align="left" valign="top"><img src="/images/icon-chk_selectedtools_mylifematch.gif" width="72" height="71" /></td>
+            <td width="20" valign="top">
+            	<input type="checkbox" name="lsd_decision[d_selectedtools][]" value="chk_selectedtools_mylifematch" <%=(!@tools.nil? && @tools.include?("chk_selectedtools_mylifematch")) ? "checked" : "" %> <%=@disable_lifematch %> id='check_myscores' class='checktools' />
+			</td>
+            <td valign="top" align="left">
+            	<strong><%=t 'section.Select_Tool.chk_selectedtools_mylifematch' %></strong>
+				<br /><%=t 'section.Select_Tool.hlp_inbox_lifematch' %><br /><br />
+            	<div style="float:left"><%=t 'section.Select_Tool.hlp_inbox_lifematch_time' %></div><div style="float:right"><%=link_to "#{t 'section.Select_Tool.lnk_more'}", "#", "class"=>"lnk_helpbox", "id"=>"lnk_help_lifematch" %></div>
+				<br />
+				<span class="red"><%=@lifematch_user_message%></span> <%if(@lifematch_user_message!="")%>"<%= link_to "#{t 'section.Life_Profile.title_home'}", lsd_lifeprofiles_path, :class=>'managebold' %>"<% end %>
+			</td>
+          </tr>
+        </table>
+      </div>	        
+      <div class="note_inf_yellow-tools"><img src="/images/down-yellow-tools.jpg" alt=".." width="639" height="10" /></div>	  
+      <div class="space"></div>
+	  
+	  <div class="note_tool_recommended">
+	  	<% if @recommendedtool["tool"] == "pointsofview" %>
+		<img src="/images/simonrecommendation.gif" /><br /><%=t 'section.Select_Tool.txt_simon_recommends'%>
+		<% end %>
+	  </div>
+      <div class="note_yellow_tools">
+        <table width="618" border="0" cellpadding="2" cellspacing="0">
+          <tr>
+            <td width="72" align="left" valign="middle"><img src="/images/icon-chk_selectedtools_mypointsofview.gif" width="72" height="71" /></td>
+            <td width="20" valign="top">
+				<%= check_box_tag("lsd_decision[d_selectedtools][]","chk_selectedtools_mypointsofview", (!@tools.nil? && @tools.include?("chk_selectedtools_mypointsofview")) ? "checked" : false, :id=>'check_myscores', :class=>'checktools') %>
+			</td>
+            <td valign="top">
+            	<strong><%=t 'section.Select_Tool.chk_selectedtools_mypointsofview' %></strong><br /><%=t 'section.Select_Tool.hlp_inbox_pointofview' %><br /><br />
+               	<div style="float:left"><%=t 'section.Select_Tool.hlp_inbox_pointofview_time' %></div><div style="float:right"><%=link_to "#{t 'section.Select_Tool.lnk_more'}", "#", "class"=>"lnk_helpbox", "id"=>"lnk_help_pointsofview" %></div>
+			</td>
+          </tr>
+        </table>
+      </div>
+      <div class="note_inf_yellow-tools"><img src="/images/down-yellow-tools.jpg" alt=".." width="639" height="10" /></div>
+      <div class="space"></div>
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%=@back_url%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a><!-- <%=t 'section.Alternatives.title_alternatives' %> -->
+		</div>
+    </div>
+  </div>
+
+<% end %>
+
+<div id="helpdialog_scores" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Select_Tool.chk_selectedtools_myscores' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'section.Select_Tool.hlp_greeninbox_myscores' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+<div id="helpdialog_lifematch" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Select_Tool.chk_selectedtools_mylifematch' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'section.Select_Tool.hlp_greeninbox_lifematch' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+<div id="helpdialog_pointsofview" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Select_Tool.chk_selectedtools_mypointsofview' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'section.Select_Tool.hlp_greeninbox_pointofview' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<!-- Debug -->
+<!--<div style="position: absolute; margin-left:50px; margin-top:550px; background-color:#FFFFFF;">
+    <% debug(params) %>
+</div>-->
+<!-- fin.Debug -->
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#simon_tooltip').show();
+		if($('.checktools').length == $('.checktools:checked').length )
+			$('#check_all').attr('checked','checked');
+		$('#check_all').click(function() {
+			if(this.checked) {
+				$('.checktools').attr('checked','checked');
+			} else {
+				$('.checktools').removeAttr('checked');
+			}
+		});
+		$('.checktools').click(function() {
+			if($('.checktools').length == $('.checktools:checked').length )
+				$('#check_all').attr('checked','checked');
+			else 
+				$('#check_all').removeAttr('checked');
+		});
+		$('#endcontent_yellow').corners("bottom 9px");	
+		
+		
+		var hpclosed_scores = true;
+		$('#helpdialog_scores').jqDrag('.jqDrag').jqm({ 
+			overlay: 0,
+			onShow: function(h) {
+				/* callback executed when a trigger click. Show notice */
+					hbpos = $('#lnk_help_scores').offset();
+					$('#helpdialog_scores').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
+					h.w.slideDown();
+					hpclosed_scores = !hpclosed_scores;
+			},
+			onHide: function(h) {
+				/* callback executed on window hide. Hide notice, overlay. */
+				h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+				hpclosed_scores = !hpclosed_scores;
+			} 
+		});// end helpdialog scores
+		$('#lnk_help_scores').click(function() {
+			if(hpclosed_scores) {
+				$('#helpdialog_scores').jqmShow();
+			} else {
+				$('#helpdialog_scores').jqmHide();
+			}
+			return false;
+		});// end click link scores
+		
+		var hpclosed_lifematch = true;
+		$('#helpdialog_lifematch').jqDrag('.jqDrag').jqm({ 
+			overlay: 0,
+			onShow: function(h) {
+				/* callback executed when a trigger click. Show notice */
+					hbpos = $('#lnk_help_lifematch').offset();
+					$('#helpdialog_lifematch').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
+					h.w.slideDown();
+					hpclosed_lifematch = !hpclosed_lifematch;
+			},
+			onHide: function(h) {
+				/* callback executed on window hide. Hide notice, overlay. */
+				h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+				hpclosed_lifematch = !hpclosed_lifematch;
+			} 
+		});// end helpdialog lifematch
+		$('#lnk_help_lifematch').click(function() {
+			if(hpclosed_lifematch) {
+				$('#helpdialog_lifematch').jqmShow();
+			} else {
+				$('#helpdialog_lifematch').jqmHide();
+			}
+			return false;
+		});// end click link lifematch		
+		
+		var hpclosed_pointsofview = true;
+		$('#helpdialog_pointsofview').jqDrag('.jqDrag').jqm({ 
+			overlay: 0,
+			onShow: function(h) {
+				/* callback executed when a trigger click. Show notice */
+					hbpos = $('#lnk_help_pointsofview').offset();
+					$('#helpdialog_pointsofview').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
+					h.w.slideDown();
+					hpclosed_pointsofview = !hpclosed_pointsofview;
+			},
+			onHide: function(h) {
+				/* callback executed on window hide. Hide notice, overlay. */
+				h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+				hpclosed_pointsofview = !hpclosed_pointsofview;
+			} 
+		});// end helpdialog pointsofview
+		$('#lnk_help_pointsofview').click(function() {
+			if(hpclosed_pointsofview) {
+				$('#helpdialog_pointsofview').jqmShow();
+			} else {
+				$('#helpdialog_pointsofview').jqmHide();
+			}
+			return false;
+		});// end click link pointsofview
+		
+	});
+	
+	function validate_submit() {
+		if($('.checktools:checked').length != 0)
+			$('#edit_lsd_decision_'+<%= @decisionId %>).trigger('submit');
+		else 
+			alert("<%=t 'Alerts.txt_min_1_tool'%>");
+		return false;
+	}
+</script>
+

@@ -1,0 +1,182 @@
+<% noemail=0 %>
+  <div id="content_none">
+    <div id="upcontent_orange2">    	
+		<div class="nav_title"><%=t 'section.Life_Profile.title_life_profile_summary' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=@next_url%>"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2"><%=t 'section.Life_Profile.txt_instructions_summary' %></div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>		
+    <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+     
+	<div class="subtitle_yellow2"><%=t 'section.Goals.title_your_goals' %><input type="button" name="button2" id="lnk_tip" class="button_print_life_profile_summary" value="<%=t 'navigation.btn_email'%>" />
+   
+    </div>
+    <div class="space_small"></div>
+    <div class="note_yellow2">
+      <table width="513" border="0">
+        <tr>
+          <td align="left" valign="top">
+          	<%  if(@g.empty?) 
+					noemail = noemail+1
+			%>
+					<%= link_to "#{t 'section.Goals.lnk_complete_my_goals'}", @goals_link %>
+			<%	else
+					for goal in @g %>
+	      			 <%= goal.g_goals.to_s + "<br />" %>	
+	    		 <% end  #end for %>
+				<%= link_to "#{t 'navigation.update'}", @goals_link %>
+			<% 	end #end if %>		  </td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-copa.gif" width="71" height="71" /></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_yellow2"><img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" /></div>
+    <div class="space_small"></div>
+    <div class="subtitle_yellow2"><%=t 'section.Situation.title_your_current_situation' %></div>
+    <div class="space_small"></div>
+    <div class="note_yellow2">
+      <table width="513" border="0">
+        <tr>
+          <td align="left" valign="top">
+          	<%  if(@cs.empty?) 
+					noemail = noemail+1
+			%>
+					<%= link_to "#{t 'section.Situation.lnk_complete_my_current_situation'}", @situation_link %>
+			<%	else
+					for situation in @cs %>
+	      			 <%= situation.cs_currentsituation.to_s + "<br />" %>	
+	      		 <% end  #end for %>
+				<%= link_to "#{t 'navigation.update'}", @situation_link %>
+			<% 	end #end if %>		  </td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-calendar.gif" width="71" height="71" /></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_yellow2"><img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" /></div>
+    <div class="space_small"></div>
+    <div class="subtitle_yellow2"><%=t 'section.Personality.title_your_personality_type' %></div>
+    <div class="space_small"></div>
+    <div class="note_yellow2">
+       <table width="513" border="0">
+        <tr>
+          <td align="left" valign="top">
+			<%  if(@pt.nil?) 
+					noemail = noemail+1
+			%>
+					<%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>   	 	  </td>
+          <td width="80" align="right" valign="middle"></td>
+          <td width="80" align="right" valign="middle"></td>
+			<%	else 
+					if(@pt.pt_tieparams.to_s != "foo" ) 
+						noemail = noemail+1
+			%>
+						<%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>
+  		  </td>
+          <td width="80" align="right" valign="middle"></td>
+          <td width="80" align="right" valign="middle"></td>
+				 <% else #personality already selected %>			
+    		<strong><%=t 'section.Personality.txt_inbox_dominant' %></strong>: <%=t "section.Personality.#{@pt.pt_dominanttype}" %><br />
+			<div class="pt_featureslist">
+		    <% @typedetails.each do |key,value| 	
+				if(key == @actualPersonality_dominant.to_s)
+					value.each do |typedetail| %>
+            <%=t "section.Personality.#{typedetail}" %>, 
+            <% 		end #end value.each 
+				end #end if
+			end #end typedetails.each %>
+			</div>
+            <strong><%=t 'section.Personality.txt_inbox_alternative' %></strong>: <%=t "section.Personality.#{@pt.pt_alternativetype}" %><br />
+			<div class="pt_featureslist">
+		    <% @typedetails.each do |key,value| 	
+				if(key == @actualPersonality_alternative.to_s)
+					value.each do |typedetail| %>
+            <%=t "section.Personality.#{typedetail}" %>,
+            <% 		end #end value.each 
+				end #end if
+			end #end typedetails.each %>
+			</div>
+					<%= link_to "#{t 'navigation.update'}", @personality_link %>
+		  </td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-<%= h @pt.pt_dominanttype %>.gif" width="71" height="71" /></td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-<%= h @pt.pt_alternativetype %>.gif" alt=".." width="71" height="71" /></td>	
+          <%	    end  #end if tieparams %>						  
+		 <%   end #end if empty %>          
+        </tr>
+      </table>
+	</div>
+    <div class="note_inf_yellow2"><img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" /></div>
+    <div class="space_small"></div>
+    <div class="subtitle_yellow2"><%=t 'section.Activities.title_your_favorite_activities' %></div>
+    <div class="space_small"></div>
+    <div class="note_yellow2">
+    	<table width="513" border="0">
+        <tr>
+          <td align="left" valign="top">          	
+   	<%  if(@fa.empty?) 
+			noemail = noemail+1
+	%>
+		<%= link_to "#{t 'section.Activities.lnk_complete_my_favorite_activities'}", @activities_link %>
+	<%	else %>      
+			<%	for activity in @fa %>
+				<%= h activity.fa_name %> <br />
+			<% end %>
+			<%= link_to "#{t 'navigation.update'}", @activities_link %>
+	  <% 	end #end if %>	  	  </td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-activities.gif" alt=".." width="71" height="71" /></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_yellow2"><img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" /></div>
+    <br />
+<div class="space_small"></div>
+    <div class="subtitle_yellow2"><%=t 'section.Decision_Style.title_your_decision_style' %></div><br />
+
+<div class="note_yellow2">
+    	<%  if(@ds.nil?) 
+				noemail = noemail+1
+		%>
+				<%= link_to "#{t 'section.Decision_Style.lnk_complete_my_decision_style'}", @decisionstyle_link %>
+		<%	@back_url = new_lsd_decisionstyle_path
+			else %>
+      <table width="513" border="0">
+        <tr>
+          <td align="left" valign="top"><%=t "section.Decision_Style.#{@ds.ds_style}" %><br />
+				<%= link_to "#{t 'navigation.update'}", @decisionstyle_link %>
+		  </td>
+          <td width="80" align="right" valign="top"><img src="/images/icon-small-<%= @ds.ds_style %>.gif" alt=".." width="71" height="71" /></td>
+        </tr>
+      </table>
+	  <%	end #end if nil %>
+    </div>
+    <div class="note_inf_yellow2"><img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" /></div>
+    <div class="space_small"></div>
+    <br />
+     </div>
+    <div id="endcontent_orange2">
+    	<div class="nav_buttons_bottom">
+			<a href="<%=@next_url%>"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>      
+    </div>
+  </div>
+  <div id="sidebar_right"> 
+   <a href="<%= lsd_decisions_path+'/new' %>">
+  	<img src="/images/<%=@locale%>/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="150" height="200" class="hidden_item" border="0" />
+	<img src="/images/<%=@locale%>/decision_btn_normal.jpg" alt="<%=t 'navigation.start_new_decision'%>" name="decision_btn" width="150" height="200" id="decision_btn" border="0" />
+   </a>
+   <div id="fan_facebook">
+    <fb:fan profile_id="109104300866" stream="" connections="" height="80" width="190" css="http://www.letsimondecide.com/stylesheets/facebook_style.css?1"></fb:fan><div style="font-size:8px; padding-left:10px"></div><a href="http://twitter.com/LetSimonDecide" target="_blank"><img src="/images/twitter_button.gif" alt="simon on twitter" style="padding-right:10px;" /></a>
+   </div>
+  </div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#endcontent_orange2').corners("bottom 9px");
+		<% if noemail >0 %>
+		 $('#lnk_tip').hide();
+		<% end %>
+	});
+</script>

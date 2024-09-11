@@ -1,0 +1,114 @@
+	<table style="background-color: #ecc013;width: 715px;" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<td><img src="<%=t 'Emailer.simonURL' %>images/email_top.gif" alt=".." width="715" height="8" /></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; width: 685px; font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: normal; color: #FFFFFF; padding: 10px 0 12px 30px; text-align: left; "><%=t 'section.Action_Plan.title_actionplan'%></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; padding: 10px">
+		<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+		<tr>
+			<td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-orange4.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		<tr>
+			<td bgcolor="#ffffff" style="font-family:arial,helvetica,sans-serif; padding-left: 15px; font-size:12px; padding-right: 15px;"><%=@user_message%></td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-orange.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		</table>
+    	</td>
+ 	</tr>
+ 	<tr>
+ 		<td style="padding: 10px;">
+		<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+		<tr>
+			<td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		<tr>
+			<td bgcolor="#FFFFFF">
+			<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+			<tr>
+				<td align="left" valign="top" style="font-family:arial,helvetica,sans-serif;font-size: 12px;">
+				<%=t 'section.Action_Plan.txt_date_time' %>: <%=@decisionCreateDate%><br />
+				<%=t 'section.Action_Plan.txt_decision_name' %>: <%=@lsd_decisionInfo.d_name%><br />
+				<%=t 'section.Action_Plan.txt_decision_objective' %>: <%=@lsd_decisionInfo.d_objective%><br />
+				<%=t 'section.Action_Plan.txt_best_alternative' %>: <%=@bestalternative%>
+				</td>
+			</tr>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		</table>
+    	</td>
+ 	</tr>
+ 	<tr>
+ 		<td style="padding: 10px;">
+		<table width="685" border="0" cellpadding="0" cellspacing="0" align="center">
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-yellow7.jpg" width="191" height="8" /></td>
+			<td width="5"></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-yellow7.jpg" width="148" height="8" /></td>
+			<td width="5"></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-yellow7.jpg" width="125" height="8" /></td>
+			<td width="5"></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-yellow7.jpg" width="206" height="8" /></td>
+		</tr>
+		<tr style="font-family:arial,helvetica,sans-serif;font-size:12px">
+			<td align="center" bgcolor="#FFFFFF" style="font-family:arial,helvetica,sans-serif;font-size:14px"><strong><%=t 'section.Action_Plan.txt_what_next' %></strong></td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF"><strong><%=t 'section.Action_Plan.txt_who_responsible' %></strong></td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF"><strong><%=t 'section.Action_Plan.txt_when' %></strong></td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF"><strong><%=t 'section.Action_Plan.txt_status' %></strong></td>
+		</tr>
+		<tr style="font-family:arial,helvetica,sans-serif;font-size:12px">
+			<td align="center" bgcolor="#FFFFFF">
+			<% for i in 0 .. @all_what.size-1 do %>
+			<br /><strong><%=i+1%>.</strong>&nbsp;<%=@all_what["w_#{i}"]%><br />
+			<% end %>
+			<br />
+			</td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF">
+			<% for i in 0 .. @all_who.size-1 do %>
+			<br /><%=@all_who["w_#{i}"]%><br />
+			<% end %>
+			<br />
+			</td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF">
+			<% for i in 0 .. @all_when.size-1 do %>
+			<br /><%=@all_when["w_#{i}"]%><br />
+			<% end %>
+			<br />
+			</td>
+			<td></td>
+			<td align="center" bgcolor="#FFFFFF">
+			<% for i in 0 .. @all_status.size-1 do
+			temp = @all_status["w_#{i}"] %>
+			<br /><%=(t "section.Action_Plan.#{temp}")%><br />
+			<% end %>
+			</td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow7.jpg" width="191" height="8" /></td>
+			<td></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow7.jpg" width="148" height="8" /></td>
+			<td></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow7.jpg" width="125" height="8" /></td>
+			<td></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow7.jpg" width="206" height="8" /></td>
+		</tr>
+		</table>
+    	</td>
+ 	</tr>
+ 	<tr>
+		<td><img src="<%=t 'Emailer.simonURL' %>images/email_end.gif" alt=".." width="715" height="8" /></td>
+ 	</tr>
+ 	</table>

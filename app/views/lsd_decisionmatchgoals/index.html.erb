@@ -1,0 +1,18 @@
+<h1>Listing lsd_decisionmatchgoals</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_decisionmatchgoal in @lsd_decisionmatchgoals %>
+  <tr>
+    <td><%= link_to 'Show', lsd_decisionmatchgoal %></td>
+    <td><%= link_to 'Edit', edit_lsd_decisionmatchgoal_path(lsd_decisionmatchgoal) %></td>
+    <td><%= link_to 'Destroy', lsd_decisionmatchgoal, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_decisionmatchgoal', new_lsd_decisionmatchgoal_path %>

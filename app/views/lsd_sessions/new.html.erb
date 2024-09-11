@@ -1,0 +1,73 @@
+<% form_tag lsd_session_path, :id=>"new_lsd_session1"  do %>
+<div id="content_internal">
+  <div class="upcontent_yellow2"><%=t 'section.Login.title_new_users' %></div>
+  <div id="content_green2">
+    <div id="upcontent_green2"><%=@pagetitle%></div>
+    <div class="note_green2">
+      <table width="515" border="0" align="center" cellpadding="0">
+        <tr>
+          <td valign="top" colspan="3" height="26"><%=@text%></td>
+        </tr>
+        <tr>
+          <td valign="top" height="22"><%=t 'section.Login.lbl_login_username' %>:</td>
+          <td align="right" valign="top"><input name="login" type="text" id="login" class="input1 required" <%=(!flash[:actuallogin].nil? ? "value=\"#{flash[:actuallogin]}\"" : "")%> /></td>
+          <td align="right" valign="top">&nbsp;</td>
+        </tr>
+        <tr>
+          <td valign="top" height="22"><%=t 'section.Login.lbl_login_password' %>:</td>
+          <td align="right" valign="top"><input name="password" type="password" id="password1" height="22" class="input1 required" /></td>
+          <td align="right" valign="top"><%=link_to "#{t 'topbar.forgot_password'}", lsd_users_path+"/show/forgotpassword" %></td>
+        </tr>
+        <tr>
+          <td valign="top" height="22"><%=t 'section.Login.lbl_login_language' %>:</td>
+          <td align="right" valign="top">
+          	<select id="locale" name="locale">
+          		<% for locale in LOCALES_AVAILABLE do %>
+                          <option value="<%=locale%>" <%=(locale==I18n.locale)?"selected":"" %>><%=t "topbar.#{locale}"%> </option>
+                        <% end %>
+          	</select>
+          </td>
+          <td align="right" valign="top">&nbsp;</td>
+        </tr>
+        <tr>
+          <td valign="top" height="22">&nbsp;</td>
+          <td align="right" valign="top"><input type="submit" name="login" class="submit button" value="<%=t 'navigation.login' %>" /></td>
+          <td align="right" valign="top">&nbsp;</td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green2"><img src="/images/down-green3.jpg" alt=".." width="605" height="10" /></div>
+    <div class="endcontent_green2"><img src="/images/foot-green3.gif" alt=".." /></div>
+  </div>
+  <div class="content_yellow_session">
+      <div class="inside_yellow2">
+	      <p><%=t 'section.Register.txt_sign_profile_facebook'%></p>
+	      <div class="light">
+	      <fb:login-button size="medium" background="light" length="short" onlogin="auth_using_fb();"></fb:login-button></div>
+	      <p><%=t 'section.Register.txt_connect_facebook_desicion'%></p>
+	        <%=t 'section.Login.text_if_no_registerer' %><br />
+                <strong>
+                <% if params[:ch].nil? %>
+                  <%= link_to "#{t 'section.Login.lnk_click_here'}", new_lsd_user_path %>
+                <% else %>
+                  <%= link_to "#{t 'section.Login.lnk_click_here'}", new_lsd_user_path + "?ch=#{params[:ch]}" %>
+                <% end %>
+                </strong>
+	      </p>
+      </div>
+     <div class="endcontent_inside_yellow1"></div>
+  </div>
+  <div class="endcontent_inside_yellow2"></div>
+</div>
+<% end %>
+
+<% if !flash[:forgotPswdEmail].nil? %>
+  <div class="errorExplanation" id="alertError"><h2><%=t 'section.Login.lnk_forgot_password'%></h2><p><%=flash[:forgotPswdEmail]%></p></div>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#alertError').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('#alertError').jqmShow();
+	});
+  </script>  
+  <% flash[:forgotPswdEmail] = nil 
+	end %>

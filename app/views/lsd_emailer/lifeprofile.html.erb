@@ -1,0 +1,182 @@
+	<table style="background-color: #ecc013;width: 715px;" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<td><img src="<%=t 'Emailer.simonURL' %>images/email_top.gif" alt=".." width="715" height="8" /></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; width: 685px; font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: normal; color: #FFFFFF; padding: 10px 0 12px 30px; text-align: left; "><%=t 'section.Life_Profile.title_life_profile_summary'%></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; padding: 10px">
+		<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+		<tr>
+			<td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-orange4.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		<tr>
+			<td style="background-color:#fff;padding-left:15px;padding-right:15px;font-family:arial,helvetica,sans-serif;font-size:12px;"><%=@user_message%></td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-orange.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		</table>
+    	</td>
+ 	</tr>
+ 	<tr>
+ 		<td style="padding-top:10px;">
+<%  if(!@g.empty?) %>
+	<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin-right: 15px;margin-left: 15px;">
+		<%=t 'section.Goals.title_your_goals_email' %>
+	</p>
+	<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+	   <tr>
+	     <td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	   <tr>
+	     <td bgcolor="#FFFFFF">
+	     	<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+	        <tr>
+	          <td style="font-family:arial,helvetica,sans-serif;font-size:12px;">
+	    		<%	for goal in @g %>
+	      			 <%= goal.g_goals.to_s + "<br />" %>
+	    		 <% end  #end for %>
+			  </td>
+			  <td width="80" align="right" valign="middle"><img src="<%=t 'Emailer.simonURL' %>images/icon-small-copa.gif" width="71" height="71" /></td>
+	       </tr>
+	     </table>
+	     </td>
+	   </tr>
+	   <tr>
+	     <td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	</table>
+<% end %>
+<%  if(!@cs.empty?) %>
+	<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin-right: 15px;margin-left: 15px;">
+		<%=t 'section.Situation.title_your_current_situation_email' %>
+	</p>
+	<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+	   <tr>
+	     <td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	   <tr>
+	     <td bgcolor="#FFFFFF">
+	     	<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+	        <tr>
+	          <td style="font-family:arial,helvetica,sans-serif;font-size:12px;">
+			  	<%	for situation in @cs %>
+	      			 <%= situation.cs_currentsituation.to_s + "<br />" %>
+	      		 <% end  #end for %>
+			  </td>
+			  <td width="80" align="right" valign="middle"><img src="<%=t 'Emailer.simonURL' %>/images/icon-small-calendar.gif" width="71" height="71" /></td>
+	       </tr>
+	     </table>
+	     </td>
+	   </tr>
+	   <tr>
+	     <td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	</table>
+<% 	end #end if %>
+<%  if(!@pt.nil? && @pt.pt_tieparams.to_s == "foo" ) %>
+	<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin-right: 15px;margin-left: 15px;">
+		<%=t 'section.Personality.title_your_personality_type_email' %>
+	</p>
+	<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+	   <tr>
+	     <td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	   <tr>
+	     <td bgcolor="#FFFFFF">
+	     	<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+	        <tr>
+	          <td style="font-family:arial,helvetica,sans-serif;font-size:12px;">
+	    		<strong><%=t 'section.Personality.txt_inbox_dominant' %></strong>: <%=t "section.Personality.#{@pt.pt_dominanttype}" %>
+				<div style="width: 300px;font-size: 9px;font-weight: normal;color: #454B5A;padding: 2px;">
+				    <% @typedetails.each do |key,value|
+						if(key == @actualPersonality_dominant.to_s)
+							value.each do |typedetail| %>
+		            <%=t "section.Personality.#{typedetail}" %>,
+		            <% 		end #end value.each
+						end #end if
+					end #end typedetails.each %>
+				</div>
+	            <strong><%=t 'section.Personality.txt_inbox_alternative' %></strong>: <%=t "section.Personality.#{@pt.pt_alternativetype}" %>
+				<div style="width: 300px;font-size: 9px;font-weight: normal;color: #454B5A;padding: 2px;">
+				    <% @typedetails.each do |key,value|
+					if(key == @actualPersonality_alternative.to_s)
+							value.each do |typedetail| %>
+		            <%=t "section.Personality.#{typedetail}" %>,
+		            <% 		end #end value.each
+						end #end if
+					end #end typedetails.each %>
+				</div>
+			  </td>
+			  <td width="80" align="right" valign="middle">
+				<img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= h @pt.pt_dominanttype %>.gif" width="71" height="71" />
+			  </td>
+	          <td width="80" align="right" valign="middle">
+	          	<img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= h @pt.pt_alternativetype %>.gif" alt=".." width="71" height="71" />
+			  </td>
+	       </tr>
+	     </table>
+	     </td>
+	   </tr>
+	   <tr>
+	     <td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	</table>
+<%   end #end if empty %>
+<%  if(!@fa.empty?) %>
+	<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin-right: 15px;margin-left: 15px;">
+		<%=t 'section.Activities.title_your_favorite_activities_email' %>
+	</p>
+	<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+	   <tr>
+	     <td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	   <tr>
+	     <td bgcolor="#FFFFFF">
+	     	<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+	        <tr>
+	          <td style="font-family:arial,helvetica,sans-serif;font-size:12px;">
+	    		<%	for activity in @fa %>
+				<%= h activity.fa_name %> <br />
+				<% end %>
+			  </td>
+			  <td width="80" align="right" valign="middle"><img src="<%=t 'Emailer.simonURL' %>images/icon-small-activities.gif" alt=".." width="71" height="71" /></td>
+	       </tr>
+	     </table>
+	     </td>
+	   </tr>
+	   <tr>
+	     <td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	</table>
+<% 	end #end if %>
+<%  if(!@ds.nil?) %>
+	<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin-right: 15px;margin-left: 15px;">
+		<%=t 'section.Decision_Style.title_your_decision_style_email' %>
+	</p>
+	<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+	   <tr>
+	     <td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	   <tr>
+	     <td bgcolor="#FFFFFF">
+	     	<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+	        <tr>
+	          <td style="font-family:arial,helvetica,sans-serif;font-size:12px;"><%=t "section.Decision_Style.#{@ds.ds_style}" %><br /></td>
+	          <td width="80" align="right" valign="middle"><img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= @ds.ds_style %>.gif" alt=".." width="71" height="71" /></td>
+	       </tr>
+	     </table>
+	     </td>
+	   </tr>
+	   <tr>
+	     <td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+	   </tr>
+	</table>
+<%	end #end if nil %>
+<div style="width: 715px"><img src="<%=t 'Emailer.simonURL' %>images/email_end.gif" alt=".." width="715" height="8" /></div>
+<div id="endcontent_orange2"></div>
+		</td>
+	</tr>
+	</table>

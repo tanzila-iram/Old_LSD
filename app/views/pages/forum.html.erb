@@ -1,0 +1,27 @@
+<div id="submenucontent">
+	<a href="/"><%=t 'Breadcrumbs.home'%></a> <img src="/images/arrow.gif" alt=".." width="5" height="9" />
+	<a href="#"><%=t 'Breadcrumbs.page_forum' %></a>
+</div>
+<div id="headcontent"></div>
+<div id="content_internal">
+  <div id="content_gray">
+    <div id="upcontent_orange"><%=t 'pages.Forums.title_forums' %></div>
+    <div class="note_orangesup_back">
+    <div class="space"></div>
+      <div class="note_orangesup">&nbsp;</div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="685" height="10" /></div>
+    </div>
+    <div class="endcontent_2"><img src="/images/foot-orange3.gif" alt=".." width="715" height="8" /></div>
+    <div class="space"></div>
+  </div>
+
+  <div id="sidebar"> 
+  <a href="<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>"> 
+  		<img src="/images/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="146" height="121" class="hidden_item" border="0" /> 
+		<img src="/images/decision_btn_normal.jpg" alt="<%=t 'navigation.start_new_decision'%>" name="decision_btn" width="146" height="121" id="decision_btn" border="0" />
+	</a>
+    <h2><%=t 'navigation.start_new_decision'%></h2>
+  </div>
+  
+</div>  
+  

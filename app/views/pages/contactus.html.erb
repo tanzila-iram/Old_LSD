@@ -1,0 +1,79 @@
+<div id="content_home_left">
+  <div id="content_gray">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'pages.ContactUs.title_contact_us' %></div>
+	</div>
+    <div class="note_orangesup_backcontent">
+	<table width="720" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="353"><img src="/images/top-orange_contact.gif" width="353" height="10" /></td>
+    <td width="14"></td>
+    <td width="353"><img src="/images/top-orange_contact.gif" width="353" height="10" /></td>
+  </tr>
+  <tr>
+    <td valign="top" bgcolor="#FFFFFF" class="note_orangesup_contact"><table width="313" border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td valign="top"><%=t 'pages.ContactUs.txt_support'%> <%=t 'navigation.email_support'%>
+            <p><%=t 'pages.ContactUs.txt_contact'%> <%=t 'navigation.email_media'%><br />
+              <%=t 'pages.ContactUs.txt_get_back'%><br /><br />
+			  <%=t 'pages.ContactUs.txt_build_solutions'%></p>
+			  <%=t 'pages.ContactUs.txt_email_address'%><br />
+                  <%=t 'section.company_name' %><br />
+				  <%=t 'pages.ContactUs.txt_addr_1'%><br />            
+				  <%=t 'pages.ContactUs.txt_addr_2'%></td>
+      </tr>
+    </table></td>
+    <td valign="top">&nbsp;</td>
+    <td valign="top" bgcolor="#FFFFFF" class="note_orangesup_contact">
+	    <%  form_tag "/pages/contactusemail", :id=>"pages_form", :class=>"page", :action=>"contactusemail", :method=> :post do %>		
+	      <table width="313" border="0" align="center" cellpadding="0" cellspacing="3">
+	        <tr>
+	          <td><%=t 'pages.ContactUs.txt_inbox_name'%>:</td>
+	          <td align="right"><input name="name" id="name" type="text" class="input1 required" size="43" width="160" height="20"/></td>
+	        </tr>
+	        <tr>
+	          <td><%=t 'pages.ContactUs.txt_inbox_email'%>:</td>
+	          <td align="right"><input name="email" id="email" type="text" class="input1 required email" size="43" width="160" height="20"/></td>
+	        </tr>
+	        <tr>
+	          <td><%=t 'pages.ContactUs.txt_inbox_subject'%>:</td>
+	          <td align="right"><input name="subject" id="subject" type="text" class="input1 required" size="43" width="160" height="20"/></td>
+	        </tr>
+	        <tr>
+	          <td><%=t 'pages.ContactUs.txt_inbox_message'%>:</td>
+	          <td align="right"><textarea name="message" id="message" cols="30" rows="5" class="required"></textarea></td>
+	        </tr>
+	        <tr>
+	          <td>&nbsp;</td>
+	          <td align="right"><input type="submit" name="button" class="button_orange" value="<%=t 'pages.ContactUs.btn_send_email'%>" /></td>
+	        </tr>
+	      </table>
+	    <% end %>
+	</td>
+  </tr>
+  <tr>
+    <td><img src="/images/end-orange_contact.gif" width="353" height="10" /></td>
+    <td></td>
+    <td><img src="/images/end-orange_contact.gif" width="353" height="10" /></td>
+  </tr>
+</table>
+
+      </div>
+  </div> 
+</div>
+
+<% if @contactOk == 1 %>
+  <div class="errorExplanation" id="errorExplanation"><h2><%=t 'pages.ContactUs.title_contact_us'%></h2><p><%=t 'pages.ContactUs.txt_contact_send_email_alert'%></p></div>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('#errorExplanation').jqmShow();
+	});
+  </script>
+<% end %>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.note_orangesup_backcontent, #content_yellow').corners("bottom 12px");
+	});
+</script>

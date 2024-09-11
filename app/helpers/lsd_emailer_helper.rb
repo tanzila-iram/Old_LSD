@@ -1,0 +1,2 @@
+module LsdEmailerHelper
+end

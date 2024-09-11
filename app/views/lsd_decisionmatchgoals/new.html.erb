@@ -1,0 +1,87 @@
+<% form_for(@lsd_decisionmatchgoal) do |f| %>
+<%= f.hidden_field :lsd_goals_id, 'value' => @actualGoal  %>
+<%= hidden_field_tag :comeback, "0" %>
+<div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Match_Goals.title_match_goals' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=@back_url%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);jQuery('#new_lsd_decisionmatchgoal').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="javascript:$('#new_lsd_decisionmatchgoal').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup"><%=t 'section.Match_Goals.txt_instructions_match_goals' %><br />
+        </div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+      </div>
+      <div class="space_12"></div>
+      <div class="note_yellow"><br />
+        <table class="table_text" border="0" align="center" cellspacing="6">
+          <tr>
+            <td height="32"><img src="/images/icon<%=@count+1%>.gif" alt=".." width="32" height="32" /></td>
+            <td width="446" align="center" background="/images/background-alternatives.jpg"><h4><%= @actualGoal_name %></h4></td>
+            
+          </tr>		  
+          <tr>
+            <td height="32" colspan="2" align="right"><table width="450" border="0" align="right">            	
+  <tr>
+                  <td align="left" with="100%">
+                  	<%  checkall = Array.new
+					    i = 0
+						for alternative in @lsd_alternatives do 							
+							checkall[i] = alternative.id 
+							i = i + 1
+					%>
+					<label>
+						<%= check_box_tag("lsd_decisionmatchgoal[dmg_alternativesmatch][]",alternative.id, false, 'id'=>"alternative_#{i}", :class=>"checkalternative") %><%= alternative.da_name %>
+					</label>
+					<% 	end %>
+					<label>
+						<%= check_box_tag("neither", 0, false, 'id'=>"neither") %><%=t 'navigation.opt_neither'%>
+					</label>
+				  </td>
+                </tr>
+              </table></td>
+          </tr>
+        </table>
+        <br />
+      </div>
+          <div class="note_inf_yellow"></div>
+     		 <div class="space_12"></div> 
+	  		<%= hidden_field_tag :alternatives, checkall.join(":")  %>
+			<%= hidden_field_tag :g_importance, @actualGoal_importance  %>
+      
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%=@back_url%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);jQuery('#new_lsd_decisionmatchgoal').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="javascript:$('#new_lsd_decisionmatchgoal').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+    </div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		//$('.note_yellow4 :checkbox').CheckImg('checkbox_0.gif', 'checkbox_y.gif', '/images/');
+		$('#endcontent_yellow').corners("bottom 9px");
+		
+		if($('.checkalternative:checked').length > 0 )
+			$('#neither').removeAttr('checked');
+		$('#neither').click(function() {
+			if(this.checked) {
+				$('.checkalternative').removeAttr('checked');
+			}
+		});
+		$('.checkalternative').click(function() {
+			if($('.checkalternative:checked').length ==0 )
+				$('#neither').attr('checked','checked');
+			else 
+				$('#neither').removeAttr('checked');
+		});
+	});
+</script>
+
+	
+
+

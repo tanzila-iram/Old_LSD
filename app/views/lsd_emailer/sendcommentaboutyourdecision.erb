@@ -1,0 +1,11 @@
+<p>
+        <%=@name.to_s + " " %><%=t 'Emailer.commentaboutyourdecision.txt_commentnote' %>
+		<br /><br />
+        <%=t 'Emailer.commentaboutyourdecision.txt_namedecision' %> <%= @name_decision %><br /><br />
+        <%  
+            decision_type_url_name = @locale == "en-US" ? "help-me-decide" : "ayudame-a-decidir"
+        %>
+        <center><a href="<%= "http://www.letsimondecide.com/decision-making/#{decision_type_url_name}/#{@id_decision}?from=emailcomment#subtitle" %>" ><%=t 'Emailer.commentaboutyourdecision.txt_followlink' %></a></center>
+</p>
+
+<p><br /><%=t 'Emailer.welcome.txt_thanks'%></p>

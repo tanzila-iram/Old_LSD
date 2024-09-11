@@ -1,0 +1,89 @@
+<script type="text/javascript">
+//<!--
+$(document).ready(function() {
+	$('#simon_tooltip').html('<div><%=t "section.SimonBubble.howitworks"%></div>').slideDown('slow');
+});
+//-->
+</script>
+<div id="content_home_left">
+ <table width="900" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="177" valign="top"><img src="/images/icons_1.gif" alt="<%=t 'pages.How_It_Works.title_1' %>" width="177" height="147" /></td>
+    <td width="8" valign="top">&nbsp;</td>
+    <td width="177" valign="top"><img src="/images/icons_2.gif" alt="<%=t 'pages.How_It_Works.title_2' %>" width="177" height="147" /></td>
+    <td width="8" valign="top">&nbsp;</td>
+    <td width="177" valign="top"><img src="/images/icons_3.gif" alt="<%=t 'pages.How_It_Works.title_3' %>" width="177" height="147" /></td>
+    <td width="8" valign="top">&nbsp;</td>
+    <td width="177" valign="top"><img src="/images/icons_4.gif" alt="<%=t 'pages.How_It_Works.title_4' %>" width="177" height="147" /></td>
+    <td rowspan="4" valign="top"><div id="sidebar_start"> 
+   <a href="<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>"> 
+  		<img src="/images/<%=session[:locale]%>/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="146" height="121" class="hidden_item" border="0" /> 
+		<img src="/images/<%=session[:locale]%>/decision_btn_normal.jpg" alt="<%=t 'navigation.start_new_decision'%>" name="decision_btn" width="146" height="121" id="decision_btn" border="0" />	</a>
+    <h2><%=t 'navigation.start_new_decision'%></h2>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <% if(session[:user_id].nil?) %>
+      	<input type="button" name="button" class="button_newuser" value="<%=t 'section.Register.btn_home_new_user'%>" onclick="window.location='<%= new_lsd_user_path %>'" />
+      	<br /><%=t 'section.Register.txt_home_sign_up'%>
+	  <% end %>
+  </div></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="/images/icons_bg_top.gif" alt="" width="177" height="12" /></td>
+    <td></td>
+    <td valign="top"><img src="/images/icons_bg_top.gif" alt="" width="177" height="12" /></td>
+    <td></td>
+    <td valign="top"><img src="/images/icons_bg_top.gif" alt="" width="177" height="12" /></td>
+    <td></td>
+    <td valign="top"><img src="/images/icons_bg_top.gif" alt="" width="177" height="12" /></td>
+    </tr>
+  <tr>
+    <td valign="top" class="endgrayround"><table width="177" border="0" cellspacing="8" cellpadding="0">
+      <tr>
+        <td height="62" valign="middle" class="titlehome"><%=t 'pages.How_It_Works.title_1' %></td>
+      </tr>
+      <tr>
+        <td valign="top" class="texthome"><%=t 'pages.How_It_Works.txt_1' %></td>
+      </tr>
+    </table></td>
+    <td>&nbsp;</td>
+    <td valign="top" class="endgrayround"><table width="177" border="0" cellspacing="8" cellpadding="0">
+      <tr>
+        <td height="62" valign="middle" class="titlehome"><%=t 'pages.How_It_Works.title_2' %></td>
+      </tr>
+      <tr>
+        <td valign="top" class="texthome"><%=t 'pages.How_It_Works.txt_2' %></td>
+      </tr>
+    </table></td>
+    <td>&nbsp;</td>
+    <td valign="top" class="endgrayround"><table width="177" border="0" cellspacing="8" cellpadding="0">
+      <tr>
+        <td height="62" valign="middle" class="titlehome"><%=t 'pages.How_It_Works.title_3' %></td>
+      </tr>
+      <tr>
+        <td valign="top" class="texthome"><%=t 'pages.How_It_Works.txt_3' %></td>
+      </tr>
+    </table></td>
+    <td>&nbsp;</td>
+    <td valign="top" class="endgrayround"><table width="177" border="0" cellspacing="8" cellpadding="0">
+      <tr>
+        <td height="62" valign="middle" class="titlehome"><%=t 'pages.How_It_Works.title_4' %></td>
+      </tr>
+      <tr>
+        <td valign="top" class="texthome"><%=t 'pages.How_It_Works.txt_4' %></td>
+      </tr>
+    </table></td>
+    </tr>
+  <tr>
+    <td valign="top"><img src="/images/icons_bg_end.gif" alt="" width="177" height="12" /></td>
+    <td>&nbsp;</td>
+    <td valign="top"><img src="/images/icons_bg_end.gif" alt="" width="177" height="12" /></td>
+    <td>&nbsp;</td>
+    <td valign="top"><img src="/images/icons_bg_end.gif" alt="" width="177" height="12" /></td>
+    <td>&nbsp;</td>
+    <td valign="top"><img src="/images/icons_bg_end.gif" alt="" width="177" height="12" /></td>
+    </tr>
+</table>
+</div>

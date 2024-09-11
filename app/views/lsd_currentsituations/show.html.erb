@@ -1,0 +1,38 @@
+  <div id="note_yellow2">
+    <div id="upcontent_orange2">$title_your_current_situation</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+        <p>$txt_instructions_your_current_situation</p>
+      </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>
+    <div class="content_yellow2">
+	  <% for currentsituation in @lsd_currentsituation %>
+      <div class="current_situation">
+      	<%= currentsituation.cs_currentsituation %>
+      </div>
+	  <% end #end for %>
+    </div>
+    <div id="endcontent_orange2">
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td height="54"><table width="551" border="0" cellpadding="0" cellspacing="4">
+              <tr>
+                <td width="50" align="center" valign="middle">
+                	<%= link_to '$lnk_opt_back', @back_url %>
+				</td>
+                <td width="3" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="208" align="center" valign="middle"><a href="#">$term.Page20.text12</a></td>
+                <td width="14" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="188" align="center" valign="middle">$term.Page20.text13<br />
+                  $term.Page20.text14</td>
+                <td width="4" align="center" valign="middle"><img src="/images/spacer.gif" width="1" height="33" /></td>
+                <td width="52" align="center" valign="middle">
+                	<%= link_to '$lnk_opt_next', @next_url %>
+				</td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+    </div>
+  </div>

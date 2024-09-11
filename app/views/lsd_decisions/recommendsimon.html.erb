@@ -1,0 +1,126 @@
+<script type="text/javascript">
+	var more = 1;
+	var defvals = new Array("<%=t 'section.Recommend_Simon.txt_write_email_here'%>");	
+</script>
+<% # %>
+<%  form_tag "/lsd_emailer/recommendsimon/new", :id=>"new_lsd_emailer_recommend", :class=>"new_lsd_emailer", :action=>"recommendsimon", :method=> :post do %>
+ <div id="content_yellow3">
+    <div id="upcontent_orange3"><%=t 'section.Recommend_Simon.title_recomend_simon'%><br />
+    </div>
+    <div class="note_orangesup_back4">
+      <div class="note_orangesup3"><%=t 'section.Recommend_Simon.txt_instructions'%></div>
+      <div id="endcontent_orange3"><img src="/images/down-orange3.jpg" alt=".." /></div>
+    </div>
+    <div class="note_yellow3">      <br />
+      <table width="600" border="0" align="center" cellpadding="8" cellspacing="0">
+        <tr>
+          <td align="left" valign="middle"><input name="email[recipient_1]" type="text" class="form_recommend email2" value="" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_2]" type="text" class="form_recommend email2" value="" size="43" /></td>
+        </tr>
+        <tr>
+          <td align="left" valign="middle"><input name="email[recipient_3]" type="text" class="form_recommend email2" size="43" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_4]" type="text" class="form_recommend email2" size="43" /></td>
+        </tr>
+        <tr>
+          <td align="left" valign="middle"><input name="email[recipient_5]" type="text" class="form_recommend email2" size="43" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_6]" type="text" class="form_recommend email2" size="43" /></td>
+        </tr>
+		<tr class="obj_1" style="display: none">
+          <td align="left" valign="middle"><input name="email[recipient_7]" type="text" class="form_recommend email2" size="43" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_8]" type="text" class="form_recommend email2" size="43" /></td>
+        </tr>
+		<tr class="obj_2" style="display: none">
+          <td align="left" valign="middle"><input name="email[recipient_9]" type="text" class="form_recommend email2" size="43" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_10]" type="text" class="form_recommend email2" size="43" /></td>
+        </tr>
+		 <tr class="obj_3" style="display: none">
+          <td align="left" valign="middle"><input name="email[recipient_11]" type="text" class="form_recommend email2" size="43" /></td>
+          <td align="right" valign="middle"><input name="email[recipient_12]" type="text" class="form_recommend email2" size="43" /></td>
+        </tr>
+        <tr>
+          <td align="center">&nbsp;</td>
+          <td align="right">
+          	<input type="button" name="more" class="button_yellow" id="more" value="<%=t 'section.Recommend_Simon.btn_add_more'%>" onclick="add_recipients();" />
+		  </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center">
+          	<textarea name="email[message]" class="form_recommend_textarea" id="rec_msg" cols="80" rows="5"><%=t 'section.Recommend_Simon.txt_write_introduction'%></textarea>
+		  </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center">
+          	<input type="submit" name="button2" class="button_yellow" value="<%=t 'section.Recommend_Simon.btn_send'%>" />
+			&nbsp;&nbsp;&nbsp;
+			<input type="button" name="button2" class="button_yellow" value="<%=t 'navigation.btn_cancel'%>" onclick="history.back();" />
+		  </td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green3"><img src="/images/down-yellow5.jpg" alt=".." width="870" height="8" /></div>
+    <div class="space"></div>
+  </div>
+<% end %>  
+  <div id="endcontent_yellow3">
+    <table width="900" border="0" cellpadding="0" cellspacing="0">
+      <tr>
+        <td bgcolor="#EB8D00"><table width="900" border="0" cellpadding="9" cellspacing="0">
+          <tr>
+            <td width="450" height="50" bgcolor="#EB8D00"></td>
+            <td width="200" align="center" valign="middle" bgcolor="#EB8D00">&nbsp;</td>
+            
+            <td width="177" align="center" valign="middle" bgcolor="#EB8D00">&nbsp;</td>
+          </tr>
+        </table></td>
+      </tr>
+      <tr>
+        <td><img src="/images/base-orange2.gif" width="900" height="7" /></td>
+      </tr>
+    </table>	
+  </div>
+  
+<script type="text/javascript">
+	$(document).ready(function() {
+		//hide the left menu contained in the decision layout
+		$('#menu_left').hide();
+
+		$('.email2').val(defvals[0]).focus(function() {
+			if(this.value == defvals[0]) {
+				this.value = "";
+			}
+		}).blur(function() {
+			if(this.value == "") {
+				this.value = defvals[0];
+			}
+		});
+		$('#new_lsd_emailer_recommend').submit(function() {
+			epat = /^[a-z][a-z0-1\.\_\-]*@[a-z][a-z0-9\-\_]*\.[a-z]+(\.[a-z])*$/i
+			nmails = $('.email2').length; 
+			nright = 0;
+			$.each($('.email2'), function(o, v) {
+				if (v.value != defvals[0]) {
+					if (epat.test(v.value)) {
+						nright++;
+					} else {
+						nright = '-1';
+						alert("<%=t 'Alerts.txt_provide_valid_emails' %>");
+						this.focus();
+						return false;
+					}
+				}
+			});
+			if( nright == 0 )	
+				alert("<%=t 'Alerts.txt_min_1_recipient'%>");
+			if ( nright > 0 )
+				return true;
+			return false;
+		});
+		
+	});
+	function add_recipients() {
+		$('.obj_'+more).show();
+		more++; 
+		if(more==4)
+			$('#more').hide();
+	}
+</script>

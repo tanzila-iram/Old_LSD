@@ -1,0 +1,18 @@
+<h1>Listing lsd_decisionstyles</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_decisionstyle in @lsd_decisionstyles %>
+  <tr>
+    <td><%= link_to 'Show', lsd_decisionstyle %></td>
+    <td><%= link_to 'Edit', edit_lsd_decisionstyle_path(lsd_decisionstyle) %></td>
+    <td><%= link_to 'Destroy', lsd_decisionstyle, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_decisionstyle', new_lsd_decisionstyle_path %>

@@ -1,0 +1,82 @@
+<% form_for(@lsd_currentsituation) do |f| %>
+<%= hidden_field_tag :comeback, "0" %>
+  <div id="content_none">
+    <div id="upcontent_orange2">
+    	<div class="nav_title"><%=t 'section.Situation.title_your_current_situation' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=new_lsd_goal_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>		
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+        <%=t 'section.Situation.txt_instructions_your_current_situation' %><br />
+		<div class="helplink"><img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a></div>
+      </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>
+    <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+    <div class="note_yellow2">
+    	<table width="522" border="0" align="center" cellpadding="0" cellspacing="2">
+        <tr>
+          <td width="32" height="37" align="center" valign="bottom"><img src="/images/icon1.gif" alt=".." width="32" height="32" /></td>
+    <td width="460" align="center" valign="middle">
+      <div class="current_situation2">      	
+		      	<%= f.text_field :cs_currentsituation, 'class'=>"textfield_1 required", 'size'=>"64", 'maxlength'=>"50" %>
+	      </div>
+		  </td>
+		</tr>
+		<tr>
+          <td height="37" align="center" valign="bottom"><img src="/images/icon2.gif" alt=".." width="32" height="32" /></td>
+          <td width="460" align="center" valign="middle">
+            <div class="current_situation2">      	
+		      	<input name="situation2" type="text" id="situation2" size="64" width="160" height="20" class="textfield_1" maxlength="50" />
+	        </div>
+		  </td>
+		</tr>
+		<tr>
+          <td height="37" align="center" valign="bottom"><img src="/images/icon3.gif" alt=".." width="32" height="32" /></td>
+          <td width="460" align="center" valign="middle">
+            <div class="current_situation2">      	
+		      	<input name="situation3" type="text" id="situation3" size="64" width="160" height="20" class="textfield_1" maxlength="50" />
+	        </div>
+		  </td>
+		</tr>
+		</table>
+    </div>
+    <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
+	<div id="endcontent_orange2">		
+	  <div class="nav_buttons_bottom">			
+		<a href="<%=new_lsd_goal_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+	  </div>
+	</div>		
+  </div>
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#endcontent_orange2').corners("bottom 9px");
+	});	
+	function validate_submit() {
+		flag = true
+		filled = 0;		
+		$('.textfield_1').each(function() {
+			this.value = $.trim(this.value);
+			if (this.value != "") {
+				if (!validatewords([this.value]))  flag = false //there are restricted words
+				filled++;
+			}
+		});
+		if (flag) {
+			if (filled > 0) 
+				$('#new_lsd_currentsituation').trigger('submit');				
+			else 
+				alert("<%=t 'Alerts.txt_min_1_current_situation' %>");
+		}
+		else{
+			alert("<%=t 'Alerts.txt_review_restricted_words_life'%>");
+		}		
+		return false;
+	}
+</script>

@@ -1,0 +1,93 @@
+<script type="text/javascript">
+	var curvalue = "";
+	var infocus = "";
+</script>
+<% form_for(@lsd_decisionfactor) do |f| %>
+<%= f.hidden_field :df_importance, 'value' => "3"  %>
+<%= hidden_field_tag :factors, @factorList  %>
+<%= hidden_field_tag :actualfactors, @factorList  %>
+<%= hidden_field_tag :importance, @total_factors  %>
+<%= hidden_field_tag :comeback, "0" %>
+  <div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Factors.title_factors_importance' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Decision_Process.title_decision_process' %> -->
+		</div>
+      </div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup">
+        	<%=t 'section.Factors.txt_instructions_factor_importance' %><br />
+			<div class="helplink">
+				<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+			</div>
+        </div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+      </div>
+      <div class="space_12"></div>
+      <div class="note_yellow">
+        <table width="700" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td width="700" valign="top">
+           	  <table width="450" border="0" cellpadding="0" cellspacing="0" align="center">
+                <tr>
+                  <td>
+					<div id="thesortable" class="sortable">
+	                  	<% i = 0 
+						   for decisionfactor in @lsd_decisionfactorData 
+							 i = i + 1
+						%>
+							<div class="portlet whitetextbg torder" id="factor_<%=decisionfactor.id%>" style="width: 424px;"><%= decisionfactor.df_name %></div>
+						<% end %>
+					</div>
+					</td>
+                  </tr>					  
+                  </table>
+				</td>
+                </tr>
+              </table>
+			  </td>            
+          </tr>
+		  <tr>
+		  	<td></td>
+		  	
+		  </tr>
+        </table>
+       
+
+      </div>
+       <div class="note_inf_yellow"><img width="720" height="10" alt=".." src="/images/down-yellow.jpg"/></div>
+      <div class="space_12"></div>
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Decision_Process.title_decision_process' %> -->
+		</div>
+    </div>
+  </div>
+
+<% end %>
+<div class="errorExplanation" id="errorExplanation"><h2><%=t 'section.Factors.title_alert_update_message'%></h2><p><%=t 'section.Factors.txt_alert_update_message'%></p></div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' onclick=\"$('#<%= @jQuery %>').trigger('submit')\" />&nbsp;<input type='button' value='Cancel' class='jqmClose' /></div>"));
+		$('.whitetextbg').corners();
+		$('#endcontent_yellow').corners("bottom 9px");
+		$('#helpdialog').find('p').html("<%=t 'Helpdialog.factors_importance' %>");
+		$('#thesortable').sortable({placeholder: 'ui-state-highlight'});
+		$("#<%= @jQuery %>").submit(function() {
+			fimp = $('#thesortable').sortable('toArray');
+			for ( i=0; i<fimp.length; i++ )
+				fimp[i] = fimp[i].split('_')[1];
+				
+			$('#factors').val(fimp.join('|'));
+		});
+		$('#simon_tooltip').show();
+	});
+	function showmessage()
+	{		
+		$('#errorExplanation').jqmShow();
+	}
+</script>

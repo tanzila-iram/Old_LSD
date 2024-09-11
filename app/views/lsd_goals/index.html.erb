@@ -1,0 +1,18 @@
+<h1>Listing lsd_goals</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_goal in @lsd_goals %>
+  <tr>
+    <td><%= link_to 'Show', lsd_goal %></td>
+    <td><%= link_to 'Edit', edit_lsd_goal_path(lsd_goal) %></td>
+    <td><%= link_to 'Destroy', lsd_goal, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_goal', new_lsd_goal_path %>

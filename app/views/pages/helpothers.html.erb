@@ -1,0 +1,178 @@
+<div id="content_home_left">
+ <div id="content_gray">
+  <div id="content_yellow">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'pages.Public_Decisions.title_public_decisions' %></div>
+    </div>
+    <div class="note_orangesup_back">
+    <div class="space"></div>
+      <div class="note_orangesup">
+      	<%=t 'pages.Public_Decisions.txt_instructions' %><br />		
+	    <%#t 'pages.Public_Decisions.txt_change_decisions_language'%>&nbsp;
+		<%# for locale in @other_locales do %>
+			<!--<a href="?lang=<%#locale%>">&nbsp;<%#t "topbar.#{locale}"%></a>  &nbsp; -->
+		<%# end %>
+		<% if(!session[:user_id].nil?) %>
+			<div class="small_instructions"><%=t 'pages.Public_Decisions.txt_publicname' %><br /></div>
+		<% end %>
+      </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+    </div>
+    <div class="space"></div>
+    <table width="675" border="0" align="center" cellpadding="0" cellspacing="0" style="clear:both;">
+      <tr>
+      	<td align="left"><%=t 'pages.Public_Decisions.txt_lbl_search_by_decisiontype'%>: </td>
+      	<td align="left">
+		<%  form_tag "/online-simon-community/decisions", :id=>"search_by_decisiontype" do %>
+			<select name='list_sdt' id="sdt" class="input7">
+				<option value="0"></>
+				<option value=""><%=t 'pages.Public_Decisions.txt_opt_selectall'%></option>
+				<%  for decisionType in @decisionTypes do %>
+				<option value="<%=decisionType.lsd_checklist_id%>" <%=@decisiontypesearch==decisionType.lsd_checklist_id.to_s ? "selected":""%>><%=decisionType.d_name.capitalize.gsub(' i ',' I ')%></option>
+				<%  end %>
+			</select>
+			<input type="hidden" value="<%=@decisiontypesearch%>" id="hsdt" name="sdt" />
+		<% end %>
+		</td>
+        <td align="right" valign="buttom"><input type="button" name="button" id="lnk_abuse" class="button_report_abuse" value="<%=t 'pages.Public_Decisions.btn_report_abuse'%>" /></td>
+      </tr>
+    </table>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <% if !@lsd_publicdecisions.empty?  %>
+      <table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
+        <tr>
+          <td width="70" class="home_title"><%=t 'pages.Public_Decisions.txt_table_time' %></td>
+          <td class="home_title"><%=t 'pages.Public_Decisions.txt_table_decision' %></td>
+		  <td class="home_title"><%=t 'pages.Public_Decisions.txt_table_bestoption' %></td>
+          <td class="home_title"><%=t 'pages.Public_Decisions.txt_table_posted_by' %></td>
+          <td class="title-table-home-comments" width="45" align="center" valign="middle">&nbsp;<img src="/images/icon_table-pubdec.gif" alt="<%=t 'pages.Home.alt_txt_comments'%>" /></td>
+          <td class="title-table-home-comments" width="45" align="center" valign="middle">&nbsp;<img src="/images/icon_like-pubdec.gif" alt="<%=t 'pages.Home.alt_txt_like'%>"/></td>
+          
+        </tr>
+                <% i = 0 %>
+		<% for publicdecision in @lsd_publicdecisions do %>
+        <tr>
+          <td class="help_others_border simon_resources"> <%= timeago(publicdecision.d_publisheddate) %></td>
+          <td class="help_others_border simon_resources">
+			<% if publicdecision.lsd_checklist_id > 0 
+				 decision_type_url_name	= @check_names[publicdecision.lsd_checklist_id]
+			   else
+				 decision_type_url_name = publicdecision.d_language.to_s=="en-US" ? "help-me-decide" : "ayudame-a-decidir"
+			   end 
+			%>
+			<%=link_to publicdecision.d_name, "/decision-making/#{decision_type_url_name}/#{publicdecision.id}" %></td>
+  		  <td class="help_others_border"><%=publicdecision.da_name%></td>
+          <td class="help_others_border"><%=publicdecision.up_publicname%></td>
+          <td class="help_others_border simon_resources" align="center"><%= @totalcommentsbypublicdecision[i][0].total %></td>
+          <td class="help_others_border simon_resources" align="center"><%= @totallikesbypublicdecision[i][0].total %></td>
+        </tr>
+                <% i+=1 %>
+                <%# end %>
+		<% end %>		
+      </table>
+      <% else %>
+        <center><%= t 'pages.Checklists.txt_all_decisions_private' %></center>
+      <% end  %>
+    </div>
+    <div class="note_inf_yellow3" id="pagination_links">
+		<!-- show a previous link if there is a previous page from the current page -->
+		<%= link_to("#{t 'navigation.paginator_previous'}", {:lang => params[:lang], :page => @item_pages.current.previous, :pdid => params[:pdid], :sdt =>@decisiontypesearch}) if @item_pages.current.previous %>
+		
+		<%= pagination_links(@item_pages, :params => {:pdid => params[:pdid]}) %>
+		
+		<!-- show a next link if there is a next page from the current page -->
+		<%= link_to("#{t 'navigation.paginator_next'}",{:lang => params[:lang], :page => @item_pages.current.next, :pdid => params[:pdid]}, :sdt =>@decisiontypesearch) if @item_pages.current.next %>
+		
+	</div>
+  </div>
+    <div class="space_yellow"></div>
+  <div id="endcontent_yellow_pages"><img src="/images/foot-yellow.gif" alt=".." /></div>
+</div>
+</div>
+
+<div id="emailabuse" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'pages.Public_Decisions.btn_report_abuse' %></h3></div>
+	<div class="jqmnContent">
+			<%  form_tag "/pages/reportabuse", :id=>"pages_form", :class=>"page", :action=>"reportabuse", :method=> :post do %>
+			<table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
+		        <tr>
+		          <td colspan="2" align="center">
+		          	<%=t 'pages.Public_Decisions.txt_lbl_send_email_message'%>
+		          	<textarea id="abusemessage" name="message" cols="20" rows="5" class="textarea_public_decisions"></textarea>
+				  </td>
+		        </tr>
+				<tr>
+		          <td>
+		          	<input type="button" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" onclick="validate_submit();" />
+				  </td>
+		        </tr>				
+			</table>
+  		    <% end %>				
+			
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
+
+<% if @abuseemailOk == 1 %>
+  <div class="errorExplanation" id="errorExplanation"><h2><%=t 'pages.Public_Decisions.title_public_decisions'%></h2><p><%=t 'pages.Public_Decisions.txt_reportabuse_send_email_alert'%></p></div>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('#errorExplanation').jqmShow();
+	});
+  </script>
+<% end %>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#simon_tooltip').html('<div><%=t "section.SimonBubble.helpothers"%></div>').slideDown('slow');
+		$('.background154, .background600, .whitetextbg').corners();
+
+		//CODE FOR REPORTING ABUSE EMAIL
+		var emailclosed = true;
+		$('#emailabuse').jqDrag('.jqDrag').jqm({ 
+			overlay: 0,
+			onShow: function(t) {
+				tbpos = $('#lnk_abuse').offset();
+				$('#emailabuse').css({left: parseInt(tbpos.left)-150 +'px', top: parseInt(tbpos.top)- parseInt($('#emailabuse').height())+200 +'px', width: '250px' });
+				t.w.fadeIn('slow');
+				emailclosed = !emailclosed;
+			},
+			onHide: function(t) {
+				t.w.fadeOut("slow", function() { if(t.o) t.o.remove(); }); 
+				emailclosed = !emailclosed;
+			} 
+		});
+		$('#lnk_abuse').click(function() {
+			if(emailclosed) {
+				$('#emailabuse').jqmShow();
+			} else {
+				$('#emailabuse').jqmHide();
+			}
+			return false;
+		});
+		
+		$('#sdt').change(function() {
+			if( this.value != "0" ) {
+				$("#hsdt").val($.trim(this.value));
+				$('#search_by_decisiontype').trigger('submit');
+			}
+		});
+		<% if @decisiontypesearch != "" %>
+		$("#pagination_links a").click(function() {
+			$('#search_by_decisiontype').attr('action', $(this).attr('href')).trigger('submit');
+			return false;
+		});
+		<% end #if %>
+	});
+	function validate_submit() {
+		//$('#pages_form').trigger('submit');
+		twords = $('#abusemessage').val().split(' ');
+		if(twords.length > 5)
+			$('#pages_form').trigger('submit');
+		else
+			alert("<%=t 'Alerts.txt_abuse_message' %>");
+		return false;
+	}
+</script>

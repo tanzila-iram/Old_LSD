@@ -1,0 +1,99 @@
+<script type="text/javascript">
+	
+	//STAR FUNCTION
+  	//function to swap backgrounds
+ 	function bgpos2(val,which, importance_text,importancevalue) {
+        if($(which).attr("src") == "/images/big_white_star.gif") {
+            $(which).attr("src","/images/big_red_star.gif");
+            $(which).prevAll().attr("src","/images/big_red_star.gif");
+			
+			$('#lsd_decision_d_outcome').val(val);
+        }
+        else { 
+			if (val > 1) { //at leat the one star is selected
+				$(which).attr("src", "/images/big_white_star.gif");
+				$(which).nextAll().attr("src", "/images/big_white_star.gif");
+
+				$('#lsd_decision_d_outcome').val(val-1);
+			}
+			if (val == 2)
+				$('#lsd_decision_d_outcome').val(1);
+        }				
+  	}
+		
+</script>
+<% form_for(@lsd_decision) do |f|  %>
+<%= hidden_field_tag :outcome, "1" %>
+<div class="content_left2">
+    <div id="upcontent_orange">
+    	<div class="nav_title"><%=t 'section.Outcome.title_outcome'%></div>
+	  	<div class="nav_buttons">
+			<a href="#" onclick="$('#<%= @jQuery %>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_r.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
+		</div>    	
+	</div>
+    <div class="note_orangesup_back">
+	<div class="space"></div>
+      <div class="note_orangesup">
+      	<%=t 'section.Outcome.txt_instructions'%><br />
+        <br /><%=t 'section.Outcome.txt_instructions_2'%><br />
+		<div class="helplink">
+			<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+	  </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+    </div>
+    <div id="content_yellow">
+    <div class="space"></div>
+    <div class="note_yellow">
+      <div align="center">
+      	<% for i in 1 .. @lsd_decision.d_outcome do %>
+      	<img src="/images/big_red_star.gif" id="star_<%=i%>" alt="<%=i%>" width="56" height="53" border="0" onclick="bgpos2(<%=i%>,this);" class="rateitem stars_pointer" />
+		<% end %>
+		<% for i in @lsd_decision.d_outcome+1 .. 5 do %>
+      	<img src="/images/big_white_star.gif" id="star_<%=i%>" alt="<%=i%>" width="56" height="53" border="0" onclick="bgpos2(<%=i%>,this);" class="rateitem stars_pointer" />
+		<% end %>
+		<input type="hidden" name="lsd_decision[d_outcome]" id="lsd_decision_d_outcome" value="<%= @lsd_decision.d_outcome %>" />
+	  </div>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+    <div class="note_yellow_title"><strong><%=t 'section.Outcome.title_inbox_comments'%></strong></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+    <table width="700" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="center"> <textarea class="form_recommend_textarea2"   name="lsd_decision[d_comments]" ><%=@lsd_decision.d_comments%></textarea></td>
+  </tr>
+</table>
+
+     
+    </div>	
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+
+    	<table width="750" border="0" cellpadding="0" cellspacing="15">
+        <tr>
+			<td  align="right">
+				<input type="button" name="button2" class="button_print" value="<%=t 'navigation.btn_cancel'%>" onclick="window.location='<%=lsd_decisions_path%>'"/>
+			</td>
+		</tr>    		
+		</table>
+    
+	   </div>
+    <div id="endcontent_yellow">
+    	<div class="nav_buttons_bottom">
+    		<a href="#" onclick="$('#<%= @jQuery %>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_r.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
+		</div>
+  </div>
+</div>
+</div>
+  <% end %>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#simon_tooltip').show();
+		$("#endcontent_yellow").corners("bottom 9px");
+		$('#helpdialog').find('p').html("<%=t 'Helpdialog.decision_outcome' %>");
+		
+		//hide the left menu contained in the decision layout
+		$('#menu_left').hide();
+	});
+</script>

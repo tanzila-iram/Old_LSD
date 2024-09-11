@@ -1,0 +1,39 @@
+ <div id="content_gray">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Summary_Analytics.lnk_how_simon_calculates_result'%></div>
+		<div class="nav_buttons">
+			<a href="<%=lsd_decisions_path+'/show/decisionsummary'%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a>			
+		</div>
+	</div>
+    <div class="note_orangesup_back">
+    <div class="space"></div>
+      <div class="note_orangesup simon_resources">
+		<%=t 'section.Summary_Analytics.txt_disclaimer'%>			
+	  </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="720" height="10" /></div>
+    </div>
+		
+	<div class="note_orangesup_back">
+	  <div class="subtitle_green"><a href="#" onclick="$('#technical_tip').show(); return false;">+<%=t 'section.Summary_Analytics.txt_title_technical_explanation'%></a></div>	
+	  <div class="space"></div>
+	  <div id="technical_tip" style="display:none" onclick="$('#technical_tip').hide();return false;">
+		<div class="note_orangesup simon_resources">			
+		   <%=t 'section.Summary_Analytics.txt_how_simon_calculates_result'%>
+		</div>
+		<div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="720" height="10" /></div>	
+	  </div>
+  	</div>
+	
+	<div class="note_orangesup_back">
+	  <div class="subtitle_green"><a href="#" onclick="$('#pointsystem_tip').show(); return false;">+<%=t 'section.Summary_Analytics.txt_title_simon_point_system'%></a></div>	
+	  <div class="space"></div>
+	  <div id="pointsystem_tip" style="display:none" onclick="$('#pointsystem_tip').hide();return false;">
+		<div class="note_orangesup simon_resources">			
+		   <%=t 'section.Summary_Analytics.txt_simon_point_system'%>
+		</div>
+		<div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="720" height="10" /></div>	
+	  </div>
+  	</div>
+ 	
+	<div class="endcontent_2"><img height="8" width="750" alt=".." src="/images/foot-orange3.gif"/></div>
+  </div>	

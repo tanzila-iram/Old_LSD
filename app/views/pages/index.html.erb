@@ -1,0 +1,194 @@
+<script type="text/javascript">
+	var hpi_slider_texts = new Array("<%=t 'pages.How_It_Works.txt_1' %>", "<%=t 'pages.How_It_Works.txt_2' %>", "<%=t 'pages.How_It_Works.txt_3' %>");
+	var hpi_slider_titles = new Array("<%=t 'pages.How_It_Works.title_1' %>", "<%=t 'pages.How_It_Works.title_2' %>", "<%=t 'pages.How_It_Works.title_3' %>");
+	var aimages = new Array("<%=@images_lang%>/button-get-your-answer-hover.gif", "<%=@images_lang%>/button-let-simon-help-hover.gif", "<%=@images_lang%>/button_decision_hover.gif", "<%=@images_lang%>/button-state-your-dilema-hover.gif", "simon-home2.jpg", "simon-home2.jpg" ); // images that must be pre-loaded
+	var curpos = 0;
+	$(document).ready(function() {
+                /* jucachap */
+                $("#animation_home_left").hide();
+                $("#animation_home_right1").hide();
+                /* end.jucachap */
+		preload_images();
+		itemoffset = $('#lnksl_1').find('img').offset();
+		movetox = ( parseInt(itemoffset.left) + 104 ) + "px";
+		movetoy = ( parseInt(itemoffset.top) + 12 ) + 'px';
+		$('#hpslider').css({'top': movetoy, 'left': movetox}).show();
+	// playhomevideo();
+		$('.hpi_slider').click(function() {
+			pos = $(this).attr('id').split('_')[1];
+			if (pos != curpos) {
+				itemoffset = $(this).find('img').offset();
+				movetox = ( parseInt(itemoffset.left) + 104 ) + "px";
+				movetoy = parseInt(itemoffset.top);
+				bgposx = ( (pos-1) * 50 ) +'%';
+				$('#hpslider').animate({"top": (movetoy+12) +'px'}, "normal");
+				$('#hpslider').animate({'backgroundPosition': bgposx, 'left': movetox}, "fast");
+				$('#hpslider').animate({"top": (movetoy-12) +'px'}, "normal");
+				if( pos != 4 ) {
+                                        /*jucachap*/
+                                        $("#iphone_app").hide();
+                                        $("#animation_home_left").show();
+                                        $("#animation_home_right1").show();
+                                        /*end.jucachap*/
+					$('#animation_image').hide().attr('src', 'images/simon-home'+pos+'.jpg').fadeIn('slow');
+					$('#animation_home_right1 h2').hide().html(hpi_slider_titles[pos-1]).fadeIn('slow');
+					$('#animation_home_right1 h3').hide().html(hpi_slider_texts[pos-1]).fadeIn('slow');
+				}
+				curpos = pos;
+			}
+			return false;
+		});
+		// decision button for homepage
+		$('#decision_btn_h, #img_decison_trigger').bind('mousedown', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_pressed_home.jpg');
+		}).bind('mouseup', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+		}).bind('mouseout', function() {
+			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+		});
+		$('#video').flashembed({src: 'video/video.swf', wmode: 'transparent', width: 281, height: 202});
+
+	<%	if !@facebook_app.nil? && @facebook_app ==1 %>
+		//code for connect facebook app with simon
+			FB.ensureInit(function() {
+				 FB.Connect.requireSession();
+				 FB.Connect.ifUserConnected(auth_using_fb());
+			} );
+
+	<% end %>
+	});
+</script>
+<div id="animation_home">
+<div id="iphone_app">
+<div class="icon-left-home"><img src="images/simon-small-home01.jpg" alt="Simon's decision process" /></div>
+	<div class="title-description">
+		<h2><%=t 'pages.How_It_Works.title_0'%></h2>
+		<h3><%=t 'pages.How_It_Works.txt_0' %></h3>
+        <div><input type="button"  class="button-create-a-free-account" value="<%=t 'pages.Home.btn_free_account'%>" onclick="window.location='<%=new_lsd_user_path%>'" /></div>
+	</div>
+    <div id="iphone-image"><img src="images/i-phone.jpg" alt="iphone" /></div>
+    <div class="app-description">
+    <span><%= t 'pages.How_It_Works.txt_0_blue' %></span>
+    <div id="store-button"><a href="http://itunes.apple.com/app/let-simon-decide/id356263563?mt=8" target="_new"><img src="images/app-store.gif" alt="app store" /></a></div>
+    </div>
+    </div>
+
+    <div id="animation_home_left"><img src="images/arrow.gif" id="animation_image" alt="Simon's decision process" /></div>
+    <div id="animation_home_right1">
+      <h2></h2>
+      <h3></h3>
+    </div>
+    <div id="animation_home_right2"><!--<input type="button"  class="button-create-a-free-account" value="<%#t 'pages.Home.btn_free_account'%>" onclick="window.location='<%#new_lsd_user_path%>'" />--></div>
+</div>
+<div id="animation_home_buttons" style="clear: both;"><a href="#" class="hpi_slider" id="lnksl_1"><img src="images/<%=@images_lang%>/button-state-your-dilema.gif" alt="State Your  Dilemma" width="232" height="60" id="Image4" onmouseout="lsd_swap_image('<%=@images_lang%>/button-state-your-dilema.gif', this)" onmouseover="lsd_swap_image('<%=@images_lang%>/button-state-your-dilema-hover.gif', this)" /></a><a href="#" class="hpi_slider" id="lnksl_2"><img src="images/<%=@images_lang%>/button-let-simon-help.gif" alt="Let Simon Help" width="234" height="60" id="Image5" onmouseout="lsd_swap_image('<%=@images_lang%>/button-let-simon-help.gif', this)" onmouseover="lsd_swap_image('<%=@images_lang%>/button-let-simon-help-hover.gif', this)" /></a><a href="#" class="hpi_slider" id="lnksl_3"><img src="images/<%=@images_lang%>/button-get-your-answer.gif" alt="Get Your Answer" width="231" height="60" id="Image6" onmouseout="lsd_swap_image('<%=@images_lang%>/button-get-your-answer.gif', this)" onmouseover="lsd_swap_image('<%=@images_lang%>/button-get-your-answer-hover.gif', this)" /></a><a href="#" class="hpi_slider" id="lnksl_4"><img src="images/<%=@images_lang%>/button_decision.gif" alt="Sign Up Now!" width="233" height="60" id="img_decison_trigger" onmouseout="lsd_swap_image('<%=@images_lang%>/button_decision.gif', this)" onmouseover="lsd_swap_image('<%=@images_lang%>/button_decision_hover.gif', this)" onclick="window.location='<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>'"/></a></div>
+<div id="hpslider"></div>
+<table width="930" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="712" rowspan="2" valign="top">
+<div id="simonitesdecisions">
+<div class="title-container">
+<h2 class="title-home1"><%= link_to "#{t 'pages.Home.lnk_decisions_private_public'}", {:action => 'helpothers', :controller => 'pages'}, :class=>"title-home1" %><p><%= t 'pages.Home.txt_decisions_private_public' %></p></h2>
+<table class="title-total-simon-says" cellspacing="0" cellpadding="0"><tbody><tr><td width="150"><h3 class="title-home2"><%=t 'pages.Home.txt_total_simon_says' %></h3></td><td><h3 class="title-home2"><span class="title-color-number"><%= @total_decisions %></span></h3></td></tr></tbody></table>
+</div>
+<table class="bg-table-home1" width="686" border="0" cellpadding="0" cellspacing="0">
+  <tr >
+    <td class="title-table-home" width="81" height="34" align="left" valign="middle"><%=t 'pages.Public_Decisions.txt_table_time' %></td>
+    <td class="title-table-home" width="216" align="left" valign="middle"><%=t 'pages.Public_Decisions.txt_table_decision' %></td>
+    <td class="title-table-home" width="152" align="left" valign="middle"><%=t 'pages.Public_Decisions.txt_table_bestoption' %></td>
+    <td width="106" align="left" valign="middle" class="title-table-home"><%=t 'pages.Public_Decisions.txt_table_posted_by' %></td>
+    <td class="title-table-home-comments" width="43" align="left" valign="middle">&nbsp;<img src="/images/icon-table-home1.jpg" alt="<%=t 'pages.Home.alt_txt_comments'%>" /></td>
+    <td class="title-table-home-comments" width="43" align="left" valign="middle">&nbsp;<img src="/images/icon_like-home.jpg" alt="<%=t 'pages.Home.alt_txt_like'%>"/></td>
+  </tr>
+  <% for i in @publicdecisions_random do %>
+  <tr>
+    <td valign="middle" class="line-table-home simon_resources"> <%=timeago(@publicdecisions[i].d_publisheddate)%></td>
+    <td valign="middle" class="line-table-home simon_resources">
+    	<% if @publicdecisions[i].lsd_checklist_id > 0
+			  decision_type_url_name = @check_names[@publicdecisions[i].lsd_checklist_id]
+		   else
+			  decision_type_url_name = @publicdecisions[i].d_language.to_s=="en-US" ? "help-me-decide" : "ayudame-a-decidir"
+		   end
+		%>
+       <%=link_to @publicdecisions[i].d_name, "/decision-making/#{decision_type_url_name}/#{@publicdecisions[i].id}" %></td>
+    <td valign="middle" class="line-table-home"><%=@publicdecisions[i].da_name%></td>
+    <td valign="middle" class="line-table-home"><%=@publicdecisions[i].up_publicname%></td>
+    <td align="center" valign="middle" class="line-table-home-comments">
+      <table width="22" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td align="center" valign="top" class="icon-table-home"><%= @totalcommentsbypublicdecision[i][0].total %></td>
+        </tr>
+      </table>
+    </td>
+    <td align="center" valign="middle" class="line-table-home-comments">
+    	<table width="22" border="0" cellspacing="0" cellpadding="0">
+		  <tr>
+		    <td align="center" valign="top" class="icon-table-home"><%= @totallikesbypublicdecision[i][0].total %></td>
+		  </tr>
+		</table>
+    </td>
+  </tr>
+  <% end %>
+</table>
+</div>
+</td>
+  <td valign="top">
+		<div id="sidebar_home">
+			<a href="<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>">
+			<img id="decision_btn_h" src="/images/decision_btn_normal_home.jpg" alt="decision button" border="0" /><img src="/images/decision_btn_pressed_home.jpg" style="display:none;" alt="decision button-pressed" border="0" />
+			</a>
+		</div>
+</td>
+  </tr>
+  <tr>
+    <td align="center" style="padding-left:21px;">
+
+    <div style="padding-right:24px">
+      <fb:fan profile_id="109104300866" stream="0" width="200" height="79" css="http://www.letsimondecide.com/stylesheets/facebook_style.css?1"></fb:fan>
+      <a href="http://twitter.com/LetSimonDecide" target="_blank"><img src="images/twitter_button.gif" alt="simon on twitter" style="padding-top:12px; padding-right:32px;" /></a>
+    </div>
+    </td>
+  </tr>
+</table>
+
+<div id="home_video">
+  <div id="content-why-what">
+		<div id="why-users-love-simon-<%=@images_lang%>">
+			<div class="wuls_int">
+			<%=truncate @testimonial.t_testimonial.to_str, :length => 96 %> <span class="theim"><!-- img src="/images/quote_mark.gif" alt="quotation mark" / --></span>
+			  <div class="wuls_author"><%=@testimonial.t_author%></div>
+			  <div class="button-home-orange"><%= link_to "#{t 'pages.Home.lnk_see_more'}", :action => 'othersimonities', :controller => 'pages' %></div>
+			</div>
+		</div>
+		<div id="what-the-press-is-saying-<%=@images_lang%>">
+			<img src="/images/press/<%=@press.p_logo%>"  alt="what the press is saying - site logo"/>
+			<% for i in 1..@press.p_stars %>
+				<img src="/images/small2_red_star.jpg" alt="what the press is saying - stars" />
+			<% end %>
+			<div class="button-home-orange"><%= link_to "#{t 'pages.Home.lnk_see_more'}", :action => 'press', :controller => 'pages' %></div>
+		</div>
+	</div>
+	<div id="video">
+	</div>
+	<div id="simon-top-picks-<%=@images_lang%>">
+    <div id="simon-top-picks-text">
+		<ul>
+			<% for checklist in @checklists do %>
+			<li>
+				<% if (!session[:user_id].nil?) %>
+                    <%= link_to checklist.name, new_lsd_decision_path+"?ch=#{checklist.id}" %>
+				<% else %>
+                    <%=link_to checklist.name, new_lsd_session_path+"?ch=#{checklist.id}" %>
+				<% end #end if session %>
+			</li>
+			<% end %>
+		</ul>
+
+	</div>
+    	<table class="button-home-orange" width="192" border="0" cellspacing="5" cellpadding="0">
+		  <tr>
+		    <td align="right"><%= link_to "#{t 'pages.Home.lnk_see_more'}", :action => 'checklists', :controller => 'pages' %></td>
+		  </tr>
+		</table>
+  </div>
+
+</div>

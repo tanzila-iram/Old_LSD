@@ -1,0 +1,18 @@
+<h1>Listing lsd_personalitytypes</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_personalitytype in @lsd_personalitytypes %>
+  <tr>
+    <td><%= link_to 'Show', lsd_personalitytype %></td>
+    <td><%= link_to 'Edit', edit_lsd_personalitytype_path(lsd_personalitytype) %></td>
+    <td><%= link_to 'Destroy', lsd_personalitytype, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_personalitytype', new_lsd_personalitytype_path %>

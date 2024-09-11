@@ -1,0 +1,21 @@
+
+.fan_box .connect_top {
+    padding: 0;
+}
+
+.name_block {
+    padding-top: 10px;
+}
+
+.UIButton_Text {
+
+    padding-left: 3px;
+    width: 130px;
+    padding-right: 22px;
+    text-align: center;
+}
+
+.connect_action {
+    padding-left: 0px !important;
+    padding-right: 20px !important;
+}

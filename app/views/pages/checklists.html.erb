@@ -1,0 +1,221 @@
+<div id="content_home_left">
+  <div id="content_gray">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'pages.Checklists.title_checklists' %></div>
+	</div>
+    <div class="note_orangesup_back">
+    <div class="space"></div>
+      <div class="note_orangesup"><%=t 'pages.Checklists.txt_instructions' %>
+       <br /><br />
+ <%=t 'pages.Checklists.txt_instructions_2' %><br /><%=t 'pages.Checklists.txt_instructions_4' %><br /><br /><%=t 'pages.Checklists.txt_instructions_3' %>
+      </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="720" height="10" /></div>
+    </div>
+    <div class="endcontent_2"><img src="/images/foot-orange3.gif" alt=".." width="750" height="8" /></div>
+    <div class="space"></div>
+    <div class="endcontent_2"><img src="/images/top-green.gif" alt=".." width="750" height="10" /></div>
+    <div class="note_green_back">
+      <div class="space_5"></div>
+      <div class="note_greensup">
+        <table width="660" border="0" cellpadding="6" cellspacing="0">
+          <tr>
+            <td width="50%" align="left" valign="top">
+              <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_education'%>	</div>
+              <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_education" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0  ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>
+			</td>
+	        <td width="50%" align="left" valign="top">				
+			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_work_business'%>	</div>
+               <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_work_business" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>			  
+			</td>
+          </tr>
+		  <tr>
+            <td width="50%" align="left" valign="top">
+              <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_financial'%>	</div>
+              <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_financial" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>
+			</td>
+	        <td width="50%" align="left" valign="top">				
+			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_life_family_friends'%> </div>
+               <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_life_family_friends" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>			  
+			</td>
+          </tr>
+		  <tr>
+            <td width="50%" align="left" valign="top">
+              <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_purchase'%> </div>
+              <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_purchase" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>
+			</td>
+	        <td width="50%" align="left" valign="top">				
+			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_health'%> </div>
+               <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_health" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>			  
+			</td>
+          </tr>
+		  <tr>
+            <td width="50%" align="left" valign="top">
+              <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_leisure'%></div>
+              <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_leisure" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>
+			</td>
+	        <td width="50%" align="left" valign="top"> 
+			  <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_student'%></div>
+              <% for checklist in @lsd_checklists %>
+			    <% if checklist.category_key == "opt_student" %>
+				  	<% if (!session[:user_id].nil?) %>
+                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% else %>
+                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end #end if session %>
+					<br />
+				<% end #end if categoy_key %>
+  			  <% end #end for %>
+			</td>
+          </tr>
+          <tr>
+              <td width="50%" align="left" valign="top">
+                <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_relationships_family'%></div>
+                <% for checklist in @lsd_checklists %>
+                  <% if checklist.category_key == "opt_relationships_family" %>
+                    <% if (!session[:user_id].nil?) %>
+                        <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+                    <% else %>
+                        <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+                    <% end #end if session %>
+                  <br />
+                  <% end #end if categoy_key %>
+                <% end #end for %>
+              </td>
+              <td width="50%" align="left" valign="top"> </td>
+          </tr>
+          <tr>
+            <td align="left" valign="top"></td>
+            <td valign="top">
+            	<label>
+                <input type="button" name="suggest" class="button_green" value="<%=t 'pages.Checklists.btn_suggest'%>" onclick="$('#content_gray').hide(); $('#content_green').show(); $('#registerbutton').show();" />
+                </label>			   
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div id="endcontent_orange"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+    </div>
+    <div class="endcontent_2"><img src="/images/foot-green.gif" alt=".." width="750" height="10" /></div>
+  </div>
+  
+  <div id="content_green" style="display: none">
+    <div id="upcontent_green"><%=t 'pages.Checklists.title_suggest_decision' %></div>
+    <div class="space"></div>
+    <div class="note_green"><%=t 'pages.Checklists.txt_instructions_suggest' %><br />
+      <br />
+	  <%  form_tag "/pages/suggestdecision", :id=>"pages_form", :class=>"page", :action=>"suggestdecision", :method=> :post do %>
+	  <% if !@useremail.nil? %>
+	  <input type="hidden" name="useremail" value="<%=@useremail%>">
+	  <% end %>
+	  <input type="hidden" name="flag" value="<%=@useremail.nil? ? 0:1%>">
+      <table width="500" border="0" cellpadding="4" cellspacing="0">
+        <tr>
+          <td><%=t 'pages.Checklists.txt_suggest_to_simon' %></td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td><strong><%=t 'pages.Checklists.txt_inbox_decision_name' %>:</strong></td>
+          <td><input name="decisionname" type="text" id="decisionname" size="43" class="required" /></td>
+        </tr>
+        <tr>
+          <td><strong><%=t 'pages.Checklists.txt_inbox_decision_objective' %>:</strong></td>
+          <td><input name="decisionobjective" type="text" id="decisionobjective" size="43" class="required" /></td>
+        </tr>
+		<% if @useremail.nil? %>
+		<tr>
+          <td><strong><%=t 'pages.Checklists.txt_inbox_decision_useremail' %>:</strong></td>
+          <td><input name="useremail" type="text" id="useremail" size="43" class="email" /></td>
+        </tr>
+		<% end %>
+      </table>
+      <br />
+      <%=t 'pages.Checklists.txt_to_approval' %>
+      <table width="454" border="0" cellpadding="2">
+        <tr>
+          <td >&nbsp;</td>
+          <td width="112" align="right">
+              <input type="submit" name="button" class="button_green" value="<%=t 'pages.Checklists.btn_send_to_simon' %>" />
+            </td>
+        </tr>
+      </table>
+	  <% end %>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-green.jpg" alt=".." width="720" height="10" /></div>
+    <div id="endcontent_green"><img src="/images/foot-green.gif" alt=".." width="750" height="8" /></div>
+  </div>
+</div>
+
+<% if @suggestOk == 1 %>
+  <div class="errorExplanation" id="errorExplanation"><h2><%=t 'pages.Checklists.title_suggest_decision'%></h2><p><%=t 'pages.Checklists.txt_suggest_send_email_alert'%></p></div>
+  <script type="text/javascript">
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+		$('#errorExplanation').jqmShow();
+	});
+
+
+  </script>
+<% end %>

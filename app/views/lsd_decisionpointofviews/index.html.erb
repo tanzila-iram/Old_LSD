@@ -1,0 +1,18 @@
+<h1>Listing lsd_decisionpointofviews</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_decisionpointofview in @lsd_decisionpointofviews %>
+  <tr>
+    <td><%= link_to 'Show', lsd_decisionpointofview %></td>
+    <td><%= link_to 'Edit', edit_lsd_decisionpointofview_path(lsd_decisionpointofview) %></td>
+    <td><%= link_to 'Destroy', lsd_decisionpointofview, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_decisionpointofview', new_lsd_decisionpointofview_path %>

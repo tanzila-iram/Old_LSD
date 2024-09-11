@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="We develop accessible, collaborative  web-based and mobile decision systems that help your customers, consumers and employees make the right choice." />
+<meta name="keywords" content="Ayax, decision, decision making, answers, decision software, decision tree analysis, recommendation engine, product recommendations" />
+<script type="text/javascript" src="js/prototype.js"></script>
+<script type="text/javascript" src="js/lightbox-iframe.js"></script>
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>Documento sin título</title>
+<!-- TemplateEndEditable -->
+<!-- TemplateBeginEditable name="head" -->
+<!-- TemplateEndEditable -->
+<link href="../css/general.css" rel="stylesheet" type="text/css" />
+<link href="../css/reset-min.css" rel="stylesheet" type="text/css" />
+<link href="../css/popUp.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+	<div id="main_container">
+        
+    	<div class="head">
+        	<h1><a href="../home.html">AYAX<div class="logo"></div></a></h1>
+            <div class="call"></div>
+        </div>
+        
+        <div class="body">
+        
+          <div id="menuh">
+                <ul>
+                    <li><a href="../home.html">Home</a></li>
+                    <li><a href="../ourProducts.html">Our Products</a></li>
+                    <li><a href="../ourStory.html">Our Story</a></li>
+                    <li><a href="../choosingWisely.html">Choosing Wisely</a></li>
+                    <li><a href="../contactSales.html">Contact Sales</a></li>
+                </ul>
+            </div>
+            
+			<!-- TemplateBeginEditable name="EditContent" -->
+                <div class="contTxt">            
+                	<h2>Lorem ipsum</h2>         
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas vehicula, dolor non bibendum facilisis, augue orci eleifend massa, at sagittis augue eros et diam. Phasellus congue bibendum tempus. Integer varius, purus et imperdiet tempor, tortor est cursus mi, aliquet elementum nunc diam ac lorem. Nulla placerat convallis nunc ac ultricies. Quisque egestas lobortis tortor, sed dapibus diam pellentesque nec. Integer tincidunt lectus magna. Curabitur sem ipsum, tincidunt sit amet auctor dapibus, scelerisque ut ante. Nulla at odio ac libero feugiat varius. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean tristique ornare luctus.</p>
+                </div>
+            <!-- TemplateEndEditable -->  
+        
+        </div>    	
+        
+        <div class="footerInt">          
+            <div class="contTxt">
+            	<div class="cont">
+            		<div class="mission"></div>
+                    <h3>Here are our 3 web based decision tools</h3>
+                    <div class="helps">
+                    	<div class="help">
+                            <h2>Help your customers</h2>
+                          	<p>select your products &amp; services</p>
+                            <div class="logo"> <a href="../PathFinder.html"><img src="../images/site/pathfinder_footer.gif" alt="PathFinder" /></a></div>
+                        </div>
+                    	<div class="help">
+                            <h2>Help your teams</h2>
+                          	<p>select the right course of action</p>
+                            <div class="logo"> <a href="../Previsor.html"><img src="../images/site/previsor_footer.gif" alt="previsors" /></a></div>
+                        </div>
+                    	<div class="help">
+                            <h2>Choixer helps you </h2>
+                       	  <p>think through any personal decision</p>
+<div class="logo"> <a href="../Choixer.html"><img src="../images/site/choixer_footer.gif" alt="choixer" /></a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="help"><a href="#">Help/Support</a> | <a href="#">Privacy Policy</a></div>
+                <div class="logoFooter"><a href="../home.html"><img src="../images/site/logoAyax_footer.png" width="110" height="28" alt="AYAX" /></a></div>
+                <div class="copyRight">Copyright © 2011 Ayax Systems<br />All Rights Reserved.</div>
+            </div>
+           
+        </div>
+        
+    </div>
+
+
+</body>
+
+</html>

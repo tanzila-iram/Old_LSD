@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let Simon Decide</title>
+<%= stylesheet_link_tag 'style' %>
+<%= javascript_include_tag '/javascripts/jquery.js' %>
+<%= javascript_include_tag '/javascripts/jquery.dimensions.js' %>
+<%= javascript_include_tag '/javascripts/jquery.validate.js' %>
+<%= javascript_include_tag '/javascripts/jquery.flashembed.js' %>
+<%= javascript_include_tag '/javascripts/jquery.corners.js' %>
+<%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
+
+</head>
+<body>
+<div id="simon_tooltip"></div>
+<div id="head">
+</div>
+
+<div id="menu_header">
+</div>
+<div id="search">
+</div>
+
+	
+
+<%= yield %>
+		
+			
+<div id="footer">
+	<div id="footertext"><%=t 'bottombar.copy_right' %></div>
+	<div id="footertext_trademark"><%=t 'bottombar.trademark' %></div>
+	<div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+  <div id="content_yellow">
+    <div id="upcontent_orange">    	
+		<div class="nav_title"><%=t 'section.Life_Profile.title_home' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=@next_url%>"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+    </div>
+    <div class="note_orangesup_back">
+	<div class="space"></div>
+      <div class="note_orangesup">
+      	<%=t 'section.Life_Profile.txt_instructions_home'%><br />
+		<div class="helplink"><img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a></div>
+	  </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+    </div>
+    <div class="space"></div>
+    <div class="note_yellow_title"><%=t 'section.Life_Profile.title_your_life_profile_consists_of' %></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <table width="655" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="71"><img src="/images/icon-small-copa.gif" width="71" height="71" /></td>
+          <td><strong><%=t 'section.Life_Profile.txt_inbox_your_goals' %></strong> <%=t 'section.Life_Profile.hlp_inbox_your_goals' %><br /></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <table width="655" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="71"><img src="/images/icon-small-calendar.gif" width="71" height="71" /></td>
+          <td><p><strong><%=t 'section.Life_Profile.txt_inbox_your_current_situation' %></strong> <%=t 'section.Life_Profile.hlp_inbox_your_current_situation' %></p></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <table width="655" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="71"><img src="/images/icon-small-chk_lion.gif" alt=".." width="71" height="71" /></td>
+          <td><p><strong><%=t 'section.Life_Profile.txt_inbox_your_personality_type' %></strong> <%=t 'section.Life_Profile.hlp_inbox_your_personality_type' %></p></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <table width="655" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="71"><img src="/images/icon-small-opt_decisionstyle_balanced.gif" alt=".." width="71" height="71" /></td>
+          <td><p><strong><%=t 'section.Life_Profile.txt_inbox_your_decision_style' %></strong> <%=t 'section.Life_Profile.hlp_inbox_your_decision_style' %></p></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+    <div class="note_yellow">
+      <table width="655" border="0" cellpadding="2" cellspacing="0">
+        <tr>
+          <td width="71"><img src="/images/icon-small-activities.gif" alt=".." width="71" height="71" /></td>
+          <td><p><strong><%=t 'section.Life_Profile.txt_inbox_your_favorite_activities' %></strong> <%=t 'section.Life_Profile.hlp_inbox_your_favorite_activities' %></p></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+    <div class="space"></div>
+</div>
+  <div id="sidebar"> 
+  	<a href="<%= lsd_decisions_path+"/new" %>">
+	<img src="/images/<%=@locale%>/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="150" height="200" class="hidden_item" border="0" />
+	<img src="/images/<%=@locale%>/decision_btn_normal.jpg" alt="<%=t 'navigation.start_new_decision'%>" name="decision_btn" width="150" height="200" id="decision_btn" border="0" />
+    </a>
+    <div id="fan_facebook">
+      <fb:fan profile_id="109104300866" stream="" connections="" height="80" width="190" css="http://www.letsimondecide.com/stylesheets/facebook_style.css?1"></fb:fan><div style="font-size:8px; padding-left:10px"></div><a href="http://twitter.com/LetSimonDecide" target="_blank"><img src="/images/twitter_button.gif" alt="simon on twitter" style="padding-right:10px;" /></a>
+    </div>
+  </div>
+  <div id="endcontent_yellow">
+  	<div class="nav_buttons_bottom">
+		<a href="<%=@next_url%>"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+	</div>
+</div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		//hide the left menu contained in the decision layout
+		$('#menu_left').hide();
+		$('#endcontent_yellow').corners("bottom 9px");
+	});
+</script>

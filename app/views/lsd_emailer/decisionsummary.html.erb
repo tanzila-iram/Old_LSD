@@ -1,0 +1,729 @@
+
+	<table style="background-color: #ecc013;width: 715px;" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<td><img src="<%=t 'Emailer.simonURL' %>images/email_top.gif" alt=".." width="715" height="8" /></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; width: 685px; font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: normal; color: #FFFFFF; padding: 10px 0 12px 30px; text-align: left; "><%=t 'section.Summary_Analytics.title_summary'%></td>
+	</tr>
+	<tr>
+		<td style="background-color: #ff9900; padding: 10px">
+			<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="91"><img src="<%=t 'Emailer.simonURL' %>images/top-orange4.jpg" alt=".." width="685" height="10" /></td>
+			</tr>
+			<tr>
+				<td style="background-color:#fff;padding-left:15px;padding-right:15px;font-family:arial,helvetica,sans-serif;"><%=@user_message%></td>
+			</tr>
+			<tr>
+				<td><img src="<%=t 'Emailer.simonURL' %>images/down-orange.jpg" alt=".." width="685" height="10" /></td>
+			</tr>
+			</table>
+    	</td>
+	</tr>
+	<tr>
+		<td>
+		<p style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #454B5A; font-weight: bold; margin:7px 30px;"><%=t'section.Decision_Process.title_inbox_decision_profile' %></p>
+		<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-yellow.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		<tr>
+			<td style="background-color:#fff">
+			<table width="665" border="0" align="center" cellpadding="0" cellspacing="0">
+			<tr>
+				<td align="left" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=t 'section.Decision_Process.txt_inbox_decision_profile_name' %>:</strong>&nbsp;<%= h @lsd_decision.d_name %><br />
+				<strong><%=t 'section.Summary_Analytics.lbl_decision_date' %>:</strong>&nbsp;<%= @decisionCreateDate %><br />
+				<strong><%=t 'section.Decision_Process.txt_inbox_decision_profile_objective' %>:</strong>&nbsp;<%= h @lsd_decision.d_objective %><br />
+				<strong><%=t 'section.Summary_Analytics.lbl_best_alternative' %>:</strong>&nbsp;<%= @bestalternative %><br /><br />
+				<table border="0" cellspacing="2" cellpadding="0">
+				<tr>
+				<% if !@lsd_personality.nil? %>
+					<td width="100" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+						<img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= @lsd_personality.pt_dominanttype %>.gif" /><br />
+						<%=t 'section.Personality.txt_inbox_dominant_summary'%>
+					</td>
+					<td width="100" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+						<img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= @lsd_personality.pt_alternativetype %>.gif" /><br />
+						<%=t 'section.Personality.txt_inbox_alternative_summary'%>
+					</td>
+				<% end %>
+				<% if @lsd_decisionstyle!="" %>
+					<td width="100" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+						<img src="<%=t 'Emailer.simonURL' %>images/icon-small-<%= @lsd_decisionstyle %>.gif" alt="<%=t "section.Decision_Style.#{@lsd_decisionstyle}"%>"/> <br />
+						<%=t 'section.Decision_Style.txt_your_decision_style_summary'%> <%=t "section.Decision_Style.#{@lsd_decisionstyle}" %>
+					</td>
+				<% end %>
+					<td></td>
+				</tr>
+				</table>
+				</td>
+				<td width="307" align="center" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;font-weight: bold;color: #454B5A;" valign="top">
+				<table width="241" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td width="241" height="39" align="center" valign="middle"  style="height: 39px; width: 241px;">
+					<% if(@lsd_decision.d_importance.to_s == "opt_importance_somewhat_important") %>
+						<img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_white_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_white_star.gif" width="40" height="31" />
+					<% end %>
+					<% if(@lsd_decision.d_importance.to_s == "opt_importance_important") %>
+						<img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_white_star.gif" width="40" height="31" />
+					<% end %>
+					<% if(@lsd_decision.d_importance.to_s == "opt_importance_very_important") %>
+						<img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" /> <img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" width="40" height="31" />
+					<% end %>
+					</td>
+				</tr>
+				</table>
+				<br />
+				<%=t "section.Decision_Profile.#{@lsd_decision.d_importance}" %><br />
+				</td>
+			</tr>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow.jpg" alt=".." width="685" height="10" /></td>
+		</tr>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+  <!-- <div style=" font-size: 14px;color: #454B5A;width: 670px; font-weight: bold; margin:7px 15px; padding-left:15px;"> -->
+		<!--<table width="685" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td width="363" style="font-family:arial,helvetica,sans-serif;"><strong><%=t 'section.Decision_Process.title_inbox_selected_tools' %></strong></td>
+			<td width="305" style="font-family:arial,helvetica,sans-serif;"><strong><%=t 'section.Outcome.title_outcome'%></strong></td>
+		</tr>
+		</table>-->
+  <!-- </div>
+  <div style="width: 685px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #454B5A; background-color: #ecc013; margin-top: 5px; margin-right: 15px; margin-left: 15px; margin-bottom: 3px; padding-top: 2px; padding-bottom: 2px; font-weight: normal;"> -->
+		<table width="685" border="0" cellspacing="0" cellpadding="0" align="center">
+		<tr>
+			<td width="325"><p style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #454B5A; font-weight: bold; margin:7px 15px; padding-left:15px;"><%=t 'section.Decision_Process.title_inbox_selected_tools' %></p></td>
+			<td></td>
+			<td width="325"><p style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #454B5A; font-weight: bold; margin:7px 15px; padding-left:15px;"><%=t 'section.Outcome.title_outcome'%></p></td>
+		</tr>
+		<tr>
+			<td width="325"><img src="<%=t 'Emailer.simonURL' %>images/top-orange9.jpg" width="325" height="9" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/space1.jpg" width="1" height="9" /></td>
+			<td width="325"><img src="<%=t 'Emailer.simonURL' %>images/top-orange9.jpg" alt=".." width="325" height="9" /></td>
+		</tr>
+		<tr>
+			<td width="325" align="left" valign="top" style="background-color:#fff">
+			<table border="0" cellspacing="2" cellpadding="0">
+			<tr>
+				<% @alltools = 0
+					if(@lsd_decision.d_selectedtools_text != "")
+						if(@lsd_decision.d_selectedtools_text == "chk_selectedtools_all")
+							@alltools = 1
+				%>
+				<td width="96" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><img src="<%=t 'Emailer.simonURL' %>images/icon-chk_selectedtools_myscores.gif" width="72" height="71" /><br />
+				<%=t 'section.Select_Tool.chk_selectedtools_myscore' %></td>
+				<td width="14"></td>
+				<td width="96" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><img src="<%=t 'Emailer.simonURL' %>images/icon-chk_selectedtools_mylifematch.gif" width="72" height="71" /> <%=t 'section.Select_Tool.chk_selectedtools_mylifematch' %></td>
+				<td width="14"></td>
+				<td width="96" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><img src="<%=t 'Emailer.simonURL' %>images/icon-chk_selectedtools_mypointsofview.gif" width="72" height="71" /> <%=t 'section.Select_Tool.chk_selectedtools_mypointsofview' %></td>
+				<% 		else
+				 			@tools = @lsd_decision.d_selectedtools_text.split ","
+				 			for tool in @tools
+				%>
+				<td width="96" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><img src="<%=t 'Emailer.simonURL' %>images/icon-<%= tool %>.gif" width="72" height="71" /><br />
+							<%=t "section.Select_Tool.#{tool}" %> </td>
+				<td width="14"></td>
+				<% 			end #if for
+						end #end if check all
+					else
+				%>
+				&nbsp;
+				<%
+					end #end if #no tools
+				%>
+			</tr>
+			</table>
+			</td>
+			<td>&nbsp;</td>
+			<td width="325" valign="middle" style="background-color:#fff">
+			<table width="241" border="0" align="center" cellpadding="0" cellspacing="0">
+			<tr>
+				<td align="center" valign="middle" style="height: 39px; width: 241px;">
+				<% for i in 1..@lsd_decision.d_outcome do %>
+					<img src="<%=t 'Emailer.simonURL' %>images/medium_red_star.gif" alt="<%=t 'section.Outcome.title_outcome'%>" width="40" height="31" border="0" />
+				<% end %>
+				<% for i in (@lsd_decision.d_outcome+1)..5 do %>
+				<img src="<%=t 'Emailer.simonURL' %>images/medium_white_star.gif" alt="<%=t 'section.Outcome.title_outcome'%>" width="40" height="31" border="0" />
+				<% end %>
+				</td>
+			</tr>
+			</table>
+
+			<table width="100%" border="0" cellspacing="10" cellpadding="0">
+			<tr>
+				<td style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><%=@lsd_decision.d_comments%></td>
+			</tr>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow9.jpg" width="325" height="9" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/space1.jpg" width="1" height="9" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow9.jpg" width="325" height="9" /></td>
+		</tr>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+  <!-- </div>
+  <div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;	color: #454B5A;	width: 670px; font-weight: bold; margin:7px 15px; padding-left:15px;">
+    <table width="670" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="363"><%=t 'section.Decision_Process.title_inbox_alternatives' %></td>
+<% if(@hidden_tools["hide_scores"]==0) %>
+        <td width="305"><%=t 'section.Decision_Process.title_inbox_factors' %></td>
+<% end %>
+      </tr>
+    </table>
+  </div>
+  <div style="width: 685px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #454B5A; background-color: #ecc013; margin-top: 5px; margin-right: 15px; margin-left: 15px; margin-bottom: 3px; padding-top: 2px; padding-bottom: 2px; font-weight: normal;"> -->
+		<table width="685" border="0" cellspacing="0" cellpadding="0" align="center">
+		<tr>
+			<td width="325"><p style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #454B5A; font-weight: bold; margin:7px 15px; padding-left:15px;"><%=t 'section.Decision_Process.title_inbox_alternatives' %></p></td>
+			<td></td>
+			<td width="325"><p style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #454B5A; font-weight: bold; margin:7px 15px; padding-left:15px;"><%=t 'section.Decision_Process.title_inbox_factors'%></p></td>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-orange9.jpg" width="325" height="9" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/space1.jpg" width="1" height="9" /></td>
+			<% if(@hidden_tools["hide_scores"]==0) %>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/top-orange9.jpg" alt=".." width="325" height="9" /></td>
+			<% end %>
+		</tr>
+		<tr>
+	        <td width="325" align="center" bgcolor="#FFFFFF">
+			<table width="270" border="0" align="center" cellpadding="2" cellspacing="4">
+			<% i=0
+				for decisionalternative in @alternatives
+				i=i+1
+			%>
+			<tr>
+				<td width="21" align="center"><img src="<%=t 'Emailer.simonURL' %>images/icon<%=i%>-small.gif" width="21" height="21" /></td>
+				<td width="100%" height="22" style="background-color: #fff; font-family: arial,helvetica,sans-serif;font-size: 12px;color: #454B5A;">&nbsp;<%= decisionalternative.da_name %></td>
+			</tr>
+			<tr>
+				<td width="21" align="center"></td>
+				<td width="100%"></td>
+			</tr>
+			<% end %>
+			</table>
+			</td>
+			<td>&nbsp;</td>
+
+			<% if(@hidden_tools["hide_scores"]==0) %>
+			<td width="325" align="center" bgcolor="#FFFFFF">
+			<table width="270" border="0" align="center" cellpadding="2" cellspacing="4">
+			<% i=0
+				for decisionfactor in @factors
+				i=i+1
+			%>
+			<tr>
+				<td width="21" align="center"><img src="<%=t 'Emailer.simonURL' %>images/icon<%=i%>-small.gif" width="21" height="21" /></td>
+				<td width="100%" height="22" style="background-color: #fff;font-family: arial,helvetica,sans-serif;font-size: 12px;color: #454B5A;">&nbsp;<%= decisionfactor.df_name %></td>
+			</tr>
+			<tr>
+				<td width="21" align="center"></td>
+				<td width="100%"></td>
+			</tr>
+			<% end %>
+			</table>
+			</td>
+			<% end %>
+		</tr>
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow9.jpg" width="325" height="9" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/space1.jpg" width="1" height="9" /></td>
+			<% if(@hidden_tools["hide_scores"]==0) %>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/down-yellow9.jpg" width="325" height="9" /></td>
+			<% end %>
+		</tr>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+  <!-- </div> -->
+			<p style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;color: #454B5A;font-weight: bold;margin: 7px 30px;text-align: left;"><%=t 'section.Summary_Analytics.title_inbox_overall'%></p>
+			<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+			<tr>
+				<td align="center" style="background-color: #fff;font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %> </strong>
+				<%=t 'section.Summary_Analytics.txt_table_scored'%>
+				<strong><%= @percentaje %>%</strong>
+				<%=t 'section.Summary_Analytics.txt_table_difference'%>
+				<strong><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %> </strong>
+				</td>
+			</tr>
+			</table>
+      <!-- <br />
+	  <div style="height:10px; width:715px;"></div> -->
+      <div>
+		<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+		<tr>
+			<td width="20" align="center" style="background-color:#fff;font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">1</td>
+			<td style="background-color:#fff; font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %> <img src="<%=t 'Emailer.simonURL' %>images/small_red_star.gif" width="15" height="15" border="0" /> </td>
+			<td align="left" width="350" style="background-color:#fff;"><img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= (350*((@min_to_max[@min_to_max.size-1][1] * @max_bar_size_new)/@dividedby)/100).round %>" height="15" /></td>
+			<td align="center" style="background-color:#fff; font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%= number_with_precision(@min_to_max[@min_to_max.size-1][1], :precision => 2, :separator => '.') %></td>
+		</tr>
+		<%  i = 1
+		(@min_to_max.size-2).downto(0) do |alternative|
+		i = i + 1
+		%>
+		<tr>
+			<td width="20" align="center" style="background-color:#fff; font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=i%></td>
+			<td style="background-color:#fff; font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%= @name["#{@min_to_max[alternative][0]}"] %></td>
+			<td align="left" width="350" style="background-color:#fff;"><img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" height="15" width="<%= (350*((@min_to_max[alternative][1] * @max_bar_size_new)/@dividedby)/100).round %>" /></td>
+			<td align="center" style="background-color:#fff; font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@min_to_max[alternative][1], :precision => 2, :separator => '.') %></td>
+		</tr>
+		<% end %>
+		</table>
+		<br />
+
+<% if(@tools.size > 1) %>
+		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
+		<tr>
+			<td style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;"><strong><%=t 'section.Summary_Analytics.title_result_by_tool'%></strong></td>
+		</tr>
+		</table>
+
+		<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+		<tr style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;">
+			<td width="20" align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/small_red_star.gif" width="15" height="15" border="0" />
+				<strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %></strong>
+			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-3][0]}"] %></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% end %>
+		</tr>
+		<% if @tools.include?("chk_selectedtools_myscores") && (@factorsSort.size>0 && @factorsScore.size>0) %>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">1</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=t 'Breadcrumbs.decision_scorefactors'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-1][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.') %></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.') %></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
+			<% end %>
+		</tr>
+		<% end #end include chk_selectedtools_myscores %>
+		<% if @tools.include?("chk_selectedtools_mylifematch") %>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">2</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=t 'Breadcrumbs.decision_lifematch'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.') %></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />            </td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.') %></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />            </td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
+			<% end %>
+		</tr>
+		<% end #end include chk_selectedtools_mylifematch %>
+		<% if @tools.include?("chk_selectedtools_mypointsofview") %>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">3</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=t 'Breadcrumbs.decision_pointsofview'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />            </td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.') %></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.') %></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>" height="15" />            </td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
+			<% end %>
+		</tr>
+		<% end #end include chk_selectedtools_mypointsofview %>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_scores[0]+@total_life[0]+@total_points[0], :precision => 2, :separator => '.') %></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_scores[1]+@total_life[1]+@total_points[1], :precision => 2, :separator => '.') %></strong></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_scores[2]+@total_life[2]+@total_points[2], :precision => 2, :separator => '.') %></strong></td>
+			<% end %>
+		</tr>
+		</table>
+
+<% else #more than one tool %>
+	</div>
+<% end %>
+	<div id="view_detail">
+	<% if( (@alltools==1 || @tools.include?("chk_selectedtools_myscores")) && (@factorsSort.size>0 && @factorsScore.size>0) ) %>
+		<div style="height:10px; width:715px;"></div>
+		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/icon-my-scores-medium.gif" alt="<%=t 'section.Score_Factors.lnk_score_factors_menuMain'%>" width="46" height="45" style="float:left;padding-bottom:3px;padding-right:3px;" />
+			<div style="float:left;padding-top:31px;font-weight:bold;padding-left:10px;font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=t 'section.Score_Factors.lnk_score_factors_menuMain'%></div></td>
+		</tr>
+		<tr>
+			<td style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;font-weight: bold;color: #454B5A;"><%=t 'section.Summary_Analytics.title_result_by_factor'%></td>
+		</tr>
+		</table>
+
+		<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+		<tr style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;">
+			<td width="20" align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">Factors Ranked by Importance </td>
+			<td align="center" bgcolor="#FFFFFF">
+			<%=@star_scores[0]%><strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %></strong>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+			<%=@star_scores[1]%><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">
+			<%=@star_scores[2]%><%= @name["#{@min_to_max[@min_to_max.size-3][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% end %>
+		</tr>
+		<%  i = 0
+		    for factor in @factors do
+			i = i + 1
+		%>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=i%></td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=factor.df_name%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsSort["#{@min_to_max[@min_to_max.size-1][0]}_#{factor.id}"]*@max_bar_size)/75).round %>" height="15" />
+			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=@factorsSort["#{@min_to_max[@min_to_max.size-1][0]}_#{factor.id}"]%>
+			</td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsSort["#{@min_to_max[@min_to_max.size-2][0]}_#{factor.id}"]*@max_bar_size)/75).round %>" height="15" />
+			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=@factorsSort["#{@min_to_max[@min_to_max.size-2][0]}_#{factor.id}"]%>
+			</td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@factorsSort["#{@min_to_max[@min_to_max.size-3][0]}_#{factor.id}"]*@max_bar_size)/75).round %>" height="15" />
+			</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@factorsSort["#{@min_to_max[@min_to_max.size-3][0]}_#{factor.id}"]%></td>
+			<% end %>
+		</tr>
+		<% end %>
+
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_scores[0], :precision => 2, :separator => '.')%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_scores[1], :precision => 2, :separator => '.')%></strong></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+			<strong><%=number_with_precision(@total_scores[2], :precision => 2, :separator => '.')%></strong></td>
+			<% end %>
+		</tr>
+		</table>
+	<% end #end if scores is a selected tool
+	if( @alltools==1 || @tools.include?("chk_selectedtools_mylifematch"))
+	%>
+		<div style="height:10px; width:715px;"></div>
+		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/icon-my-life-match-medium.gif" alt="<%=t 'section.Select_Tool.lnk_life_match_menu'%>" width="46" height="45" style="float:left;padding-bottom:3px;padding-right:3px;" />
+			<div style="float:left;padding-top:31px;font-weight:bold;padding-left:10px;font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=t 'section.Select_Tool.lnk_life_match_menu'%></div></td>
+		</tr>
+		<tr>
+			<td style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;"><strong><%=t 'section.Summary_Analytics.title_result_by_lifematch'%></strong></td>
+		</tr>
+		</table>
+
+		<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+		<tr style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;">
+			<td width="20" align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_life[0]%><strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %></strong>
+			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_life[1]%><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_life[2]%><%= @name["#{@min_to_max[@min_to_max.size-3][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">1</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=t 'section.Match_Goals.title_match_goals'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_goal"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_goal"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_goal"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_goal"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_goal"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+				<%=@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_goal"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">2</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=t 'section.Match_Situations.title_match_situation'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_situation"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_situation"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_situation"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_situation"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_situation"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_situation"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">3</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=t 'section.Match_Activities.title_match_activities'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_activity"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_activity"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_activity"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_activity"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_activity"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_activity"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">4</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=t 'section.Match_Personality.title_match_personality'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_personality"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-1][0]}_personality"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_personality"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-2][0]}_personality"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_personality"]*@max_bar_size_new)/25).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+			<%=@lifematch["#{@min_to_max[@min_to_max.size-3][0]}_personality"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_life[0], :precision => 2, :separator => '.')%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_life[1], :precision => 2, :separator => '.')%></strong></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
+				<strong><%=number_with_precision(@total_life[2], :precision => 2, :separator => '.')%></strong></td>
+			<% end %>
+		</tr>
+		</table>
+	<% end # end if life match is a selected tool
+	if( @alltools==1 || @tools.include?("chk_selectedtools_mypointsofview"))
+	%>
+		<div style="height:10px; width:715px;"></div>
+		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
+		<tr>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/icon-my-points-of-view-medium.gif" alt="<%=t 'section.Match_Points_of_View.lnk_pointsofview_menu'%>" width="46" height="45" style="float:left;padding-bottom:3px;padding-right:3px;" />
+			<div style="float:left;padding-top:31px;font-weight:bold;padding-left:10px;font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;"><%=t 'section.Match_Points_of_View.lnk_pointsofview_menu'%></div></td>
+		</tr>
+		<tr>
+			<td style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:normal;color:#454B5A;"><strong><%=t 'section.Summary_Analytics.title_result_by_points'%></strong></td>
+		</tr>
+		</table>
+
+		<table width="660" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#fddb55">
+		<tr style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;">
+			<td width="20" align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_points[0]%><strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %></strong>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_points[1]%><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">
+				<%=@star_points[2]%><%= @name["#{@min_to_max[@min_to_max.size-3][0]}"] %>			</td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">1</td>
+			<td bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=t 'section.Match_Points_of_View.title_match_factspoints'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_facts"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+			<%=@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_facts"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_facts"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_facts"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+			<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_facts"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+			<%=@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_facts"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">2</td>
+			<td bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=t 'section.Match_Points_of_View.title_match_feelingspoints'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_feelings"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_feelings"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_feelings"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_feelings"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_feelings"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_feelings"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">3</td>
+			<td bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=t 'section.Match_Points_of_View.title_match_pessimisticpoints'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_pessimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_pessimistic"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_pessimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_pessimistic"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_pessimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_pessimistic"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">4</td>
+			<td bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=t 'section.Match_Points_of_View.title_match_optimisticpoints'%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_optimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}_optimistic"]%></td>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_optimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}_optimistic"]%></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="left" width="100" bgcolor="#FFFFFF">
+				<img src="<%=t 'Emailer.simonURL' %>images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_optimistic"]*@max_bar_size)/6).round %>" height="15" />         	</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:normal;color:#454B5A;">
+				<%=@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}_optimistic"]%></td>
+			<% end %>
+		</tr>
+		<tr>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:normal;color:#454B5A;">
+				<strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:normal;color:#454B5A;">
+				<strong><%=number_with_precision(@total_points[0], :precision => 2, :separator => '.')%></strong></td>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:normal;color:#454B5A;">
+				<strong><%=number_with_precision(@total_points[1], :precision => 2, :separator => '.')%></strong></td>
+			<% if @min_to_max.size-3 >= 0 %>
+			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
+			<td align="center" bgcolor="#FFFFFF" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:normal;color:#454B5A;">
+				<strong><%=number_with_precision(@total_points[2], :precision => 2, :separator => '.')%></strong></td>
+			<% end %>
+		</tr>
+		</table>
+	<% end #end if points of view is a selected tool %>
+	</div>
+	<div style="width: 715px"><img src="<%=t 'Emailer.simonURL' %>images/email_end.gif" alt=".." width="715" height="8" /></div>
+	</td>
+</tr>
+</table>

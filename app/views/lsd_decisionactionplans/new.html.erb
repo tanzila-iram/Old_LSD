@@ -1,0 +1,109 @@
+<script type="text/javascript">
+	var activity = 1;
+</script>
+<% form_for(@lsd_decisionactionplans) do |f| %>
+<%= hidden_field_tag :comeback, "0" %>
+<div id="content_yellow">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'section.Action_Plan.title_actionplan' %></div>
+	  	<div class="nav_buttons">
+			<%=link_to image_tag("/images/#{session[:locale]}/button_nav_back.gif", "alt"=>(t 'navigation.back'), "title"=>(t 'navigation.back_title')), lsd_decisions_path %><a href="#" onclick="$('#comeback').val(0);$('#new_lsd_decisionactionplan').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_rr.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
+		</div>
+	</div>
+    <div class="note_orangesup_back">
+	<div class="space"></div>
+      <div class="note_orangesup">
+      	<%=t 'section.Action_Plan.txt_instructions' %><br />
+		<div class="helplink">
+			<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+	  </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+    </div>
+     <div class="space"></div>
+    <div class="note_yellow">
+      <strong><%=t 'section.Action_Plan.txt_date_time' %>: </strong><%=@decisionCreateDate%><br />
+      <strong><%=t 'section.Action_Plan.txt_decision_name' %>: </strong><%=@lsd_decisionInfo.d_name%><br />
+      <strong><%=t 'section.Action_Plan.txt_decision_objective' %>: </strong><%=@lsd_decisionInfo.d_objective%><br />
+      <strong><%=t 'section.Action_Plan.txt_best_alternative' %>: </strong><%=@bestalternative%></div>
+    <div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
+     <div class="space_6"></div>
+    <div class="note_yellow_title3">
+    	
+		<table class="dp_input_varios" width="720" border="0" cellpadding="0" cellspacing="0">
+              <tr class="no-padding">
+              	<td width="255"><img src="/images/top-yellow7.jpg" width="255" height="9" /></td>
+				<td width="12" class="dpiv_separator"></td>
+				<td width="170"><img src="/images/top-yellow7-a.jpg" width="170" height="9" /></td>
+				<td width="12" class="dpiv_separator"></td>
+				<td><img src="/images/top-yellow7-b.jpg" width="125" height="9" /></td>
+				<td width="12" class="dpiv_separator"></td>
+				<td width="134"><img src="/images/top-yellow7-b.jpg" width="134" height="9"/></td>
+           	  </tr>
+              <tr>
+              	<td><strong><%=t 'section.Action_Plan.txt_what_next' %></strong></td>
+				<td class="dpiv_separator"></td>
+				<td><strong><%=t 'section.Action_Plan.txt_who_responsible' %></strong></td>
+				<td class="dpiv_separator"></td>
+				<td><strong><%=t 'section.Action_Plan.txt_when' %></strong></td>
+				<td class="dpiv_separator"></td>
+				<td><strong><%=t 'section.Action_Plan.txt_status' %></strong></td>
+              </tr>
+              <tr>
+				<td><strong>1.</strong><%= f.text_field :ap_what, 'class'=>"required", 'size'=>"30", 'maxlength'=>"35" %></td>
+				<td class="dpiv_separator"></td>
+				<td><%= f.text_field :ap_who, 'class'=>"required", 'size'=>"15" %></td>
+				<td class="dpiv_separator"></td>
+				<td><%= f.text_field :ap_when, 'class'=>"required", 'size'=>"10" %></td>
+				<td class="dpiv_separator"></td>
+				<td><%= select_tag "lsd_decisionactionplan[ap_status]", options_for_select([["#{t 'section.Action_Plan.opt_status_not_started'}", "opt_status_not_started"],
+               	  ["#{t 'section.Action_Plan.opt_status_in_progress'}", "opt_status_in_progress"],
+                  ["#{t 'section.Action_Plan.opt_status_completed'}", "opt_status_completed"]],
+                  ["opt_status_not_started"]) %></td>
+              </tr>
+			  <% (2..10).each do |i| %>
+              <tr<% if(i > 5) %> class="activity_<%=(i-5) %>" style="display: none;"<% end %>>
+				<td><strong><%=i %>.</strong><input name="what<%=i %>" type="text" id="what<%=i %>" size="30" maxlength="35" /></td>
+				<td class="dpiv_separator"></td>
+				<td><input name="who<%=i %>" type="text" id="who<%=i %>" size="15" /></td>
+				<td class="dpiv_separator"></td>
+				<td><input name="when<%=i %>" type="text" id="when<%=i %>" size="10" /></td>
+				<td class="dpiv_separator"></td>
+				<td><%= select_tag "status#{i}", options_for_select([["#{t 'section.Action_Plan.opt_status_not_started'}", "opt_status_not_started"],
+               	  ["#{t 'section.Action_Plan.opt_status_in_progress'}", "opt_status_in_progress"],
+                  ["#{t 'section.Action_Plan.opt_status_completed'}", "opt_status_completed"]],
+                  ["opt_status_not_started"]) %></td>
+              </tr>
+			  <% end %>
+              <tr class="no-padding">
+              	<td><img src="/images/down-yellow7.jpg" width="255" height="9" /></td>
+				<td class="dpiv_separator"></td>
+				<td><img src="/images/down-yellow7-a.jpg" width="170" height="9" /></td>
+				<td class="dpiv_separator"></td>
+				<td><img src="/images/down-yellow7-b.jpg" width="125" height="9"  /></td>
+				<td class="dpiv_separator"></td>
+				<td><img src="/images/down-yellow7-b.jpg" width="134" height="9" /></td>
+          	  </tr>
+			  <tr>
+				<td colspan="7" class="dpiv_separator" style="text-align:right;">
+				<br />
+				<input type="button" id="btn_addmore" name="button" class="button_yellow2_bg_yellow" value="<%=t 'section.Action_Plan.btn_add_more' %>" onclick="$('.activity_'+activity).show(); activity++; if(activity==6)$(this).hide();" />
+				</td>
+			</tr>
+		 </table>		       
+    </div>
+    <div class="space"></div>
+  </div>
+  
+  <div id="endcontent_yellow">
+ 	<div class="nav_buttons_bottom">
+	    <%=link_to image_tag("/images/#{session[:locale]}/button_nav_back.gif", "alt"=>(t 'navigation.back'), "title"=>(t 'navigation.back_title')), lsd_decisions_path %><a href="#" onclick="$('#comeback').val(0);$('#new_lsd_decisionactionplan').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_rr.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
+	</div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#endcontent_yellow').corners("bottom 9px");	
+	});
+</script>

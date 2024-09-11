@@ -1,0 +1,360 @@
+<%  form_tag lsd_favoriteactivities_path+"/"+session[:user_id].to_s, :class=>"edit_lsd_favoriteactivity", :id=>"edit_lsd_favoriteactivity_"+session[:user_id].to_s, :method=> :put do %>
+<%= hidden_field_tag :comeback, "0" %>
+  <div id="content_none">
+    <div id="upcontent_orange2">    	
+		<div class="nav_title"><%=t 'section.Activities.title_your_favorite_activities' %></div>
+	  	<div class="nav_buttons">
+			<a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+      	<%=t 'section.Activities.txt_instructions_favorite_activities' %><br />
+		<div class="helplink">
+			<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+	  </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>
+      <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+    <div class="note_yellow2">	
+    
+	  <table border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+          <td height="25" colspan="2" align="center" valign="middle"><strong><%=t 'section.Activities.title_your_favorite_activities_selected' %>:</strong></td>
+        </tr>
+        <tr>
+          <td align="center">
+          	<table border="0" align="center" cellpadding="0" cellspacing="0">
+          		<tr>
+				<% i=0
+					@activities = "_|"
+					for activity in @lsd_favoriteactivity do 
+						@activities = @activities + activity.id.to_s+"|"
+						i = i+1						
+				%>
+		          <td width="16">&nbsp;</td>
+		          <td  width="188" height="36" align="center" class="actfld">
+		          	<input name="activity_<%=activity.id%>" type="text" id="activity<%=i%>" class="textfield_2 <%=(i==1)?"required":""%>" value="<%=activity.fa_name%>" maxlength="25" /></td>
+				  <% if i % 2 == 0 %>
+		        	</tr><tr>
+				  <% end %>
+				<% end %>
+				<% for j in (i+1)..6 %>				
+		          <td width="16">&nbsp;</td>
+		          <td  width="188" height="36" align="center" class="actfld">
+		          	<input name="activity<%=j%>" type="text" id="activity<%=j%>" class="textfield_2" value="" maxlength="25" />				  </td>
+				<% if j % 2 == 0 %>
+		        	</tr><tr>
+				  <% end %>
+				<% end %>
+			</table>		  </td>		 		 	
+		</tr>
+      </table>	      
+	  <%= hidden_field_tag :activities,  @activities %>
+	  <input type="hidden" name="lsd_favoriteactivity[fa_name]" />
+    
+      <table width="513" border="0" cellpadding="0" cellspacing="0" id="activitylist">
+        <tr>
+          <td align="center" valign="middle">&nbsp;</td>
+        </tr>
+        <tr>
+          <td height="40" align="center" valign="middle"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_sports' %></td>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_adventures' %></td>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_social' %></td>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_artistic' %></td>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_cultural' %></td>
+                    <td align="center" class="bg_activities"><%=t 'section.Activities.title_your_favorite_activities_leisure' %></td>
+                  </tr>
+                </table></td>
+        </tr>
+        <tr>
+          <td align="left" valign="top" class="textcolumn"><table width="513" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_running' %>" name="checkbox" id="checkbox" /></td>
+                <td width="17%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_running' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_surfing' %>" name="checkbox20" id="checkbox20" /></td>
+                <td width="17%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_surfing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_dinner_parties' %>" name="checkbox21" id="checkbox21" /></td>
+                <td width="17%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_dinner_parties' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_painting' %>" name="checkbox40" id="checkbox40" /></td>
+                <td width="17%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_painting' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_museums' %>" name="checkbox41" id="checkbox41" /></td>
+                <td width="17%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_museums' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_travel' %>" name="checkbox60" id="checkbox60" /></td>
+                <td width="16%" align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_travel' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_lifting_weights' %>" name="checkbox2" id="checkbox2" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_lifting_weights' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_skiing' %>" name="checkbox19" id="checkbox19" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_skiing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_dancing' %>" name="checkbox22" id="checkbox22" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_dancing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_singing' %>" name="checkbox39" id="checkbox39" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_singing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_theater' %>" name="checkbox42" id="checkbox42" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_theater' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_cooking' %>" name="checkbox59" id="checkbox59" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_cooking' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_yoga' %>" name="checkbox3" id="checkbox3" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_yoga' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_snowboarding' %>" name="checkbox18" id="checkbox18" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_snowboarding' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_barbeques' %>" name="checkbox23" id="checkbox23" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_barbeques' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_dancing' %>" name="checkbox38" id="checkbox38" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_dancing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_wine_tasting' %>" name="checkbox43" id="checkbox43" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_wine_tasting' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_reading' %>" name="checkbox58" id="checkbox58" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_reading' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_pilates' %>" name="checkbox4" id="checkbox4" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_pilates' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_horseback_riding' %>" name="checkbox17" id="checkbox17" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_horseback_riding' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_book_clubs' %>" name="checkbox24" id="checkbox24" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_book_clubs' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_musical_instruments' %>" name="checkbox37" id="checkbox37" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_musical_instruments' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_opera' %>" name="checkbox44" id="checkbox44" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_opera' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_watching_tv' %>" name="checkbox57" id="checkbox57" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_watching_tv' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_football' %>" name="checkbox5" id="checkbox5" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_football' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_rock_climbing' %>" name="checkbox16" id="checkbox16" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_rock_climbing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_dating' %>" name="checkbox25" id="checkbox25" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_dating' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_creative_writing' %>" name="checkbox36" id="checkbox36" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_creative_writing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_ballet' %>" name="checkbox45" id="checkbox45" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_ballet' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_going_to_the_movies' %>" name="checkbox56" id="checkbox56" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_going_to_the_movies' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_soccer' %>" name="checkbox6" id="checkbox6" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_soccer' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_hiking' %>" name="checkbox15" id="checkbox15" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_hiking' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_double_dates' %>" name="checkbox26" id="checkbox26" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_double_dates' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_pottery' %>" name="checkbox35" id="checkbox35" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_pottery' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_symphony' %>" name="checkbox46" id="checkbox46" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_symphony' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_video_games' %>" name="checkbox55" id="checkbox55" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_video_games' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_tennis' %>" name="checkbox7" id="checkbox7" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_tennis' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_water_skiing' %>" name="checkbox14" id="checkbox14" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_water_skiing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_group_activities' %>" name="checkbox27" id="checkbox27" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_group_activities' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_arts_and_crafts' %>" name="checkbox34" id="checkbox34" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_arts_and_crafts' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_film_festivals' %>" name="checkbox47" id="checkbox47" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_film_festivals' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_going_to_the_beach' %>" name="checkbox54" id="checkbox54" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_going_to_the_beach' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_golf' %>" name="checkbox8" id="checkbox8" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_golf' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_sailing' %>" name="checkbox13" id="checkbox13" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_sailing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_clubs' %>" name="checkbox28" id="checkbox28" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_clubs' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_drawing' %>" name="checkbox33" id="checkbox33" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_drawing' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_poetry_readings' %>" name="checkbox48" id="checkbox48" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_poetry_readings' %>                </td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_restaurants' %>" name="checkbox53" id="checkbox53" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_restaurants' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_cycling' %>" name="checkbox9" id="checkbox9" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_cycling' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_mountain_biking' %>" name="checkbox12" id="checkbox12" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_mountain_biking' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_phone_conversations' %>" name="checkbox29" id="checkbox29" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_phone_conversations' %> </td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_photography' %>" name="checkbox32" id="checkbox32" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_photography' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_lectures' %>" name="checkbox49" id="checkbox49" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_lectures' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_gardening' %>" name="checkbox52" id="checkbox52" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_gardening' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_sports_swimming' %>" name="checkbox10" id="checkbox10" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_sports_swimming' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_adventure_camping' %>" name="checkbox11" id="checkbox11" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_adventure_camping' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_social_brunch' %>" name="checkbox30" id="checkbox30" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_social_brunch' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_artistic_sculpture' %>" name="checkbox31" id="checkbox31" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_artistic_sculpture' %>				</td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_cultural_book_signings' %>" name="checkbox50" id="checkbox50" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_cultural_book_signings' %>                </td>
+                <td align="left" valign="middle"><input type="checkbox" value="<%=t 'section.Activities.chk_favoriteactivities_leisure_shopping' %>" name="checkbox51" id="checkbox51" /></td>
+                <td align="left" valign="middle"><%=t 'section.Activities.chk_favoriteactivities_leisure_shopping' %>				</td>
+              </tr>
+              <tr>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+                <td align="left" valign="middle">&nbsp;</td>
+              </tr>
+          </table></td>
+        </tr>
+      </table>
+  
+    
+  </div>
+      <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
+  <div id="endcontent_orange2">
+	  	<div class="nav_buttons_bottom">			
+			<a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+    </div>
+</div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.textfield_2').each(function() {
+			$(this).css('background', 'transparent');
+			if (this.value != '') {
+				soptions = $('#activitylist input:checkbox');
+				found = false;
+				for(i=0; i<soptions.length; i++) {
+					if (this.value.toLowerCase() == soptions[i].value.toLowerCase()) {
+						$(soptions[i]).attr('checked', 'checked');
+						nchecks.push(soptions[i].value);
+						found = true;
+						break;
+					}
+				}
+				if(!found) {
+					nacts.push(this.value);
+				}
+			}
+		}).focus(function() {
+			curvalue = this.value;
+			infocus = $(this);
+			$(this).parent().addClass('actfld_highlighted');
+		}).blur(function() {
+			if($(this).parent().is('.actfld_highlighted'))
+				$(this).parent().removeClass('actfld_highlighted');
+			if (this.value != '') {
+				if (this.value != curvalue) {
+					soptions = $('#activitylist input:checkbox');
+					found = false;
+					for(i=0; i<soptions.length; i++) {
+						if (this.value.toLowerCase() == soptions[i].value.toLowerCase()) {
+							$(soptions[i]).attr('checked', 'checked');
+							nchecks.push(soptions[i].value);
+							found = true;
+							break;
+						}
+					}
+					if(!found) {
+						sacts = $(".textfield_2");
+						for(i=0; i<sacts.length; i++ ) {
+							if (!$(sacts[i]).is('#' + $(this).attr('id'))) {
+								if (this.value.toLowerCase() == sacts[i].value.toLowerCase()) {
+									alert("<%=t 'Alerts.txt_item_already_in_list' %>");
+									this.value = curvalue;
+									found = true;
+									break;
+								}
+							}
+						}
+						
+						if (!found) {
+							index = $.inArray(curvalue, nacts);
+							if (index != -1) 
+								nacts.splice(index, 1);
+							nacts.push(this.value);
+						}
+					}
+				}
+			} else if(curvalue != '') {
+				index = $.inArray(curvalue, nacts);
+				if(index != -1)
+					nacts.splice(index,1);
+				else {
+					soptions = $("#activitylist :checked");
+					for(i=0; i<soptions.length; i++) {
+						if (curvalue.toLowerCase() == soptions[i].value.toLowerCase()) {
+							$(soptions[i]).removeAttr('checked');
+							nchecks.splice($.inArray(curvalue, nchecks), 1);
+							break;
+						}
+					}
+				}
+			}
+		});
+		$('.sorttrigger').click(function() {
+			if (infocus != '') {
+				limit = $('.textfield_2').length;
+				pos = $('.textfield_2').index(infocus);
+				if ($(this).attr('id') == 'lnk_sortup') {
+					if (pos != 0) {
+						aux = infocus.val();
+						$('.textfield_2').eq(pos).val($('.textfield_2').eq(pos-1).val());
+						$('.textfield_2').eq(pos-1).val(aux).focus();
+					}
+				}
+				else {
+					if (pos != limit) {
+						aux = infocus.val();
+						$('.textfield_2').eq(pos).val($('.textfield_2').eq(pos+1).val());
+						$('.textfield_2').eq(pos+1).val(aux).focus();
+					}
+				}
+			}
+			return false;
+		});
+		$('#activitylist :checkbox').CheckImg('checkbox_0.gif', 'checkbox_y.gif', '/images/').next().css('cursor','pointer');
+		$('#endcontent_orange2').corners("bottom 9px");
+	});
+</script>

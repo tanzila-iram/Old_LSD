@@ -1,0 +1,156 @@
+<% form_for(@lsd_personalitytype) do |f| %>
+<%= f.hidden_field :pt_tieparams, 'value' => ""  %>
+<input type="hidden" value="1" name="fromhelp" id="fromhelp" />
+  <div id="content_none">
+    <div id="upcontent_orange2">    	
+		<div class="nav_title"><%=t 'section.Personality.title_personality_type_help' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=new_lsd_personalitytype_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="verifysubmit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+      	<%=t 'section.Personality.txt_instructions_personality_type_help' %>
+		<div class="helplink">
+			<a href="#" class="lnk_carylbloombox" id="lnk_carylbloom"><%=t 'section.Personality.lnk_instructions_personality_test_carylbloom'%></a>
+			&nbsp;&nbsp;&nbsp;<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+	  </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>
+     <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+    <div class="note_yellow2" id="checklist">
+      <table width="522" border="0" align="center" cellpadding="4" cellspacing="0">
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_efficient_organized' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt2[]" id="opt1" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_confident' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt4[]" id="opt2" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_being_sociable' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt6[]" id="opt3" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_systematic_logical' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt3[]" id="opt4" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_look_for_activities' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt6[]" id="opt5" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_do_what_is_expected' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt5[]" id="opt6" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_inspired' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt1[]" id="opt7" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_do_what_is_necessary' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt2[]" id="opt8" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_prefer_reality' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt3[]" id="opt9" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_gather_information' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt1[]" id="opt10" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_orderly_manner' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt2[]" id="opt11" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_follow_instructions' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt5[]" id="opt12" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_act_spontaneously' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt6[]" id="opt13" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_make_decisions_on_my_own' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt4[]" id="opt14" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_creative_ideas' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt1[]" id="opt15" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_use_my_head' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt3[]" id="opt16" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_cool_impartial' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt6[]" id="opt17" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_complete_tasks' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt2[]" id="opt18" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_team_player' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt5[]" id="opt19" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_be_the_one_in_charge' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt4[]" id="opt20" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_tend_to_defer' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt5[]" id="opt21" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_practical' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt3[]" id="opt22" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_see_the_essence_of_things' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt1[]" id="opt23" /></td>
+        </tr>
+        <tr>
+          <td class="line_separator"><%=t 'section.Personality.chk_personalitytypehelp_selfdirected' %></td>
+          <td align="center" valign="middle" class="line_separator"><input type="checkbox" value="1" name="opt4[]" id="opt24" /></td>
+        </tr>
+      </table>
+    </div>
+    <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
+	<div id="endcontent_orange2">		
+	  <div class="nav_buttons_bottom">
+			<a href="<%=new_lsd_personalitytype_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="verifysubmit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+	  </div>
+	</div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#checklist :checkbox').click(function() {
+			if(this.checked) {
+				if($('#checklist :checked').length > 11) {
+					alert('<%=t 'Alerts.txt_max_11_statements' %>');
+					this.checked = false;
+				}
+			}
+		});
+		$('#endcontent_orange2').corners('bottom 9px');
+		$('#helpdialog').find('p').html("<%=t 'Helpdialog.personality_type_test'%>");
+		$('#carylbloom').find('p').html("<%=t 'section.Personality.hlp_instructions_personality_test_carylbloom'%>");
+	});
+	function verifysubmit()	{
+		if ($('#checklist :checked').length < 7) {
+			alert('<%=t 'Alerts.txt_min_7_statements' %>');
+			return false;
+		} else 
+			$('#new_lsd_personalitytype').trigger('submit') ;		
+	}
+</script>
+

@@ -1,0 +1,18 @@
+<h1>Listing lsd_decisionfactors</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_decisionfactor in @lsd_decisionfactors %>
+  <tr>
+    <td><%= link_to 'Show', lsd_decisionfactor %></td>
+    <td><%= link_to 'Edit', edit_lsd_decisionfactor_path(lsd_decisionfactor) %></td>
+    <td><%= link_to 'Destroy', lsd_decisionfactor, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_decisionfactor', new_lsd_decisionfactor_path %>

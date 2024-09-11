@@ -1,0 +1,18 @@
+<h1>Listing lsd_favoriteactivities</h1>
+
+<table>
+  <tr>
+  </tr>
+
+<% for lsd_favoriteactivity in @lsd_favoriteactivities %>
+  <tr>
+    <td><%= link_to 'Show', lsd_favoriteactivity %></td>
+    <td><%= link_to 'Edit', edit_lsd_favoriteactivity_path(lsd_favoriteactivity) %></td>
+    <td><%= link_to 'Destroy', lsd_favoriteactivity, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New lsd_favoriteactivity', new_lsd_favoriteactivity_path %>

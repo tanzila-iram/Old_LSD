@@ -1,0 +1,197 @@
+<% form_for(@lsd_personalitytype) do |f| %>
+<%= hidden_field_tag :comeback, "0" %>
+<input type="hidden" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype" value="" />
+<input type="hidden" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype" value="" />
+  <div id="content_none">
+    <div id="upcontent_orange2">    	
+		<div class="nav_title"><%=t 'section.Personality.title_your_personality_type' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=new_lsd_currentsituation_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+      	<%=t 'section.Personality.txt_instructions_your_personality_type' %><br />
+		<div class="helplink">
+			<%= link_to "#{t 'section.Personality.btn_need_help_defining_your_personality'}", lsd_personalitytypes_path+"/new/helplist" %>
+			&nbsp;&nbsp;&nbsp;<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+		
+	  </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+    </div>
+     <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+    <div class="note_yellow2"><br />
+      <table width="300" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="128" height="128" id="cont_dominant" class="dropcontainer">&nbsp;</td>
+          <td>&nbsp;</td>
+          <td width="128" id="cont_alternative" class="dropcontainer">&nbsp;</td>
+        </tr>
+        <tr>
+          <td width="128" height="28" align="center" valign="middle" class="background128x28"><strong><%=t 'section.Personality.txt_inbox_dominant' %></strong></td>
+          <td>&nbsp;</td>
+          <td align="center" valign="middle" class="background128x28"><strong><%=t 'section.Personality.txt_inbox_alternative' %></strong></td>
+        </tr>
+      </table>
+      <br />
+      <table width="515" border="0" cellspacing="0">
+        <tr class="trhide">
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_monkey" value="chk_monkey" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_squirrel" value="chk_squirrel" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_elephant" value="chk_elephant" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_lion" value="chk_lion" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_bear" value="chk_bear" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_dominanttype]" id="dominanttype_giraffe" value="chk_giraffe" /></td>
+        </tr>
+		<tr class="trhide">
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_monkey" value="chk_monkey" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_squirrel" value="chk_squirrel" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_elephant" value="chk_elephant" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_lion" value="chk_lion" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_bear" value="chk_bear" /></td>
+          <td valign="middle"><input type="radio" name="lsd_personalitytype[pt_alternativetype]" id="alternativetype_giraffe" value="chk_giraffe" /></td>
+        </tr>
+		<tr>
+          <td valign="middle"><img src="/images/icon-small-chk_monkey.gif" width="71" height="71" id="chk_monkey" class="draggableitem" /></td>
+          <td valign="middle"><img src="/images/icon-small-chk_squirrel.gif" width="71" height="71" id="chk_squirrel" class="draggableitem" /></td>
+          <td valign="middle"><img src="/images/icon-small-chk_elephant.gif" width="71" height="71" id="chk_elephant" class="draggableitem" /></td>
+          <td valign="middle"><img src="/images/icon-small-chk_lion.gif" width="71" height="71" id="chk_lion" class="draggableitem" /></td>
+          <td valign="middle"><img src="/images/icon-small-chk_bear.gif" width="71" height="71" id="chk_bear" class="draggableitem" /></td>
+          <td width="71" valign="middle"><img src="/images/icon-small-chk_giraffe.gif" width="71" height="71" id="chk_giraffe" class="draggableitem" /></td>
+        </tr>
+        <tr>
+          <td align="left" valign="top" class="textcolumn">
+          	<%=t 'section.Personality.hlp_monkey_imaginative' %><br />
+			<%=t 'section.Personality.hlp_monkey_creative' %><br />
+			<%=t 'section.Personality.hlp_monkey_crafter' %><br />
+			<%=t 'section.Personality.hlp_monkey_performer' %><br />
+			<%=t 'section.Personality.hlp_monkey_composer' %><br />
+			<%=t 'section.Personality.hlp_monkey_independent' %><br />
+			<%=t 'section.Personality.hlp_monkey_inventive' %><br />
+			<%=t 'section.Personality.hlp_monkey_intuitive' %><br />
+			<%=t 'section.Personality.hlp_monkey_inspired' %><br />
+			<%=t 'section.Personality.hlp_monkey_productive' %>
+		  </td>
+          <td align="left" valign="top" class="textcolumn">
+          	<%=t 'section.Personality.hlp_squirrel_careful' %><br />
+			<%=t 'section.Personality.hlp_squirrel_controlled' %><br />
+			<%=t 'section.Personality.hlp_squirrel_conscientious' %><br />
+			<%=t 'section.Personality.hlp_squirrel_disciplined' %><br />
+			<%=t 'section.Personality.hlp_squirrel_pragmatic' %><br />
+			<%=t 'section.Personality.hlp_squirrel_orderly' %><br />
+			<%=t 'section.Personality.hlp_squirrel_cautious' %><br />
+			<%=t 'section.Personality.hlp_squirrel_structured' %><br />
+			<%=t 'section.Personality.hlp_squirrel_reliable' %><br />
+			<%=t 'section.Personality.hlp_squirrel_perfectionist' %>
+		  </td>
+          <td align="left" valign="top" class="textcolumn">
+          	<%=t 'section.Personality.hlp_elephant_analytical' %><br />
+			<%=t 'section.Personality.hlp_elephant_methodical' %><br />
+			<%=t 'section.Personality.hlp_elephant_practical' %><br />
+			<%=t 'section.Personality.hlp_elephant_scientific' %><br />
+			<%=t 'section.Personality.hlp_elephant_inventor' %><br />
+			<%=t 'section.Personality.hlp_elephant_critical_thinker' %><br />
+			<%=t 'section.Personality.hlp_elephant_rational' %><br />
+			<%=t 'section.Personality.hlp_elephant_logical' %><br />
+			<%=t 'section.Personality.hlp_elephant_calculating' %><br />
+			<%=t 'section.Personality.hlp_elephant_consistent' %>
+		  </td>
+          <td align="left" valign="top" class="textcolumn">
+          	<%=t 'section.Personality.hlp_lion_gregarious' %><br />
+			<%=t 'section.Personality.hlp_lion_impulsive' %><br />
+			<%=t 'section.Personality.hlp_lion_competitive' %><br />
+			<%=t 'section.Personality.hlp_lion_assertive' %><br />
+			<%=t 'section.Personality.hlp_lion_shrewd' %><br />
+			<%=t 'section.Personality.hlp_lion_outgoing' %><br />
+			<%=t 'section.Personality.hlp_lion_ambitious' %><br />
+			<%=t 'section.Personality.hlp_lion_sociable' %><br />
+			<%=t 'section.Personality.hlp_lion_communicative' %><br />
+			<%=t 'section.Personality.hlp_lion_dominant' %>
+		  </td>
+          <td align="left" valign="top" class="textcolumn">
+          	<%=t 'section.Personality.hlp_bear_respectful' %><br />
+			<%=t 'section.Personality.hlp_bear_selfdirected' %><br />
+			<%=t 'section.Personality.hlp_bear_private' %><br />
+			<%=t 'section.Personality.hlp_bear_stoic' %><br />
+			<%=t 'section.Personality.hlp_bear_solitary' %><br />
+			<%=t 'section.Personality.hlp_bear_thoughtful' %><br />
+			<%=t 'section.Personality.hlp_bear_dependable' %><br />
+			<%=t 'section.Personality.hlp_bear_cooperative' %><br />
+			<%=t 'section.Personality.hlp_bear_solicitous' %><br />
+			<%=t 'section.Personality.hlp_bear_conventional' %>
+		  </td>
+          <td align="left" valign="top" class="textcolumn">
+			<%=t 'section.Personality.hlp_giraffe_pleasure_seeking' %><br />
+			<%=t 'section.Personality.hlp_giraffe_flexible' %><br />
+			<%=t 'section.Personality.hlp_giraffe_adventurous' %><br />
+			<%=t 'section.Personality.hlp_giraffe_nonconforming' %><br />
+			<%=t 'section.Personality.hlp_giraffe_friendly' %><br />
+			<%=t 'section.Personality.hlp_giraffe_impetuous' %><br />
+			<%=t 'section.Personality.hlp_giraffe_impulsive' %><br />
+			<%=t 'section.Personality.hlp_giraffe_casual' %><br />
+			<%=t 'section.Personality.hlp_giraffe_unconcerned' %><br />
+			<%=t 'section.Personality.hlp_giraffe_relaxed' %>
+		  </td>
+        </tr>
+      </table>
+      <br />
+      <table width="420" border="0" align="center" cellspacing="0">
+        <tr>
+          <td height="29" align="center" valign="middle"  class="button-long">
+			<%= link_to "#{t 'section.Personality.btn_need_help_defining_your_personality'}", lsd_personalitytypes_path+"/new/helplist" %>
+		  </td>
+        </tr>
+      </table>
+    </div>
+     <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
+	<div id="endcontent_orange2">		
+	  <div class="nav_buttons_bottom">
+			<a href="<%=new_lsd_currentsituation_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+	  </div>
+	</div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.trhide').hide();
+		$(".draggableitem").draggable({helper: 'clone'});
+		$(".dropcontainer").droppable({
+			accept: ".draggableitem",
+			activeClass: 'dropcontainer-active',
+			hoverClass: 'dropcontainer-hover',
+			drop: function(ev, ui) {
+				if ($(this).is('#cont_dominant')) {
+					$(this).html("<img src='/images/icon-big-"+ $(ui.draggable).attr('id') +".gif' alt='dominant' />");
+					$("#dominanttype").val($(ui.draggable).attr('id'));
+					if($('#alternativetype').val() == $("#dominanttype").val()) {
+						$('#cont_alternative').html("");
+						$("#alternativetype").val('');
+					}
+				} else {
+					$(this).html("<img src='/images/icon-big-"+ $(ui.draggable).attr('id') +".gif' alt='alternative' />");
+					$("#alternativetype").val($(ui.draggable).attr('id'));
+					if($('#alternativetype').val() == $("#dominanttype").val()) {
+						$('#cont_dominant').html("");
+						$("#dominanttype").val('');
+					}
+				}
+			}
+		});
+		$('#endcontent_orange2').corners("bottom 9px");
+		$('#helpdialog').find('p').html("<%=t 'Helpdialog.personality_type'%>");
+	});
+
+	function validate_submit() {
+		if($('#dominanttype').val() != '' && $('#alternativetype').val() != '')
+			$('#new_lsd_personalitytype').trigger('submit');
+		else
+			alert("<%=t 'Alerts.txt_must_select_personality' %>");
+		return false;
+	}
+</script>
+

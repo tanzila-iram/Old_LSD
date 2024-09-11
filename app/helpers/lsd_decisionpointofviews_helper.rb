@@ -1,0 +1,2 @@
+module LsdDecisionpointofviewsHelper
+end

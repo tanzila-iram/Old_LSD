@@ -1,0 +1,371 @@
+<% form_for(@lsd_decisionstyle) do |f| %>
+<%= f.hidden_field :ds_questions, 'value' => "txt_decision_style_car_question:txt_decistion_style_question_money:txt_decision_style_vacations:txt_decision_style_day_question:txt_decision_style_problem"  %>
+<%= hidden_field_tag :comeback, "0" %>
+  <div id="content_none">
+    <div id="upcontent_orange2">
+    	<div class="nav_title"><%=t 'section.Decision_Style.title_your_decision_style' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=new_lsd_favoriteactivity_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>		
+	</div>
+    <div class="note_orangesup_back2">
+      <div class="note_orangesup2">
+      	<%=t 'section.Decision_Style.txt_instructions_decision_style' %><br />
+		<div class="helplink">
+			<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+		</div>
+	  </div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="525" height="10" /></div>
+    </div>
+    <div class="content_yellow2">
+      <table width="100" border="0">
+        <tr>  
+          <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decision_style_car_question' %></strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_1 val_A"><img src="/images/icon-big-cars.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_caranswer_research' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+          <td>&nbsp;</td>
+          <td rowspan="3"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_1 val_I"><img src="/images/icon-big-car.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_caranswer_looks_based' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+        </tr>		
+        <tr>
+          <td>
+				<div class="ui-slider-container3">
+					<div id="theslider-1" class="ui-slider-1 ui-slider">
+						<div id="handler-1" class='ui-slider-handle'></div>
+					</div>
+				</div>					
+				<div class="trhide">
+				<input type="radio" name="lsd_decisionstyle[ds_answers]" id="ds_answers1a" value="A" class="decstyle-1" />
+				<input type="radio" name="lsd_decisionstyle[ds_answers]" id="ds_answers1b" value="B" class="decstyle-1" checked />
+				<input type="radio" name="lsd_decisionstyle[ds_answers]" id="ds_answers1c" value="I" class="decstyle-1" />
+				</div>
+		  </td>
+        </tr>
+        <tr>
+          <td><table width="128" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="51" align="center" background="/images/background-box.gif" class="tdslider sli_1 val_B"><%=t 'section.Decision_Style.opt_decisionstyle_answer_both' %></td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="100" border="0">
+        <tr>
+          <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decistion_style_question_money' %></strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_2 val_A"><img src="/images/icon-big-savings.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_moneyanswer_savings_account' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+          <td>&nbsp;</td>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_2 val_I"><img src="/images/icon-big-money.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_moneyanswer_spend_fast' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td>
+				<div class="ui-slider-container3">
+					<div id="theslider-2" class="ui-slider-2 ui-slider">
+						<div id="handler-2" class='ui-slider-handle'></div>
+					</div>
+				</div>					
+				<div class="trhide">
+		  		<input type="radio" name="ds_answers2" id="ds_answers2a" value="A" class="decstyle-2" />
+				<input type="radio" name="ds_answers2" id="ds_answers2b" value="B" class="decstyle-2" checked />
+				<input type="radio" name="ds_answers2" id="ds_answers2c" value="I" class="decstyle-2" />
+				</div>
+		  </td>
+        </tr>
+        <tr>
+          <td><table width="128" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="51" align="center" background="/images/background-box.gif" class="tdslider sli_2 val_B"><%=t 'section.Decision_Style.opt_decisionstyle_answer_both' %></td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="100" border="0">
+        <tr>
+          <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decision_style_vacations' %></strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_3 val_A"><img src="/images/icon-big-research.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_vacationsanswer_research' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+          <td>&nbsp;</td>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_3 val_I"><img src="/images/icon-big-suitcase.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_vacationsanswer_without_plans' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td>
+				<div class="ui-slider-container3">
+					<div id="theslider-3" class="ui-slider-3 ui-slider">
+						<div id="handler-3" class='ui-slider-handle'></div>
+					</div>
+				</div>					
+				<div class="trhide">
+		  		<input type="radio" name="ds_answers3" id="ds_answers3a" value="A" class="decstyle-3" />
+				<input type="radio" name="ds_answers3" id="ds_answers3b" value="B" class="decstyle-3" checked />
+				<input type="radio" name="ds_answers3" id="ds_answers3c" value="I" class="decstyle-3" />
+				</div>
+		  </td>
+        </tr>
+        <tr>
+          <td><table width="128" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="51" align="center" background="/images/background-box.gif" class="tdslider sli_3 val_B"><%=t 'section.Decision_Style.opt_decisionstyle_answer_both' %></td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="100" border="0">
+        <tr>
+          <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decision_style_day_question' %></strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_4 val_A"><img src="/images/icon-big-todo.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_dayanswer_todo_list' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+          <td>&nbsp;</td>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_4 val_I"><img src="/images/icon-big-woman.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_dayanswer_no_plans' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td>
+				<div class="ui-slider-container3">
+					<div id="theslider-4" class="ui-slider-4 ui-slider">
+						<div id="handler-4" class='ui-slider-handle'></div>
+					</div>
+				</div>					
+				<div class="trhide">
+		  		<input type="radio" name="ds_answers4" id="ds_answers4a" value="A" class="decstyle-4" />
+				<input type="radio" name="ds_answers4" id="ds_answers4b" value="B" class="decstyle-4" checked />
+				<input type="radio" name="ds_answers4" id="ds_answers4c" value="I" class="decstyle-4" />
+				</div>
+		  </td>
+        </tr>
+        <tr>
+          <td><table width="128" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="51" align="center" background="/images/background-box.gif" class="tdslider sli_4 val_B"><%=t 'section.Decision_Style.opt_decisionstyle_answer_both' %></td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="100" border="0">
+        <tr>
+          <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decision_style_problem' %></strong></td>
+        </tr>
+        <tr>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_5 val_A"><img src="/images/icon-big-glasses.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_problemanswer_research' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+          <td>&nbsp;</td>
+          <td rowspan="3" valign="top"><table width="128" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td><img src="/images/top-box.gif" width="128" height="9" /></td>
+            </tr>
+              <tr>
+                <td align="center" bgcolor="#daeaf1" class="tdslider sli_5 val_I"><img src="/images/icon-big-shirt.gif" width="110" height="110" /><br />
+                  <table width="110" border="0">
+                    <tr>
+                      <td align="left"><%=t 'section.Decision_Style.opt_decisionstyle_problemanswer_improvise' %></td>
+                    </tr>
+                  </table></td>
+            </tr>
+              <tr>
+                <td><img src="/images/inf_box1.gif" alt=".." width="128" height="9" /></td>
+            </tr>
+            </table></td>
+        </tr>
+        <tr>
+          <td>
+				<div class="ui-slider-container3">
+					<div id="theslider-5" class="ui-slider-5 ui-slider">
+						<div id="handler-5" class='ui-slider-handle'></div>
+					</div>
+				</div>					
+				<div class="trhide">
+		  		<input type="radio" name="ds_answers5" id="ds_answers5a" value="A" class="decstyle-5" />
+				<input type="radio" name="ds_answers5" id="ds_answers5b" value="B" class="decstyle-5" checked />
+				<input type="radio" name="ds_answers5" id="ds_answers5c" value="I" class="decstyle-5" />
+				</div>			
+		  </td>
+        </tr>
+        <tr>
+          <td><table width="128" border="0" align="center" cellpadding="0" cellspacing="0">
+              <tr>
+                <td height="51" align="center" background="/images/background-box.gif" class="tdslider sli_5 val_B"><%=t 'section.Decision_Style.opt_decisionstyle_answer_both' %></td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      </div>
+    <div id="endcontent_orange2">
+    	<div class="nav_buttons_bottom">
+			<a href="<%=new_lsd_favoriteactivity_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+	    </div>
+    </div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.trhide').hide();
+		$('.ui-slider').each( function() {
+			idp = $(this).attr('id').split('-')[1];
+
+			switch( $('.decstyle-'+idp+':checked').val() ) {
+				case "B": slval = 50; break;
+				case "I": slval = 100; break;
+				default: slval = 0;
+			}
+			$(this).slider({step: 50, animate: true, value: slval, change: function(e,ui) {
+					switch( ui.value ) {
+						case 0: optval = "A"; break;
+						case 50: optval = "B"; break;
+						case 100: optval = "I"; break;
+					}
+					idx = $(this).attr('id').split('-')[1];
+					$('.decstyle-'+idx).val([optval]);
+				}
+			});
+		});
+		$('.tdslider').click(function() {
+			classes = $(this).attr('class').split(' ');
+			vl = classes[2].split('_')[1];
+			sld = classes[1].split('_')[1];
+			switch( vl ) {
+				case "B": slval = 50; break;
+				case "I": slval = 100; break;
+				case "A": slval = 0;
+			}
+			$('#theslider-'+sld).slider('value', slval);
+			$('.decstyle-'+sld).val([vl]);
+		});
+		$('#endcontent_orange2').corners("bottom 9px");
+	});
+</script>

@@ -1,0 +1,46 @@
+<div id="content_internal">
+  <div id="content_yellow">
+<% if(flash[:notice]=="1") #ACCOUNT NOT ACTIVATED  %>  	
+	
+    <div id="upcontent_yellow"><%=t 'section.Login.txt_title_account_not_activated'%></div>
+	<div class="space"></div>
+    <div class="note_yellow">
+		<%=t "Emailer.welcome.txt_introduction"%><br /><br />
+		<%=t 'section.Login.txt_msg_account_not_activated_explanation'%>
+	</div>    
+	
+<% else %>	
+<% if(flash[:notice]=="2") #REGISTRATION CODE NOT FOUND %>  	
+	<div id="upcontent_yellow"><%=t 'section.Register.txt_title_code_not_found'%></div>
+	<div class="space"></div>
+    <div class="note_yellow">
+		<br /><%=t 'section.Register.txt_msg_code_not_found_explanation'%><br /><br />
+		<%= t 'section.Register.txt_msg_code_not_found_explanation_emailhelp'%> <a href="mailto:support@letsimondecide.com" alt="<%="#{t 'navigation.email_support'}"%>"><%="#{t 'navigation.email_support'}"%></a>
+		<br /><br />
+		&nbsp;
+	</div>
+<% else #REGISTRATION MESSAGE %>
+	<div id="upcontent_yellow"><%=t 'section.Register.welcome_title'%></div>
+	<div class="space"></div>
+    <div class="note_yellow">
+		<%=t 'section.Register.welcome_email_notification'%> <%=flash[:email_to]%><br /><br />
+		<%=t 'section.Register.welcome_email_from'%> <br />
+		<%=t 'section.Register.welcome_email_subject'%> <br /><br />
+		<strong><%=t 'section.Register.welcome_email_txt_activate'%> </strong> <br /><br />
+		<%=t 'section.Register.welcome_email_moreinfo_1'%> <br />
+		<ul><li>
+		<%=t 'section.Register.welcome_email_moreinfo_2'%> </li>
+		<li>
+		<%=t 'section.Register.welcome_email_moreinfo_3'%> </li></ul>		
+	</div>	
+<% end %>
+<% end %>
+	<div class="note_inf_green"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /><br />
+      <br />
+    </div>
+    <div class="space"></div>
+    <div><img src="/images/foot-yellow.gif" alt=".." width="750" height="8" /></div>
+  </div> 
+</div>
+
+

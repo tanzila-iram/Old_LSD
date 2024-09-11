@@ -1,0 +1,111 @@
+<div id="content_home_left">
+ <div id="content_gray">
+    <div id="upcontent_orange">
+      	<div class="nav_title"><%=t 'pages.Resources.title_resources' %></div>
+	</div>
+    <div class="note_orangesup_back">
+    <div class="space"></div>
+      <div class="note_orangesup simon_resources">
+      	
+		<%=t 'pages.Resources.txt_instructions' %><br />
+        <br />
+      	<table width="690" border="0" cellpadding="6" cellspacing="0">
+        <% 
+		  total = @lsd_resources.size-1
+		  actual_checklist_id = @lsd_resources[0][:lsd_checklists_id]
+		  count = 0
+		  nomore = false
+		  for i in 0..total
+		%>
+		  <tr>
+            <td width="50%" align="left" valign="top" >	        			
+		    	<div class="checklist_category_key"><%=@lsd_resources[count][:checklist]%></div>
+		 <% for left in count..total do 
+			 if (actual_checklist_id == @lsd_resources[left][:lsd_checklists_id])	%>		
+				<div class="text_wrapper">
+                	<% if @lsd_resources[left][:resource].to_s[0, 1] == "<" %>
+              		   <%= @lsd_resources[left][:resource] %>
+                    <% else %>
+                      <%=link_to (@lsd_resources[left][:name] == "foo") ? @lsd_resources[left][:resource] : @lsd_resources[left][:name], "http://"+@lsd_resources[left][:resource].to_s, { :target => "_new" }  %>
+                      <% if @lsd_resources[left][:sponsor]==1 %>
+                        <img src="/images/small_white_star.gif" alt="sponsor" width="16" height="17" class="with_tooltip" title="|<%=(t 'pages.Resources.txt_sponsor')%>"  />
+                      <% end %>
+                    <% end %>
+				</div>
+				<%  if count >= total 
+						nomore = true
+						count=total
+						total=0					
+					end
+				count = count + 1
+			else
+				i = left
+				count = left
+				actual_checklist_id = @lsd_resources[left][:lsd_checklists_id]
+				break
+			end #end else
+		  end #end left for 
+		%> 
+			</td>
+			<td width="50%" align="left" valign="top" >
+			<% if total>0 %>
+				<div class="checklist_category_key"><%=@lsd_resources[count][:checklist]%></div>
+			<% for right in count..total do 
+				if actual_checklist_id == @lsd_resources[right][:lsd_checklists_id] %>
+ 			 <div class="text_wrapper">
+                              <% if @lsd_resources[right][:resource].to_s[0, 1] == "<" %>
+                                <%= @lsd_resources[right][:resource] %>
+                              <% else %>
+			 	<%=link_to (@lsd_resources[right][:name] == "foo") ? @lsd_resources[right][:resource] : @lsd_resources[right][:name], "http://"+@lsd_resources[right][:resource].to_s, { :target => "_new" } %>
+				<% if @lsd_resources[right][:sponsor]==1 %>
+					<img src="/images/small_white_star.gif" alt="sponsor" class="with_tooltip" title="|<%=(t 'pages.Resources.txt_sponsor')%>" />
+				<% end %>
+                              <% end %>
+			 </div>
+			 <%	
+					if count >= total
+						nomore = true
+						count=total
+						total=0
+					end
+				  count = count + 1	
+			   else				  
+				  i = right
+  				  count = right
+				  actual_checklist_id = @lsd_resources[right][:lsd_checklists_id]
+				  break
+
+			   end #end else
+			  end #end for
+			%> 			
+			<% end #if not nil %>
+			</td>
+          </tr>
+		  <%   if nomore 
+					break;
+			   end
+			end #end big for %>		  		  
+        </table>  
+
+        <br />
+      	<table width="690" border="0" cellpadding="6" cellspacing="0">
+          <tr>
+            <td width="50%" align="left" valign="top" >
+              <div class="checklist_category_key"><%= (!@funresources.empty?) ?  t('pages.Resources.txt_funresources') : '' %></div>
+              <% for fres in @funresources do %>
+                <div class="text_wrapper">
+                  <%=link_to fres[:name].to_s, "http://"+fres[:resource].to_s, { :target => "_new" }  %>
+                  <% if fres[:sponsor]==1 %>
+                    <img src="/images/small_white_star.gif" alt="sponsor" width="16" height="17" class="with_tooltip" title="|<%=(t 'pages.Resources.txt_sponsor')%>"  />
+                  <% end %>
+                </div>
+              <% end %>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." width="720" height="10" /></div>
+    </div>
+	<div class="endcontent_2"><img height="8" width="750" alt=".." src="/images/foot-orange3.gif"/></div>
+  </div>	
+</div>

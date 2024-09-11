@@ -1,0 +1,70 @@
+<% form_for(@lsd_decisionmatchactivity) do |f| %>
+<%= f.hidden_field :dma_activities  %>
+<%= hidden_field_tag :comeback, "0" %>
+  <div id="content_2cols">
+    <div id="content_yellow">
+      <div id="upcontent_orange">
+		<div class="nav_title"><%=t 'section.Match_Activities.title_match_activities' %></div>
+	  	<div class="nav_buttons">
+			<a href="<%=(session[:user_decisionNavigation][8]==1) ? edit_lsd_decisionmatchpersonality_path(@decisionId) : new_lsd_decisionmatchpersonality_path %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#new_lsd_decisionmatchactivity').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#new_lsd_decisionmatchactivity').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+	</div>
+      <div class="note_orangesup_back">
+      <div class="space"></div>
+        <div class="note_orangesup"><%=t 'section.Match_Activities.txt_instructions_match_activities' %><br />
+        </div>
+        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+        <div class="space_6"></div>           
+      </div>
+      <div class="space_12"></div>  
+      <div class="note_yellow">
+        <table class="table_text" width="675" border="0" align="center" cellpadding="2" cellspacing="5">
+          <tr>
+          	<td></td>
+            <td width="400" align="center">&nbsp;</td>
+			<%  i = 0
+				tempA = Array.new
+				for activity in @lsd_activities do 
+					tempA[i] = activity.id
+					i = i + 1
+			%>
+			<td width="80" align="center"><span class="match_activities"><%= activity.fa_name %></span></td>
+			<% end %>
+          </tr>
+		  <%	j = 0
+				temp = Array.new 
+				for alternative in @lsd_alternatives do 
+					temp[j] = alternative.id
+					j = j + 1
+		  %>
+          <tr>
+          	<td width="32" height="32"><img src="/images/icon<%=j%>.gif" alt=".." width="32" height="32" /></td>
+            <td style="height:26px" align="center" class="whitetextbg2">&nbsp;&nbsp;<%= alternative.da_name %></td>
+            <% for activity in @lsd_activities do  %>
+            <td align="center" class="tdact"><%= check_box_tag(alternative.id.to_s+"[]", activity.id) %></td>
+		   <% end %>
+          </tr>
+		  <% end %>
+        </table>
+		<%= hidden_field_tag :alternatives, temp.join(":")  %>
+		<%= hidden_field_tag :activities, tempA.join(":")  %>
+        <br />
+      </div>
+       <div class="note_inf_yellow"></div>
+      <div class="space_12"></div>  
+    </div>
+    <div id="endcontent_yellow">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%=(session[:user_decisionNavigation][8]==1) ? edit_lsd_decisionmatchpersonality_path(@decisionId) : new_lsd_decisionmatchpersonality_path %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#new_lsd_decisionmatchactivity').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#new_lsd_decisionmatchactivity').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t "section.#{@next_section}" %> -->
+		</div>
+    </div>
+  </div>
+
+<% end %>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('.tdact :checkbox').CheckImg('checkbox_0.gif', 'checkbox_y.gif', '/images/');
+		$('#endcontent_yellow').corners("bottom 9px");
+		$('.whitetextbg2').corners();
+	});
+</script>

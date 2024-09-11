@@ -1,0 +1,69 @@
+<script src="DWConfiguration/ActiveContent/IncludeFiles/AC_RunActiveContent.js" type="text/javascript"></script>
+ <div id="content_yellow3">
+ 	<% #if( session[:user_decisionNavigation][11] != 1 ) %>
+    <table width="900" border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" bgcolor="#ECC013"><img src="/images/top-yellow9.gif" width="900" height="8" /></td>
+      </tr>
+      <tr>
+        <td height="28" align="center" bgcolor="#ECC013"><h1><%=t 'section.Decision_Processing.title_simon_says' %></h1></td>
+      </tr>
+      <tr>
+        <td height="400" align="center" valign="top" style="background-image: url(/images/background-simon-says2.gif);"><br />
+          <table width="790" border="0" align="center">
+            <tr>
+              <td width="350" height="340" align="center" valign="middle">
+           	  <div class="first_stage">
+					<h5><%=t 'section.Decision_Processing.txt_please_wait' %><br /></h5>
+				</div>
+              	<div class="second_stage"<% if session[:user_decisionNavigation][11] == 1 %> style="display:none;"<%end%>>
+					<h5><%=t 'section.Decision_Processing.txt_my_recommendation_is' %><br /><span class="animation_message"><%=@alternativeName%></span><br /></h5>
+				</div>
+			  </td>
+       	    <td align="center" valign="middle">
+		     <div class="first_stage">
+			          <script type="text/javascript">
+						AC_FL_RunContent( 'codebase','http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,28,0','width','420','height','340','title','animacion_signos2','movie','/images/animacion_signos2','quality','high' ); //end AC code
+					</script>
+					<noscript><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,28,0" width="420" height="340" title="animacion_signos2">
+                      <param name="movie" value="/images/animacion_signos2.swf" />
+                      <param name="quality" value="high" />
+           					  </object>
+              		</noscript>
+              </div>
+              <img src="/images/animation_simon_says2.gif" width="420" height="340" class="second_stage"<% if session[:user_decisionNavigation][11] == 1 %> style="display:none;"<%end%> />
+
+            </tr>
+          </table>
+		  </td>
+      </tr>
+    </table>
+	<% #end %>
+  </div>
+  <div id="endcontent_yellow3">
+	  	<div class="nav_buttons_bottom">
+			<a href="<%=  lsd_decisions_path+'/show/decisionsummary?alert=1' %>"><img src="/images/<%=session[:locale]%>/button_nav_next_r.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+		</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function() {
+//only shows the content internal div
+	$('#footer').hide();	
+	$('#content_yellow3').css('margin-top', '40px');
+});		
+</script>
+<script type="text/javascript">
+	//hide the left menu contained in the decision layout
+	$(document).ready(function() {
+		$('#menu_left').hide();
+		$('#endcontent_yellow3').corners("bottom 9px");
+	<% if session[:user_decisionNavigation][11] == 1 %>
+		$('#endcontent_yellow3 .nav_buttons_bottom').css('visibility', 'hidden');
+		 setTimeout(function() {
+		 	$('.first_stage').hide();
+			$('.second_stage').fadeIn('slow');
+			$('#endcontent_yellow3 .nav_buttons_bottom').css('visibility', 'visible');
+		 }, 6000);
+	<%end%>
+	});
+</script>
