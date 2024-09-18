@@ -63,12 +63,12 @@ class LsdDecisionscorefactorsController < ApplicationController
       else # se hace la busqueda usando los patrones establecidos en checklisttranslation (patterns)
         patron_google = LsdChecklist.google(checklistId, session[:locale])
         patron_google = @decisionName if (patron_google.to_s == "foo" || patron_google.to_s == "")
-        uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
-        #uri = nil
-        if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
-          @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
-          @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
-        end
+        # uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
+        # #uri = nil
+        # if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
+        #   @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
+        #   @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+        # end
       end
       #end.jucachap
       templocale=session[:locale]
@@ -149,21 +149,21 @@ class LsdDecisionscorefactorsController < ApplicationController
 
     #jucachap (edited by)
     if checklistId.to_i == 0 #cuando el id del checklist es cero se hace la busqueda solo por google con el nombre de la decision
-    uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}") rescue nil
-    #uri = nil
-      if !uri.nil?
-        @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
-        @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
-      end
+    # uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}") rescue nil
+    # #uri = nil
+    #   if !uri.nil?
+    #     @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
+    #     @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+    #   end
     else # se hace la busqueda usando los patrones establecidos en checklisttranslation (patterns)
       patron_google = LsdChecklist.google(checklistId, session[:locale])
       patron_google = @decisionName if (patron_google.to_s == "foo" || patron_google.to_s == "")
-      uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
-      #uri = nil
-      if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
-        @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
-        @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
-      end
+      # uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
+      # #uri = nil
+      # if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
+      #   @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
+      #   @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+      # end
     end
     #end.jucachap
     templocale=session[:locale]

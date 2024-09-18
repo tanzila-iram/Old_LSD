@@ -61,16 +61,18 @@ class LsdDecisionalternativesController < ApplicationController
         
         patron = LsdChecklist.wiki(checklist,session[:locale])
         if patron.to_s != "foo" && patron.to_s != ""
-          xml_result_set = Net::HTTP.get_response(URI("http://#{@locale.to_s.split("-")[0]}.wikipedia.org/w/api.php?action=opensearch&search=#{patron.gsub(' ','_').gsub('¿','')}&format=xml"))
+          xml_result_set = Net::HTTP.get_response(URI("http://en.wikipedia.org/w/api.php?action=opensearch&search=Duke_Yale&format=xml"))
           @result_set = REXML::Document.new(xml_result_set.body)
         end
       end
-      uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
+      
+      # puts patron_google
+      # uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=Yale%20Duke") rescue nil
 
-      if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
-         @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}")) #&callback=foo&context=bar
-         @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
-      end
+      # if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
+      #   @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}")) #&callback=foo&context=bar
+      #   @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+      # end
 
       @wikititles = Array.new
       @wikidescriptions = Array.new
@@ -123,12 +125,12 @@ class LsdDecisionalternativesController < ApplicationController
         @result_set = REXML::Document.new(xml_result_set.body)
       end
     end
-    uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
+    # uri = URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20')}") rescue nil
 
-    if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
-      @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
-      @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
-    end
+    # if !uri.nil? #LsdDecisionscorefactor.validateURI("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20')}")
+    #   @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{patron_google.to_s.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
+    #   @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+    # end
     #end.jucachap
 
     @wikititles = Array.new
