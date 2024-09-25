@@ -20,7 +20,7 @@
 <!-- end fbconnect -->
 
 <script type="text/javascript">
-//<!--
+
 $(document).ready(function() {
 	var hpclosed = true;
 	$('#helpdialog').jqDrag('.jqDrag').jqm({ 
@@ -60,31 +60,10 @@ $(document).ready(function() {
 });
 
 function validate_submit() {
-	if (nalts.length + nchecks.length >= 3) {
-                patron = /^[0-9]+$/;
-                for(i=0; i<nalts.length; i++){
-                    //alert(''+nalts[i]);
-                    if(patron.test(nalts[i])){
-                        alert(nalts[i]+" ?\n<%=t 'Alerts.txt_factorlists_invalid' %>");
-                        return false;
-                    }
-                }
-
-		if (validatewords(nalts)) {
-			$("#<%= @jQuery %>").trigger('submit');
-			return false;
-		}
-		else{
-			alert("<%=t 'Alerts.txt_review_restricted_words_decision'%>");
-			$("#removeform").trigger('click');
-			return false;
-		}
-	}
-	alert("<%=t 'Alerts.txt_min_3_factor'%>");
-	return false;	
+	$("#<%= @jQuery %>").trigger('submit');
+	return false;
 }
 
-//-->
 </script>
 </head>
 <body>
@@ -109,13 +88,24 @@ function validate_submit() {
 			  end #end form locale %>
 		 </td>
          <td><span class="line-header">|</span>&nbsp;&nbsp;
+        	<% if (session[:user_id].nil?)  %>
+	        <%=t 'topbar.already_member'%><a href="#" class="text" onclick="void(toggle_loginbox());"><img src="/images/icon_sing.gif" border="0">&nbsp;<%=t 'topbar.sign_in' %></a>
+                <span class="line-header">|</span>
+                  <!--facebook-connect-->
+                  <div class="light">
+                    <fb:login-button size="medium" background="light" length="short"  onlogin="auth_using_fb();"></fb:login-button>
+                  </div>
+                  <span class="line-header">|</span>
+                  <a href="<%= new_lsd_user_path %>" class="text"><img src="/images/icon_register.gif" border="0">&nbsp;<%=t 'topbar.register' %></a>
+		<% else %>
         	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
 			<span class="line-header">|</span>
-	        <a href="<%= lsd_lifeprofiles_path+"/show" %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
-		 </td>
+	        <a href="<%= lsd_lifeprofiles_path+'/show' %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
+		</td>
          <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
 				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
 			<% end #end form %>	  
+		<% end %>  
 		</td>
   	  </tr>
 	 </table>		

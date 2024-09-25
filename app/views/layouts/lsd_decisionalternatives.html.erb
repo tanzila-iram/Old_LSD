@@ -16,63 +16,45 @@
 <%= javascript_include_tag '/javascripts/lsd_functions-fbconnect.js' %>
 <!-- end fbconnect -->
 
-<script type="text/javascript">
-//<!--
-$(document).ready(function() {
-	var hpclosed = true;
-	$('#helpdialog').jqDrag('.jqDrag').jqm({ 
-		overlay: 0,
-		onShow: function(h) {
-			/* callback executed when a trigger click. Show notice */
-				hbpos = $('#lnk_help').offset();
-				$('#helpdialog').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
-				h.w.slideDown();
-				hpclosed = !hpclosed;
-		},
-		onHide: function(h) {
-			/* callback executed on window hide. Hide notice, overlay. */
-			h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
-			hpclosed = !hpclosed;
-		} 
-	});
-	$('#lnk_help').click(function() {
-		if(hpclosed) {
-			$('#helpdialog').jqmShow();
-		} else {
-			$('#helpdialog').jqmHide();
-		}
-		return false;
-	});
-	$('#excmark').show();
-});
+	<script type="text/javascript">
 
-function validate_submit() {
-	if (nalts.length + nchecks.length >= 2) {
-                patron = /^[0-9]+$/;
-                for(i=0; i<nalts.length; i++){
-                    //alert(''+nalts[i]);
-                    if(patron.test(nalts[i])){
-                        alert(nalts[i]+" ?\n<%=t 'Alerts.txt_alternative_invalid' %>");
-                        return false;
-                    }
-                }
-		if (validatewords(nalts)) {
+		$(document).ready(function() {
+			var hpclosed = true;
+			$('#helpdialog').jqDrag('.jqDrag').jqm({ 
+				overlay: 0,
+				onShow: function(h) {
+					/* callback executed when a trigger click. Show notice */
+						hbpos = $('#lnk_help').offset();
+						$('#helpdialog').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
+						h.w.slideDown();
+						hpclosed = !hpclosed;
+				},
+				onHide: function(h) {
+					/* callback executed on window hide. Hide notice, overlay. */
+					h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+					hpclosed = !hpclosed;
+				} 
+			});
+			$('#lnk_help').click(function() {
+				if(hpclosed) {
+					$('#helpdialog').jqmShow();
+				} else {
+					$('#helpdialog').jqmHide();
+				}
+				return false;
+			});
+			$('#excmark').show();
+		});
+
+		function validate_submit() {
 			$("#<%=@jQuery%>").trigger('submit');
 			return false;
 		}
-		else{
-			alert("<%=t 'Alerts.txt_review_restricted_words_decision'%>");
-			$("#removeform").trigger('click');
-			return false;
-		}
-	}
 
-	return false;
-}
-//-->
-</script>
+	</script>
 </head>
 <body>
+
 <div id="head">
 	<div id="language">
 		<table border="0" align="right" cellspacing="0" cellpadding="0">
@@ -83,24 +65,35 @@ function validate_submit() {
                  <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
                  <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
                  <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
-    	 <td>
-    	<% other_locales = LOCALES_AVAILABLE.clone()
+    		<td>
+	    	<% other_locales = LOCALES_AVAILABLE.clone()
 		   other_locales.delete("#{session[:locale]}")
                         form_tag "", :id=>"change_language", :method=>:get do %>
 		<%= hidden_field_tag :locale %>
-		  	<% 	for locale in other_locales do %>
+		  	<% 	for locale in other_locales do %>		
 				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
 			<% 	end #for
 			  end #end form locale %>
-		 </td>
-         <td><span class="line-header">|</span>&nbsp;&nbsp;
+			  </td>
+        <td><span class="line-header">|</span>&nbsp;&nbsp;
+		<% if (session[:user_id].nil?)  %>
+	        <%=t 'topbar.already_member'%><a href="#" class="text" onclick="void(toggle_loginbox());"><img src="/images/icon_sing.gif" border="0">&nbsp;<%=t 'topbar.sign_in' %></a>
+                <span class="line-header">|</span>
+                  <!--facebook-connect-->
+                  <div class="light">
+                    <fb:login-button size="medium" background="light" length="short"  onlogin="auth_using_fb();"></fb:login-button>
+                  </div>
+                  <span class="line-header">|</span>
+                  <a href="<%= new_lsd_user_path %>" class="text"><img src="/images/icon_register.gif" border="0">&nbsp;<%=t 'topbar.register' %></a>
+		<% else %>
         	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
 			<span class="line-header">|</span>
-	        <a href="<%= lsd_lifeprofiles_path+"/show" %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>
-		 </td>
+	        <a href="<%= lsd_lifeprofiles_path+'/show' %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
+		</td>
          <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
 				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
-			<% end #end form %>
+			<% end #end form %>	  
+		<% end %>
 		</td>
   	  </tr>
 	 </table>

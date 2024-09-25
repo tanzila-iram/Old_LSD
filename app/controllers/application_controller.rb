@@ -41,7 +41,7 @@ class ApplicationController < ActionController::Base
     end
   
     
-    # set locale based on session or default 
+    # set locale based on session or default
     I18n.locale = session[:locale] || cookies[:lang_token] || http_acepted_language
     I18n.load_path += Dir[ File.join(RAILS_ROOT, 'config', 'locales', '*.{rb,yml}') ]
     
@@ -52,7 +52,7 @@ class ApplicationController < ActionController::Base
      #   redirect_to lsd_decisions_path
      # end
     end
- end #end set_locale
+  end #end set_locale
 
   #---------------------------------------------------------------------------------------------------------------------------
   private

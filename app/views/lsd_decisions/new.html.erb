@@ -67,7 +67,7 @@
 						<%=optgroup_text_tag%><OPTGROUP LABEL='<%=t "pages.Checklists.txt_category_#{checklist.category_key}"%>'>
 					<% optgroup_text_tag="</OPTGROUP>"
 						end %>
-							<option value="<%=checklist.id%>||<%=checklist.locale%>||<%=checklist.grydz_script%>" <%=(@ch.to_i == checklist.id)?"selected":""%>>					
+							<option value="<%=checklist.id%>||<%=checklist.locale%>||<%=checklist.grydz_script%>" <%=(@ch.to_i == checklist.id) ? "selected":"" %>>					
 							<%=checklist.locale%></option>											
 					<% category_label = checklist.category_key %>
 				<% end %>										
