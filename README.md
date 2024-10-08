@@ -1,7 +1,10 @@
 ### Running locally
 
 ```
-docker compose up
+1. docker compose up
+2. First time when running the project. Setup database by running the following command
+
+ "docker exec -it $(docker ps -qf "name=let-simon-decide-web") bash -c "mysql -h mysql -p12345678 --database lsd_development < db/lsd_development-Feb20-2011.sql""
 ```
 
 == Welcome to Rails
