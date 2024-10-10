@@ -48,7 +48,7 @@
                 <tr>
                   <td><%=t 'section.Personal_information.lbl_age' %>:</td>
                   <td align="left">
-					<%= f.text_field :up_birthday, 'id'=>'up_birthday','class'=>"required with_tooltip", 'value'=>"1980-01-01", 'size'=>"10", "readonly"=>"readonly", "title"=>"|"+(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection') %>
+					<%= f.text_field :up_birthday, 'type'=>'date', 'id'=>'up_birthday','class'=>"required with_tooltip", 'value'=>"1980-01-01", 'size'=>"10", "title"=>"|"+(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection') %>
                   </td>
                 </tr>				
                 <tr>
