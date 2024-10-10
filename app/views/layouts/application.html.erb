@@ -141,7 +141,7 @@ $(document).ready(function() {
          <td style="height:23px">
           <span class="line-header">|</span>&nbsp;&nbsp;
 		    <% if (session[:user_id].nil?)  %>
-	          <%=t 'topbar.already_member'%><a href="#" class="text" onclick="void(toggle_loginbox(<%=cookies[:user_token]? 1 : 0%>));"><img src="/images/icon_sing.gif" border="0" alt="Simon's log in option" />&nbsp;<%=t 'topbar.sign_in' %></a>
+	          <%=t 'topbar.already_member'%><a href="#" class="text" onclick="toggle_loginbox(<%=cookies[:user_token]? 1 : 0%>)"><img src="/images/icon_sing.gif" border="0" alt="Simon's log in option" />&nbsp;<%=t 'topbar.sign_in' %></a>
           <span class="line-header">|</span>
  <!--facebook-connect-->
           <div class="light">
