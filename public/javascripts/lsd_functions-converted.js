@@ -239,16 +239,16 @@ $(document).ready( function() {
 	}
 
         /* old logout */
-        /*$('#signout').click( function () {
+        $('#signout').click( function () {
             $(this).attr('disabled', 'disabled');
             $('#delete_lsd_session').trigger('submit');
-	});*/
+		});
         /* logout with facebook connect */
         $('#signout').click( function () {
             $(this).attr('disabled', 'disabled');
-            FB.Connect.logout(function () {
-                    window.location = "/lsd_sessions/destroy";
-		});
+			FB.Connect.logout(function () {
+				window.location = "/lsd_sessions/destroy";
+			});
             return false;
         });
 
