@@ -1,249 +1,138 @@
 <script type="text/javascript">
-	var more = <%= @lsd_decisionalternative.size+1 %>
-	var nalts = new Array();
-	var nchecks = new Array();
-	var curvalue = "";
+  var more = <%= @lsd_decisionalternative.size+1 %>;
+  var nalts = new Array();
+  var nchecks = new Array();
+  var curvalue = "";
 </script>
+
 <%= link_to "removedecision", lsd_decisions_path+"/#{@decisionId}", :method => :delete, "style"=>"display:none", :id=>"removeform" %>
-  <div id="content_2cols">
-    <div id="content_yellow">
-      <div id="upcontent_orange">
-      	<div class="nav_title"><%=t 'section.Alternatives.title_alternatives' %></div>
-	  	<div class="nav_buttons">
-			<a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#edit_lsd_decisionalternative_<%=@decisionId%>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
-		</div>
+
+<div id="content_2cols">
+  <div id="content_yellow">
+    <div id="upcontent_orange">
+      <div class="nav_title"><%= t 'section.Alternatives.title_alternatives' %></div>
+      <div class="nav_buttons">
+        <a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%= t 'navigation.back' %>" title="<%= t 'navigation.back_title' %>" /></a>
+        <a href="#" onclick="$('#comeback').val(1);$('#edit_lsd_decisionalternative_<%=@decisionId%>').trigger('submit');return false;">
+          <img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%= t 'navigation.come_back_later' %>" title="<%= t 'navigation.back_later_title' %>" />
+        </a>
+        <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;">
+          <img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%= t 'navigation.next' %>" title="<%= t 'navigation.next_title' %>" />
+        </a>
       </div>
-      <div class="note_orangesup_back">
+    </div>
+
+    <div class="note_orangesup_back">
       <div class="space"></div>
-        <div class="note_orangesup"><%=t 'section.Alternatives.txt_instructions_alternatives' %><br />
-			<div class="helplink">
-			<% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>			
-				<%=link_to (t 'section.Alternatives.txt_instructions_alternatives_link_to_help'), "#helplist", :onclick=>"$('#alternativeshelp').show();helplist_display=1;" %>
-				&nbsp;&nbsp;&nbsp;
-			<% end %>
-				<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
-			</div>
+      <div class="note_orangesup">
+        <%= t 'section.Alternatives.txt_instructions_alternatives' %><br />
+        <div class="helplink">
+          <% if(!@help_alternatives.nil? && @help_alternatives.size>0) %> 
+            <%= link_to (t 'section.Alternatives.txt_instructions_alternatives_link_to_help'), "#helplist", :onclick=>"$('#alternativeshelp').show();helplist_display=1;" %>&nbsp;&nbsp;&nbsp;
+          <% end %>
+          <img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%= t 'Breadcrumbs.help'%></a>
         </div>
-        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
-        <div class="space_6"></div>
       </div>
-<% form_tag lsd_decisionalternatives_path+"/"+@decisionId.to_s, :class=>"edit_lsd_decisionalternative", :id=>"edit_lsd_decisionalternative_"+@decisionId.to_s, :method=> :put do %>
-<%= hidden_field_tag :comeback, "0" %>	
- <div class="space_12"></div>  
-      <div class="note_yellow">
-        <table border="0" align="center" cellpadding="0" cellspacing="11">
-     <%  i = 0
-		 @actual_alternatives = ""
-		 for decisionalternative in @lsd_decisionalternative 
-			i = i+1
-			@actual_alternatives = @actual_alternatives + "|" + decisionalternative.id.to_s
-	 %>		          
-		  <tr>
+      <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+      <div class="space_6"></div>
+    </div>
+
+    <% form_tag lsd_decisionalternatives_path+"/"+@decisionId.to_s, :class=>"edit_lsd_decisionalternative", :id=>"edit_lsd_decisionalternative_"+@decisionId.to_s, :method=> :put do %>
+    <%= hidden_field_tag :comeback, "0" %>	
+    <div class="space_12"></div>  
+    <div class="note_yellow">
+      <table border="0" align="center" cellpadding="0" cellspacing="11">
+        <% i = 0
+          @actual_alternatives = ""
+          for decisionalternative in @lsd_decisionalternative 
+            i = i+1
+            @actual_alternatives = @actual_alternatives + "|" + decisionalternative.id.to_s
+        %>		          
+        <tr>
+          <td align="center"><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
+          <td width="448" height="32" align="center" background="/images/background-factors.jpg">
+            <input type="text" name="lsd_decisionalternative_<%=decisionalternative.id%>" id="alternative_<%=i%>" value="<%= decisionalternative.da_name %>" class="textfield_1" size="28" maxlength="70" />
+            <input type="hidden" name="alternative_list_<%=decisionalternative.id%>" id="alternative_list_<%=i%>" value="<%= decisionalternative.lsd_alternatives_id %>" />
+          </td>				
+          <td align="center">
+            <% if(@lsd_decisionalternative.size > 1) %><%= link_to "#{t 'navigation.lnk_delete'}", lsd_decisionalternatives_path+"/"+decisionalternative.id.to_s, :confirm => "#{t 'Alerts.qst_are_you_sure_delete_alternative'}", :method => :delete %><% end %>&nbsp;
+          </td>
+        </tr>		  
+
+        <% end %>		
+        <% if(@lsd_decisionalternative.size < 10) %>
+          <% while i < 10  
+            i=i+1 
+          %>		  
+
+          <tr class="obj_<%=i%>" <% if(i >= 3) %>style="display:none"<% end %>>
             <td align="center"><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
             <td width="448" height="32" align="center" background="/images/background-factors.jpg">
-       	        <input type="text" name="lsd_decisionalternative_<%=decisionalternative.id%>" id="alternative_<%=i%>" value="<%= decisionalternative.da_name %>" class="textfield_1" size="28" maxlength="70" />
-				<input type="hidden" name="alternative_list_<%=decisionalternative.id%>" id="alternative_list_<%=i%>" value="<%= decisionalternative.lsd_alternatives_id %>" />
-			</td>				
-		  <td align="center">
-				<% if(@lsd_decisionalternative.size > 1)%><%= link_to "#{t 'navigation.lnk_delete'}", lsd_decisionalternatives_path+"/"+decisionalternative.id.to_s, :confirm => "#{t 'Alerts.qst_are_you_sure_delete_alternative'}", :method => :delete %> <% end %>
-				&nbsp;
-			</td>
-          </tr>		  
-	  <% end %>		
-	  <% if(@lsd_decisionalternative.size < 10)%>
-	  	<%  
-			while i < 10  
-			i=i+1 
-		%>		  
-		  <tr class="obj_<%=i%>" <% if(i >= 3)%>style="display:none"<% end %>>
-            <td align="center"><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
-            <td width="448" height="32" align="center" background="/images/background-factors.jpg">
-       	        <input type="text" name="new_lsd_decisionalternative_<%=i%>" id="alternative_<%=i%>"  class="textfield_1" maxlength="70">
-				<input type="hidden" name="new_alternative_list_<%=i%>" id="alternative_list_<%=i%>" value="0" />
-			</td>
-			<td align="right">&nbsp;</td>
-          </tr>
-		  <% end #end while %>
-		  <tr>
+              <input type="text" name="new_lsd_decisionalternative_<%=i%>" id="alternative_<%=i%>"  class="textfield_1" maxlength="70">
+              <input type="hidden" name="new_alternative_list_<%=i%>" id="alternative_list_<%=i%>" value="0" />
+            </td>
             <td align="right">&nbsp;</td>
-            <td height="30" align="right"><input type="button" name="button" id="btn_addmore" class="button_yellow2" value="<%=t 'section.Alternatives.btn_add_more' %>" onclick="$('.obj_'+(more)).show(); more++; if(more==11)$(this).hide();" /></td>
-	      </tr>
-	  <% end #end if < 10 %>		  
-	<% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>          
-		  <tr>
-		  	<td align="center" width="30">&nbsp;</td>
-            <td height="69" width="448" align="center" class="bg_tools"><div class="space-padding1"><%=t 'section.Alternatives.lbl_having_trouble' %></div>
-                <input type="button" name="button2" class="button_yellow3b" value="<%=t 'section.Factors.btn_consider_this' %>" id="showalternativeshelp" />				
-			</td>
           </tr>
-		  <tr>
-		  	<td align="center" width="30">&nbsp;</td>
-            <td>
-              <div id="alternativeshelp" style="display:none">
-              
-                <div class="note_yellow6_alternatives">		            			  
-                  <table width="428" border="0" cellspacing="0" cellpadding="0">	    		  
+
+        <% end %>
+        <tr>
+          <td align="right">&nbsp;</td>
+          <td height="30" align="right"><input type="button" name="button" id="btn_addmore" class="button_yellow2" value="<%=t 'section.Alternatives.btn_add_more' %>" onclick="$('.obj_'+(more)).show(); more++; if(more==11)$(this).hide();" /></td>
+        </tr>
+        <% end %>
+
+        <% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>          
+        <tr>
+          <td align="center" width="30">&nbsp;</td>
+          <td height="69" width="448" align="center" class="bg_tools">
+            <div class="space-padding1"><%=t 'section.Alternatives.lbl_having_trouble' %></div>
+            <input type="button" name="button2" class="button_yellow3b" value="<%=t 'section.Factors.btn_consider_this' %>" id="showalternativeshelp" />
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" width="30">&nbsp;</td>
+          <td>
+            <div id="alternativeshelp" style="display:none">
+              <div class="note_yellow6_alternatives">		            			  
+                <table width="428" border="0" cellspacing="0" cellpadding="0">	    		  
                   <tr>
                     <td align="center">&nbsp;</td>
                     <td height="20" align="left" id="helplist">
-                        <% for alternative in @help_alternatives do %>
-                          <% if !alternative[@locale].empty? %>
-                              <label><input type="checkbox" id="check_alt_<%=alternative.id%>" class="checkalternative" value="<%=alternative.id%>_#_<%="#{alternative[@locale]}"%>" /><%="#{alternative[@locale]}"%></label>
-                          <% end  %>
-                        <% end %>
+                      <% for alternative in @help_alternatives do %>
+                        <% if !alternative[@locale].empty? %>
+                          <label><input type="checkbox" id="check_alt_<%=alternative.id%>" class="checkalternative" value="<%=alternative.id%>_#_<%="#{alternative[@locale]}"%>" /><%="#{alternative[@locale]}"%></label>
+                        <% end  %>
+                      <% end %>
                     </td>
                     <td align="right">&nbsp;</td>
                   </tr>
-                   
                 </table>
-                </div> 
-                
-                <div class="endcontent_yellow_alternatives"></div>
-              </div>
-			</td>
-          </tr>
-		</table>
-	  </div>
-      <div class="note_inf_yellow"></div>
-      <div class="space_12"></div> 
-  <% else %>        
-	  </table>
-	</div>	 	  
-  <% end #end factors help list %>
-  
-		<%= hidden_field_tag :actual_alternatives,  @actual_alternatives %>
-    	<input type="hidden" name="lsd_decisionalternative[da_name]" />      
-<% end #end form %>	  
-	  </div>
-    <div id="endcontent_yellow">
-	  	<div class="nav_buttons_bottom">
-			<a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#edit_lsd_decisionalternative_<%=@decisionId%>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Factors.title_factors' %> -->
-		</div>
+              </div> 
+              <div class="endcontent_yellow_alternatives"></div>
+            </div>
+          </td>
+        </tr>
+      </table>
     </div>
-  </div>
-<script type="text/javascript">
-	var helplist_display = 0;
-	$(document).ready(function() {
-		$('.textfield_1').each(function() {
-			if (this.value != '') {
-				soptions = $('#helplist input:checkbox');
-				found = false;
-				for (i = 0; i < soptions.length; i++) {
-					option = soptions[i].value.split('_');
-					if (this.value.toLowerCase() == option[2].toLowerCase()) {
-						$(soptions[i]).attr('checked', 'checked');
-						nchecks.push(option[2]);
-						found = true;
-						break;
-					}
-				}
-				if (!found) {
-					nalts.push(this.value);
-				}
-			}
-		}).focus(function() {
-			curvalue = this.value;
-		}).blur(function() {
-			if (this.value != curvalue) {
-				if (this.value != '') {
-					soptions = $('#helplist input:checkbox');
-					found = false;
-					for (i = 0; i < soptions.length; i++) {
-						option = soptions[i].value.split('_');
-						if (this.value.toLowerCase() == option[2].toLowerCase()) {
-							$(soptions[i]).attr('checked', 'checked');
-							$('#alternative_list_' + $(this).attr('id').split('_')[1]).val(option[0]);
-							nchecks.push(option[2]);
-							found = true;
-							break;
-						}
-					}
-					if (!found) {
-						salts = $(".textfield_1");
-						for (i = 0; i < salts.length; i++) {
-							if (!$(salts[i]).is('#' + $(this).attr('id'))) {
-								if (this.value.toLowerCase() == salts[i].value.toLowerCase()) {
-									alert('<%=t 'Alerts.txt_item_already_in_list' %>');
-									this.value = curvalue;
-									found = true;
-									return;
-								}
-							}
-						}
-						
-						if (!found) {
-							index = $.inArray(curvalue, nalts);
-							if (index != -1) 
-								nalts.splice(index, 1);
-							nalts.push(this.value);
-							$('#alternative_list_' + $(this).attr('id').split('_')[1]).val(0);
-						}
-					}
-				} 
-				if (curvalue != '') {
-					index = $.inArray(curvalue, nalts);
-					if (index != -1) 
-						nalts.splice(index, 1);
-					else {
-						soptions = $("#helplist :checked");
-						for (i = 0; i < soptions.length; i++) {
-							if (curvalue.toLowerCase() == soptions[i].value.toLowerCase().split('_')[2]) {
-								$(soptions[i]).removeAttr('checked');
-								if(this.value == '')
-									$('#alternative_list_' + $(this).attr('id').split('_')[1]).val('');
-								nchecks.splice($.inArray(curvalue, nchecks), 1);
-								break;
-							}
-						}
-					}
-				}
-			}
-		});
+    <div class="note_inf_yellow"></div>
+    <div class="space_12"></div> 
+  <% else %>        
+    </table>
+  </div>	 	  
+  <% end %> <!-- End factors help list -->
 
-		$('#helplist input:checkbox').click(function() {
-			option = this.value.split('_');
-			if(this.checked == true) {
-				if(nchecks.length + nalts.length == 10) {
-					alert('<%=t 'Alerts.txt_max_10_options' %>');
-					this.checked = false;
-				} else {
-					nchecks.push(option[2]);
-					if(Math.ceil((nchecks.length+nalts.length)) >= more) {
-						pair = Math.ceil((nchecks.length+nalts.length) / 2);
-						for(more=3; more<=pair*2; more++) {
-							$('.obj_'+more).show();
-						}
-						if(more == 11) $('#btn_addmore').hide();
-					}
-					tfield = $(".textfield_1[value='']").eq(0);
-					tfield.val(option[2]);
-					$('#alternative_list_'+tfield.attr('id').split('_')[1]).val(option[0]);
-				}
-			} else {
-				nchecks.splice($.inArray(option[2], nchecks), 1);
-				salts = $(".textfield_1");
-				for(i=0; i<salts.length; i++ ) {
-					if (option[2].toLowerCase() == salts[i].value.toLowerCase()) {
-						salts[i].value = "";
-						$('#alternative_list_'+$(salts[i]).attr('id').split('_')[1]).val('');
-						break;
-					}
-				}
-			}
-		});
-		
-		$('#showalternativeshelp').click(function() {
-			if (helplist_display == 0) {
-				$('#alternativeshelp').show();
-				helplist_display = 1;
-			}
-			else {
-				$('#alternativeshelp').hide();
-				helplist_display = 0;
-			}
-		});
-		
-		$('#endcontent_yellow').corners("bottom 9px");		
-	});
-	
-</script>
+  <%= hidden_field_tag :actual_alternatives, @actual_alternatives %>
+  <input type="hidden" name="lsd_decisionalternative[da_name]" />
+<% end %> <!-- End form -->
+
+  </div>
+
+  <div id="endcontent_yellow">
+    <div class="nav_buttons_bottom">
+      <a href="<%= @back_url %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a>
+      <a href="#" onclick="$('#comeback').val(1);$('#edit_lsd_decisionalternative_<%=@decisionId%>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
+      <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+    </div> 
+  </div>
+</div>
