@@ -256,6 +256,14 @@ function validate_submit() {
 <% end #if wiki %>
 <% end #end if importance %>
 </div>
+<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
+<div id="helpdialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'Helpdialog.factors' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+</div>
 <div id="footer">
       <div id="footer_menu">
       <ul class="list">
@@ -294,17 +302,6 @@ function validate_submit() {
     <div id="footertext_trademark"><%=t 'bottombar.copy_right' %> <%=t 'bottombar.trademark' %></div>
     <div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
 </div>
-
-<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
-
-<div id="helpdialog" class="jqmNotice" style="display:none">
-	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
-	<div class="jqmnContent">
-		<p><%=t 'Helpdialog.factors' %></p>
-	</div>
-	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
-</div>
-
 <div id="generic_email" class="jqmNotice" style="display:none">
 	<div class="jqmnTitle jqDrag"><h3><%=t 'bottombar.title_generic_email'%></h3></div>
 	<div class="jqmnContent">
