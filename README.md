@@ -156,6 +156,8 @@ Debugger support is available through the debugger command when you start your M
 Webrick server with --debugger. This means that you can break out of execution at any point
 in the code, investigate and change the model, AND then resume execution! 
 You need to install ruby-debug to run the server in debugging mode. With gems, use 'gem install ruby-debug'
+
+Or simply you can change the env in the docker-compose to `development` locally, and the use `debugger` as shown below.
 Example:
 
   class WeblogController < ActionController::Base
