@@ -17,7 +17,7 @@ options = {
   :environment => (ENV['RAILS_ENV'] || "development").dup,
   :config      => RAILS_ROOT + "/config.ru",
   :detach      => false,
-  :debugger    => false
+  :debugger    => (ENV['RAILS_ENV'] == 'development')
 }
 
 ARGV.clone.options do |opts|

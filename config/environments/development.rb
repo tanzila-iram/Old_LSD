@@ -15,3 +15,12 @@ config.action_controller.perform_caching             = true #false
 
 # Don't care if the mailer can't send
 config.action_mailer.raise_delivery_errors = false
+
+if ENV['RAILS_ENV'] == 'development'
+  begin
+    require 'ruby-debug'
+    Debugger.start
+  rescue LoadError
+    puts "ruby-debug gem not available. Please install it by running 'gem install ruby-debug'"
+  end
+end
