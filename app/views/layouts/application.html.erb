@@ -96,79 +96,92 @@ $(document).ready(function() {
 
 </head>
 <body>
-<% if(session[:user_id].nil?) %>  
-  <div id="loginbox" class="loginbox-with-fbconnect">
-  	<div id="loginbox-top"></div>
-	  	<div id="loginbox-middle">
-		<% form_tag lsd_session_path, :id=>"new_lsd_session"  do %>
-		    <div>
-		    <input name="login" type="text" id="username" value="<%=cookies[:user_token] ? cookies[:user_token] : 'user email' %>" class="required email labeled" />
-			<input name="password" type="password" id="password" value="" class="required labeled" />
-		    <input type="submit" name="login" class="button_sigin_search_login" value="<%= I18n.t 'navigation.login' %>"/><br /><br />
-			<span class="text-your-e-mail"><%=(I18n.locale=="en-US")?"Your e-mail address is your username":"Tu correo electrónico es tu nombre de usuario"%></span>
-			</div>
-			<div id="rememberme"><input name="rememberme" type="checkbox" id="rememberme_check" value="1" class="labeled" style="text-align:center"/><%= t 'section.Login.txt_remember_me' %></div>
-		<% end #end form %>
-		<div id="search"><%=link_to "#{t 'topbar.register'}", new_lsd_user_path %> &nbsp;/&nbsp; <%=link_to "#{t 'topbar.forgot_password'}", lsd_users_path+"/show/forgotpassword" %>
-		</div>
-		<a id="lnk_clgbox" href="#" onclick="void(close_loginbox());"><%=t 'topbar.close_login'%>&nbsp;&nbsp;<img src="/images/icon_close.gif" alt="" /></a>	
-	</div>
-  	<div id="loginbox-bottom"></div>
-  </div>
-<% end #end (session.nil?) %>	
+  <% if(session[:user_id].nil?) %>  
+    <div id="loginbox" class="loginbox-with-fbconnect">
+      <div id="loginbox-top"></div>
+        <div id="loginbox-middle">
+          <% form_tag lsd_session_path, :id=>"new_lsd_session"  do %>
+            <div>
+              <input name="login" type="text" id="username" value="<%=cookies[:user_token] ? cookies[:user_token] : 'user email' %>" class="required email labeled" />
+              <input name="password" type="password" id="password" value="" class="required labeled" />
+              <input type="submit" name="login" class="button_sigin_search_login" value="<%= I18n.t 'navigation.login' %>"/><br /><br />
+              <span class="text-your-e-mail"><%=(I18n.locale=="en-US") ? "Your e-mail address is your username":"Tu correo electrónico es tu nombre de usuario" %></span>
+            </div>
+            <div id="rememberme"><input name="rememberme" type="checkbox" id="rememberme_check" value="1" class="labeled" style="text-align:center"/><%= t 'section.Login.txt_remember_me' %></div>
+          <% end %>
+          <div id="search">
+            <%=link_to "#{t 'topbar.register'}", new_lsd_user_path %> &nbsp;/&nbsp; <%=link_to "#{t 'topbar.forgot_password'}", lsd_users_path+"/show/forgotpassword" %>
+          </div>
+          <a id="lnk_clgbox" href="#" onclick="void(close_loginbox());"><%=t 'topbar.close_login'%>&nbsp;&nbsp;<img src="/images/icon_close.gif" alt="" /></a>	
+        </div>
+        <div id="loginbox-bottom"></div>
+      </div>
+    </div>
+  <% end %>	
 	
 
 <div id="head">
   <div id="language">
-	<table border="0" align="right" cellspacing="0" cellpadding="0">
-  		<tr>
-                <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
-                <td class="social_links"><a href="http://www.facebook.com/share.php" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
-                <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
-                <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
-                <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
-                <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
-    	 <td>
-    	<% other_locales = LOCALES_AVAILABLE.clone()
-		   other_locales.delete("#{@images_lang}")
-                        form_tag "", :id=>"change_language" do %>
-		<%= hidden_field_tag :locale %>
-		  	<% 	for locale in other_locales do %>		
-				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" alt="language_arrow_down" /></a>
-			<% 	end #for
-			  end #end form locale %>
-		 </td>
-         <td style="height:23px">
+    <table border="0" align="right" cellspacing="0" cellpadding="0">
+    <tr>
+      <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
+      <td class="social_links"><a href="https://www.facebook.com/your.username" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
+      <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/twitter-icon.png" alt="twitter" class="twitter-icon"/></a></td>
+      <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
+      <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
+      <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
+        <td>
+          <% other_locales = LOCALES_AVAILABLE.clone()
+            other_locales.delete("#{@images_lang}")
+            form_tag "", :id=>"change_language" do %>
+            <%= hidden_field_tag :locale %>
+            <% for locale in other_locales do %>
+              <a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone">
+                <%=t "topbar.#{locale}"%> 
+                <img src="/images/arrow_down.gif" alt="language_arrow_down" />
+              </a>
+            <% end %>
+          <% end %>
+        </td>
+        <td style="height:23px">
           <span class="line-header">|</span>&nbsp;&nbsp;
-		    <% if (session[:user_id].nil?)  %>
-	          <%=t 'topbar.already_member'%><a href="#" class="text" onclick="toggle_loginbox(<%=cookies[:user_token]? 1 : 0%>)"><img src="/images/icon_sing.gif" border="0" alt="Simon's log in option" />&nbsp;<%=t 'topbar.sign_in' %></a>
-          <span class="line-header">|</span>
- <!--facebook-connect-->
-          <div class="light">
-            <fb:login-button size="medium" background="light" length="short"  onlogin="auth_using_fb();"></fb:login-button>
+          <% if session[:user_id].nil? %>
+            <%=t 'topbar.already_member'%>
+            <a href="#" class="text" onclick="toggle_loginbox(<%=cookies[:user_token]? 1 : 0%>)">
+              <img src="/images/icon_sing.gif" alt="Simon's log in option" />
+              &nbsp;<%=t 'topbar.sign_in' %>
+            </a>
+            <span class="line-header">|</span>
+            <div class="light">
+              <fb:login-button size="medium" background="light" length="short" onlogin="auth_using_fb();"></fb:login-button>
             </div>
-        	<span class="line-header">|</span><a href="<%= new_lsd_user_path %>" class="text"><img src="/images/icon_register.gif" border="0" alt="<%=t 'topbar.register' %>"/>&nbsp;<%=t 'topbar.register' %></a>
-  		  <% else %>
-          	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0" alt="Simon's user logged in" />&nbsp;<%= session[:user_publicname] %></a>
-  			<span class="line-header">|</span>
-  	        <a href="<%= lsd_lifeprofiles_path+'/show' %>" class="text"><img src="/images/icon_mylife.gif" border="0" alt="<%=t 'topbar.my_life_profile' %>" />&nbsp;<%=t 'topbar.my_life_profile' %></a>
-		</td>
-        <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
-          <input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
-	<% end #end form %>
-		<% end %>
-		</td>
-  	  </tr>
-	 </table>
+            <span class="line-header">|</span>
+            <a href="<%= new_lsd_user_path %>" class="text">
+              <img src="/images/icon_register.gif" alt="<%=t 'topbar.register' %>" />
+              &nbsp;<%=t 'topbar.register' %>
+            </a>
+          <% else %>
+            <a href="<%= edit_lsd_userprofile_path(session[:user_id])%>" class="text">
+              <img src="/images/icon_sing.gif" alt="Simon's user logged in" />
+              &nbsp;<%= session[:user_publicname] %>
+            </a>
+            <span class="line-header">|</span>
+            <a href="<%= lsd_lifeprofiles_path+'/show' %>" class="text">
+              <img src="/images/icon_mylife.gif" alt="<%=t 'topbar.my_life_profile' %>" />
+              &nbsp;<%=t 'topbar.my_life_profile' %>
+            </a>
+          <% end %>
+        </td>
+        <td>
+          <% if session[:user_id] %>
+            <% form_tag lsd_session_path, :id => "delete_lsd_session", :method => :delete do %>
+              <input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
   </div>
-<!--  <div id="menu">
-	<span class="border_none_menu_home"><%= link_to "#{t 'topbar.poll'}", { :controller => "pages", :action => "simonspoll"} %></span>
-	<%= link_to "#{t 'topbar.forum'}", (t 'Emailer.simonURL') + "blog" %>
-	<%= link_to "#{t 'topbar.help_others'}", :action => 'helpothers', :controller => 'pages' %>
-	<%= link_to "#{t 'topbar.check_lists'}", :action => 'checklists', :controller => 'pages' %>
-	<%= link_to "#{t 'topbar.features'}", :action => 'features' %>
-	<%= link_to "#{t 'pages.Promise.title_promise'}", :action => 'promise' %>
-  </div>-->
   <div id="simon"><img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="152" id="simon_icon" title="Simon" /></div>
   <div id="header_left">
 	<div id="logo"><a href="/"><img src="/images/logo-let-simon-decide_<%=I18n.locale%>.gif" alt="let simon decide decision making" width="361" height="62" border="0" /></a></div>
@@ -337,7 +350,7 @@ $(document).ready(function() {
   </div>
 </div>
 
-<% #if !session[:user_id].nil? %>
+<% if !session[:user_id].nil? %>
 <div id="generic_email" class="jqmNotice" style="display:none">
   <div class="jqmnTitle jqDrag"><h3><%=t 'bottombar.title_generic_email'%></h3></div>
   <div class="jqmnContent">
@@ -385,7 +398,7 @@ $(document).ready(function() {
     </div>
     <img src="/images/close_icon.png" alt="close" class="jqmClose" />
 </div>
-<% #end %>
+<% end %>
 
 <% if !@hide_templateHeader.nil? && @hide_templateHeader == 1 %>
 <script type="text/javascript">
