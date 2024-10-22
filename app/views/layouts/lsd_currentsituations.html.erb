@@ -10,43 +10,14 @@
 <%= javascript_include_tag '/javascripts/jquery.corners.js' %>
 <%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
 <%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag 'help-link-modal.js' %>
 
 <!-- js for fbconnect -->
 <script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
 <%= javascript_include_tag '/javascripts/lsd_functions-fbconnect.js' %>
 <!-- end fbconnect -->
 
-<script type="text/javascript">
-//<!--
-var lang = "<%=@locale%>"
-$(document).ready(function() {
-	var hpclosed = true;
-	$('#helpdialog').jqDrag('.jqDrag').jqm({
-		overlay: 0,
-		onShow: function(h) {
-			/* callback executed when a trigger click. Show notice */
-				hbpos = $('#lnk_help').offset();
-				$('#helpdialog').css({left: parseInt(hbpos.left)-205 +'px', top: parseInt(hbpos.top)+28 +'px', width: '250px' });
-				h.w.slideDown();
-				hpclosed = !hpclosed;
-		},
-		onHide: function(h) {
-			/* callback executed on window hide. Hide notice, overlay. */
-			h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
-			hpclosed = !hpclosed;
-		} 
-	});
-	$('#lnk_help').click(function() {
-		if(hpclosed) {
-			$('#helpdialog').jqmShow();
-		} else {
-			$('#helpdialog').jqmHide();
-		}
-		return false;
-	});
-});
-//-->
-</script>
+
 </head>
 <body>
 <div id="head">
@@ -167,11 +138,13 @@ $(document).ready(function() {
 <div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
 
 <div id="helpdialog" class="jqmNotice" style="display:none">
-	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
-	<div class="jqmnContent">
-		<p><%=t 'Helpdialog.usersituation' %></p>
-	</div>
-	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+    <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Help</h3>
+        <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
+    </div>
+    <div class="jqmnContent">
+        <p><%=t 'Helpdialog.usersituation' %></p>
+    </div>
 </div>
 
 <div id="generic_email" class="jqmNotice" style="display:none">

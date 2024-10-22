@@ -12,6 +12,7 @@
 <%= javascript_include_tag '/javascripts/jquery.corners.js' %>
 <%= javascript_include_tag '/javascripts/jquery-ui-171.widgets.min.js' %>
 <%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag 'help-link-modal.js' %>
 
 <!-- js for fbconnect -->
 <script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
@@ -182,12 +183,18 @@ $(document).ready(function() {
 
 <div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
 
-<div id="helpdialog" class="jqmNotice" style="display:none">
-	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
-	<div class="jqmnContent">
-		<p><%=t 'Helpdialog.decisionstyle' %></p>
-	</div>
-	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
+<div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
+  <div id="helpdialog" class="jqmNotice" style="display:none;">
+      <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center;">
+          <h3 style="margin-right: 10px;">Help</h3>
+        </div>
+        <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
+      </div>
+      <div class="jqmnContent">
+        <p><%= t 'Helpdialog.decisionstyle' %></p>
+      </div>
+  </div>
 </div>
 
 <div id="generic_email" class="jqmNotice" style="display:none">

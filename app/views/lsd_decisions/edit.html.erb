@@ -27,6 +27,7 @@
 			$('#descriptiontxt').html(chk_descriptions[temp[0]])
 	}
 </script>
+<%= javascript_include_tag 'help-link-modal.js' %>
 <% 
 	case @lsd_decision.d_importance.to_s
         when "opt_importance_very_important" then example="opt_importance_very_important_example"
@@ -48,8 +49,21 @@
       <div class="space"></div>
         <div class="note_orangesup">
         	<%=t 'section.Decision_Profile.txt_instructions' %><br />
-			<div class="helplink"><img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a></div>
-		</div>
+          <div id="helpdialog" class="jqmNotice" style="display:none;">
+          <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center;">
+              <h3 style="margin-right: 10px;">Help</h3>
+            </div>
+            <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
+          </div>
+          <div class="jqmnContent">
+            <p><%= t 'Helpdialog.decision_process' %></p>
+          </div>
+        </div>
+        <a href="#" id="lnk_help" style="float: right;">
+          <img src="/images/arrow.gif" alt="arrow" width="5" height="9" style="margin-right: 5px;" />
+          Help
+        </a>		</div>
         <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
       </div>
 	  <div class="space"></div>
@@ -309,8 +323,8 @@
 
     //(String.fromCharCode(191)
     //tmp = [$#?/!@];
-    patron = /¿[$#?/!@]/g;
-    /*cadena = 'J$a#v(i/e!r@???¿';*/
+    patron = /ï¿½[$#?/!@]/g;
+    /*cadena = 'J$a#v(i/e!r@???ï¿½';*/
     mystring = mystring.replace(patron,'');
     //alert(''+mystring);
     //alert(''+);

@@ -1,89 +1,122 @@
-<% form_tag lsd_currentsituations_path+"/"+@user_id.to_s, :class=>"edit_lsd_currentsituation", :id=>"edit_lsd_currentsituation_"+@user_id.to_s, :method=> :put do %>
-<%= hidden_field_tag :comeback, "0" %>
-<input type="hidden" name="lsd_currentsituation[cs_currentsituation]" />
+<% form_tag lsd_currentsituations_path + "/" + @user_id.to_s, 
+            :class => "edit_lsd_currentsituation", 
+            :id => "edit_lsd_currentsituation_" + @user_id.to_s, 
+            :method => :put do %>
+
+  <%= hidden_field_tag :comeback, "0" %>
+  <input type="hidden" name="lsd_currentsituation[cs_currentsituation]" />
+
   <div id="content_none">
+    <!-- Orange Content -->
     <div id="upcontent_orange2">
-    	<div class="nav_title"><%=t 'section.Situation.title_your_current_situation' %></div>
-	  	<div class="nav_buttons">
-			<a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_r.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
-		</div>
-	</div>
+      <div class="nav_title"><%= t 'section.Situation.title_your_current_situation' %></div>
+      <div class="nav_buttons">
+        <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;">
+          <img src="/images/<%= session[:locale] %>/button_nav_save_r.gif" alt="<%= t 'navigation.come_back_later' %>" title="<%= t 'navigation.back_later_title' %>" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Orange Note -->
     <div class="note_orangesup_back2">
       <div class="note_orangesup2">
-        <%=t 'section.Situation.txt_instructions_your_current_situation' %>
-		<div class="helplink"><img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a></div>
+        <%= t 'section.Situation.txt_instructions_your_current_situation' %>
+        <div class="helplink">
+          <img src="/images/arrow.gif" alt=".." width="5" height="9" />
+          <a href="#" class="lnk_helpbox" id="lnk_help"><%= t 'Breadcrumbs.help' %></a>
+        </div>
       </div>
-      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
+      <div class="note_inf_orange2">
+        <img src="/images/down-orange2.jpg" alt=".." width="543" height="10" />
+      </div>
     </div>
-    <div class="content_yellow2_no_pading">
-    <div class="space_small"></div>
-    <div class="note_yellow2">
-    	<table width="522" border="0" align="center" cellspacing="2">
-	<%  i = 0
-		@actual_situations = ""
-		for currentsituation in @lsd_currentsituation 
-		  i = i + 1
-		  @actual_situations = @actual_situations + "|" + currentsituation.id.to_s
-	%>
-		  <tr>
-          <td height="37" align="center" valign="bottom"><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
-          <td width="460" align="center" valign="middle">
-            <div class="current_situation2"> 
-			<input name="lsd_currentsituation_<%=currentsituation.id%>" type="text" id="<%=i%>" value="<%= currentsituation.cs_currentsituation %>" class="textfield_4" size="30" maxlength="50" />
-			</div>
-		  </td>
-		  </tr>
-	<% end # end for %>
-	<% while i < 3 
-			i=i+1 %>
-		  <tr>
-          <td height="37" align="center" valign="bottom"><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
-          <td width="460" align="center" valign="middle">
-            <div class="current_situation2"> 
-			<input name="new_lsd_currentsituation_<%=i%>" type="text" id="<%=i%>" value="" class="textfield_4" size="30" maxlength="50" />
-			</div>
-		  </td>
-		  </tr>
-		  
-	  <% end # end while %>
-	  </table>
-	  <%= hidden_field_tag :actual_situations,  @actual_situations %>
-    </div>
-    <div class="note_inf_yellow2"></div>
-    <div class="space_small"></div>
-    </div>
-	<div id="endcontent_orange2">
-		<div class="nav_buttons_bottom">			
-			<a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_r.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
-		</div>
-    </div>
-  </div>
-<% end #end form %>  
-<script type="text/javascript">
-	$(document).ready(function() {
-		$('#endcontent_orange2').corners("bottom 9px");
-	});
-	
-	function validate_submit() {
-		filled = 0;
-		flag = true
-		$('.textfield_4').each(function() {
-			this.value = $.trim(this.value);
-			if (this.value != "") {
-				if (!validatewords([this.value]))  flag = false //there are restricted words
-				filled++;
-			}
-		});
-		if (flag) {
-			if (filled > 0) 
-				$('#edit_lsd_currentsituation_<%=@user_id%>').trigger('submit');
-			else 
-				alert("<%=t 'Alerts.txt_min_1_current_situation' %>");			
-		}
-		else{
-			alert("<%=t 'Alerts.txt_review_restricted_words_life'%>");
-		}
-		return false;
-	}
-</script>
 
+    <!-- Yellow Content -->
+    <div class="content_yellow2_no_pading">
+      <div class="space_small"></div>
+      <div class="note_yellow2">
+        <table width="522" border="0" align="center" cellspacing="2">
+          <% i = 0
+            @actual_situations = ""
+            for currentsituation in @lsd_currentsituation
+              i = i + 1
+              @actual_situations = @actual_situations + "|" + currentsituation.id.to_s %>
+            <tr>
+              <td height="37" align="center" valign="bottom">
+                <img src="/images/icon<%= i %>.gif" alt=".." width="32" height="32" />
+              </td>
+              <td width="460" align="center" valign="middle">
+                <div class="current_situation2"> 
+                  <input name="lsd_currentsituation_<%= currentsituation.id %>" type="text" id="<%= i %>" value="<%= currentsituation.cs_currentsituation %>" class="textfield_4" size="30" maxlength="50" />
+                </div>
+              </td>
+            </tr>
+          <% end %>
+          
+          <!-- Fill empty rows to ensure there are 3 -->
+          <% while i < 3
+              i = i + 1 %>
+            <tr>
+              <td height="37" align="center" valign="bottom">
+                <img src="/images/icon<%= i %>.gif" alt=".." width="32" height="32" />
+              </td>
+              <td width="460" align="center" valign="middle">
+                <div class="current_situation2"> 
+                  <input name="new_lsd_currentsituation_<%= i %>" type="text" id="<%= i %>" value="" class="textfield_4" size="30" maxlength="50" />
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+        <%= hidden_field_tag :actual_situations, @actual_situations %>
+      </div>
+      <div class="note_inf_yellow2"></div>
+      <div class="space_small"></div>
+    </div>
+
+    <!-- Footer with Navigation Buttons -->
+    <div id="endcontent_orange2">
+      <div class="nav_buttons_bottom">  
+        <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;">
+          <img src="/images/<%= session[:locale] %>/button_nav_save_r.gif" alt="<%= t 'navigation.come_back_later' %>" title="<%= t 'navigation.back_later_title' %>" />
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+<% end %>
+
+<!-- Error message section -->
+<div class="errorExplanation" id="errorExplanation">
+  <h2><%= t 'section.Factors.title_alert_update_message' %></h2>
+  <p><%= t 'section.Factors.txt_alert_update_message' %></p>
+</div>
+
+<!-- JavaScript Validation -->
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#endcontent_orange2').corners("bottom 9px");
+  });
+
+  function validate_submit() {
+    filled = 0;
+    flag = true;
+    $('.textfield_4').each(function() {
+      this.value = $.trim(this.value);
+      if (this.value != "") {
+        if (!validatewords([this.value]))  flag = false; // there are restricted words
+        filled++;
+      }
+    });
+    if (flag) {
+      if (filled > 0) 
+        $('#edit_lsd_currentsituation_<%= @user_id %>').trigger('submit');
+      else 
+        alert("<%= t 'Alerts.txt_min_1_current_situation' %>");
+    } else {
+      alert("<%= t 'Alerts.txt_review_restricted_words_life' %>");
+    }
+    return false;
+  }
+</script>

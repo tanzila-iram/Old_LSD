@@ -10,6 +10,7 @@
 <%= javascript_include_tag '/javascripts/jquery.corners.js' %>
 <%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
 <%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
+<%= javascript_include_tag 'help-link-modal.js' %>
 <!-- for stars mouseover  -->
 <%= javascript_include_tag '/javascripts/jquery.starRating.js' %>
 <!-- end -->
@@ -326,13 +327,17 @@ $(document).ready(function() {
     <div id="footertext_inq"><a href="http://www.ayaxsystems.com" title="Ayax Systems - Decisions Made Easy" target="_blank">www.ayaxsystems.com</a></div>
 </div>
 
-<div id="helpdialog" class="jqmNotice" style="display:none">
-	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
-	<div class="jqmnContent">
-		<p><%=t 'Helpdialog.factors_score' %></p>
-	</div>
-	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
-</div>
+<div id="helpdialog" class="jqmNotice" style="display:none;">
+    <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center;">
+        <h3>Help Score Factors</h3>
+      </div>
+      <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
+    </div>
+    <div class="jqmnContent">
+      <p><%= t 'Helpdialog.factors_score' %></p>
+    </div>
+</div> 
 
 <div id="tipdialog" class="jqmNotice" style="display:none">
 	<div class="jqmnTitle jqDrag"><h3><%=t 'section.Score_Factors.txt_tips_title' %> <%=@decisionName%></h3></div>

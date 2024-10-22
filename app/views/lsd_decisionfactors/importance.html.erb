@@ -14,9 +14,15 @@
       <div id="upcontent_orange">
         <div class="nav_title"><%=t 'section.Factors.title_factors_importance' %></div>
         <div class="nav_buttons">
-          <a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a>
-          <a href="#" onclick="document.getElementById('comeback').value = 1; return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
-          <a href="#" onclick="document.getElementById('comeback').value = 0; return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
+          <a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>">
+            <img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" />
+          </a>
+          <a href="#" onclick="document.getElementById('comeback').value = 1; this.closest('form').submit(); return false;">
+            <img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" />
+          </a>
+          <a href="#" onclick="document.getElementById('comeback').value = 0; this.closest('form').submit(); return false;">
+            <img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" />
+          </a>
         </div>
       </div>
       <div class="note_orangesup_back">
