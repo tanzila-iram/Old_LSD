@@ -30,16 +30,16 @@
 						</div>
 	        </div>
 	        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
-		       <div class="space_6"></div>         
-	      </div>  
-	      <div class="space_12"></div>   
+		       <div class="space_6"></div>
+	      </div>
+	      <div class="space_12"></div>
 	      <div class="note_yellow">
 					<table width="521" border="0" align="center" cellpadding="0" cellspacing="11">
 					<tr>
 					<td align="center"><img src="/images/icon1.gif" alt=".." width="32" height="32" /></td>
 					<td width="448" height="32" align="center" background="/images/background-factors.jpg">
 						<%= f.text_field :da_name, 'id'=>'alternative_1', 'value' => @val1, 'class'=>"textfield_1 required", 'maxlength'=>"70"  %> <!-- cambie aqui el id -->
-					<input type="hidden" name="alternative_list_1" id="alternative_list_1" value="0" />			</td>				
+					<input type="hidden" name="alternative_list_1" id="alternative_list_1" value="0" />			</td>
 					</tr>
 					<tr>
 					<td align="center"><img src="/images/icon2.gif" alt=".." width="32" height="32" /></td>
@@ -99,7 +99,7 @@
 					<td align="right">&nbsp;</td>
 					<td height="30" align="right"><input type="button" name="button" id="btn_addmore" class="button_yellow2" value="<%=t 'section.Alternatives.btn_add_more' %>" onclick="$('.pair_'+ pair).show(); pair++; if(pair==10)$(this).hide();"/></td>
 					</tr>
-	      
+
 			  <% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>
 	   	     	<tr>
 			        <td align="right">&nbsp;</td>
@@ -110,8 +110,8 @@
 	           	<td></td>
 		        	<td>
 	              <div id="alternativeshelp" style="display:none">
-	                <div class="note_yellow6_alternatives">		            			  
-	                  <table width="428" border="0" cellspacing="0" cellpadding="0">	  
+	                <div class="note_yellow6_alternatives">
+	                  <table width="428" border="0" cellspacing="0" cellpadding="0">
 	                   <td align="center">&nbsp;</td>
 	                    <td height="20" align="left" id="helplist">
 	                        <% for alternative in @help_alternatives do %>
@@ -122,19 +122,19 @@
 	                    </td>
 	                    <td align="right">&nbsp;</td>
 	                   </table>
-	              		<div class="endcontent_yellow_alternatives"></div>               
-	             		</div> 
+	              		<div class="endcontent_yellow_alternatives"></div>
+	             		</div>
 	           		</div>
 		        	</td>
 		        </tr>
 					</table>
-			  </div>	
-			  <% else %>        
+			  </div>
+			  <% else %>
 				  </table>
 			  </div>
 			  <% end %>
 	    <div class="note_inf_yellow"></div>
-	    <div class="space_12"></div>   
+	    <div class="space_12"></div>
   	</div>
     <div id="endcontent_yellow">
 	  	<div class="nav_buttons_bottom">
@@ -146,14 +146,13 @@
     </div>
   </div>
 <% end %>
-  
+
 <script type="text/javascript">
 	var helplist_display = 0;
 	$(document).ready(function() {
 		$('.textfield_1').focus(function() {
 			curvalue = this.value;
 		}).blur(function() {
-			debugger;
 			if (this.value != curvalue) {
 				if (this.value != '') {
 					soptions = $('#helplist input:checkbox');
@@ -180,19 +179,19 @@
 								}
 							}
 						}
-						
+
 						if (!found) {
 							index = $.inArray(curvalue, nalts);
-							if (index != -1) 
+							if (index != -1)
 								nalts.splice(index, 1);
 							nalts.push(this.value);
 							$('#alternative_list_' + $(this).attr('id').split('_')[1]).val(0);
 						}
 					}
-				} 
+				}
 				if (curvalue != '') {
 					index = $.inArray(curvalue, nalts);
-					if (index != -1) 
+					if (index != -1)
 						nalts.splice(index, 1);
 					else {
 						soptions = $("#helplist :checked");
@@ -241,7 +240,7 @@
 				}
 			}
 		});
-		
+
 		$('#showalternativeshelp').click(function() {
 			if (helplist_display == 0) {
 				$('#alternativeshelp').show();
@@ -252,7 +251,7 @@
 				helplist_display = 0;
 			}
 		});
-		
+
 		$('#endcontent_yellow').corners("bottom 9px");
 
                 //se posiciona el foco en el primer campo para escribir una alternativa
