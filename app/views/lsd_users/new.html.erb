@@ -27,32 +27,43 @@
       <table width="370" border="0" align="center">              
 			  <tr>
                 <td width="170"><%=t 'section.Register.lbl_register_username' %>:</td>
-                <td align="left"><%= f.text_field :login, 'value' => "", 'class'=>"input1 required email with_tooltip", 'maxlength'=>"90", "title"=>"|"+(t 'section.Register.hlp_register_username') %></td>
+                <td align="left"><%= f.text_field :login, :value => params[:lsd_user].try(:[], :login  || ""), 'class'=>"input1 required email with_tooltip", 'maxlength'=>"90", 'id'=>"login", "title"=>"|"+(t 'section.Register.hlp_register_username') %>
+                  <div id="login_error" class="error_message" style="display:none; color:red;"></div>
+                </td>
               </tr>
 			  <tr>
                 <td><%=t 'section.Register.lbl_register_username_confirm' %>:</td>
-                <td align="left"><input type="text" name="login_confirm" id="login_confirm" value="" class="input1 required email" maxlength="90" /></td>
+                <td align="left"><input type="text" name="login_confirm" id="login_confirm" value="<%= params.try(:[], :login_confirm  || "") %>" class="input1 required email" maxlength="90" />
+                <div id="login_confirm_error" class="error_message" style="display:none; color:red;"></div>                
+                </td>
               </tr>
               <tr>
                 <td><%=t 'section.Register.lbl_register_pswd' %>:</td>
                 <td align="left">
-					<%= f.password_field :password, 'value' => "", 'class'=>"input6 with_tooltip", 'maxlength'=>"15", "title"=>"|"+(t 'section.Register.hlp_register_pswd') %>
+					<%= f.password_field :password, :value => params[:lsd_user].try(:[], :password) || "", 'class'=>"input1 with_tooltip", 'maxlength'=>"15", 'id'=>"password1", "title"=>"title", :disabled => false, 
+          :readonly => false %>
 				</td> 
               </tr>              
               <tr>
                 <td><%=t 'section.Register.lbl_register_pswd_confirm' %>:</td>
                 <td align="left">
-					<%= f.password_field :password_confirmation, 'value' => "", 'class'=>"input6 required", 'maxlength'=>"15" %>
-				</td>
+                <%= password_field_tag 'lsd_user[password_confirmation]', 
+                params[:lsd_user].try(:[], :password_confirmation) || "", 
+                :class => "input1 required", 
+                :maxlength => "15",
+                :id => "password_confirm"
+                 %>,		
+                <div id="password_confirm_error" class="error_message" style="display:none; color:red;"></div>
+                </td>
               </tr>
 			  <tr>
                   <td valign="middle"><%=t 'section.Personal_information.lbl_publicname' %>:</td>
-                  <td valign="middle"><input type="text" name="lsd_userprofile[up_publicname]" value="" class="input1 required with_tooltip" maxlength="28" title="|<%=(t 'section.Personal_information.txt_publicname_help')%>" maxlength="20" /></td>
+                  <td valign="middle"><input type="text" name="lsd_userprofile[up_publicname]" value="<%= params[:lsd_userprofile].try(:[], :up_publicname  || "") %>" class="input1 required with_tooltip" maxlength="28" title="|<%=(t 'section.Personal_information.txt_publicname_help')%>" maxlength="20" /></td>
                 </tr>
 			  <tr>
                   <td><%=t 'section.Personal_information.lbl_age' %>:</td>
                   <td align="left">
-			             <input type="date" name="lsd_userprofile[up_birthday]" id='up_birthday' class="required with_tooltip" value="1980-01-01" size="10" title="|<%=(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection')%>" />
+			             <input type="date" name="lsd_userprofile[up_birthday]" id='up_birthday' class="required with_tooltip" value="<%= params.try(:[], :lsd_userprofile).try(:[], :up_birthday) || '1980-01-01' %>" size="10" title="|<%=(t 'section.Personal_information.hlp_why_the_childrens_online_privacy_protection')%>" />
                   </td>
                 </tr>	
               <tr>
@@ -68,7 +79,7 @@
 			      ["#{t 'section.Register.opt_hear_about_us_telephone'}", "opt_hear_about_us_telephone"],
 				  ["#{t 'section.Register.opt_hear_about_us_email'}", "opt_hear_about_us_email"],
 				  ["#{t 'section.Register.opt_hear_about_facebook'}", "opt_hear_about_facebook"],
-                                  ["#{t 'section.Register.opt_hear_about_us_other'}", "opt_hear_about_us_other"]]), "style"=>'width: 186px', "class"=>'required' %>
+                                  ["#{t 'section.Register.opt_hear_about_us_other'}", "opt_hear_about_us_other"]], params[:lsd_user].try(:[], :user_hearaboutus)), "style"=>'width: 186px', "class"=>'required' %>
 				</td>
               </tr>
 			  <tr>
@@ -81,12 +92,12 @@
               <tr>
                 <td colspan="2" align="center">
                  <label>
-                  <input name="checkbox" type="checkbox" id="checkbox" value="1" class="required" />
+                  <input name="checkbox" type="checkbox" id="checkbox" value="1" class="required" <%= 'checked' if params[:checkbox] == '1' %> />
                   <%= I18n.t 'section.Register.chk_register_accept_terms' %></label>
 				</td>
               </tr>
               <tr>
-                <td colspan="2" align="center"><input type="submit" value="<%=t 'section.Register.btn_register'%>" name="commit" id="lsd_user_submit" class="button_green2" /></td>
+                <td colspan="2" align="center"><input type="submit" value="<%=t 'section.Register.btn_register'%>" name="commit" id="lsd_user_submit" class="button_green2" disabled="disabled"/></td>
               </tr>
             </table>			
 			</td>
@@ -107,13 +118,30 @@
   <br /><br />
   <%= f.error_messages %>
 	<% if( f.error_messages ) %>
-<script type="text/javascript">
-	$(document).ready(function() {
-		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-		$('#errorExplanation').jqmShow();
-	});
-</script>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        var div = document.createElement("div");
+        div.style.textAlign = "center";
+
+        var button = document.createElement("input");
+        button.type = "button";
+        button.value = "OK";
+        button.className = "jqmClose";
+
+        button.addEventListener("click", function() {
+            var errorExplanation = document.getElementById("errorExplanation");
+            errorExplanation.style.display = "none";
+        });
+
+        div.appendChild(button);
+
+        var errorExplanation = document.getElementById("errorExplanation");
+        errorExplanation.appendChild(div);
+
+        errorExplanation.style.display = "block";
+      });
+    </script>
 	<% end %>
 <% end %>
 </div>  
-
+<script type="text/javascript" src="/javascripts/registration_validation.js"></script>
