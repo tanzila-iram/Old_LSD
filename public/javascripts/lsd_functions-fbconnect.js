@@ -2,8 +2,13 @@
 $(document).ready(function (){
 
     /* Facebook Connect Init */
-    //FB.init("f21bfa84ca4cb29f57e8c7fb2ac3bae2"); //maga application
-    FB.init("64ed5e3d4463935477114f1dd585cd85"); //LSD App
+    // FB.init("f21bfa84ca4cb29f57e8c7fb2ac3bae2"); //maga application
+    if (typeof FB !== 'undefined') {
+      FB.init("64ed5e3d4463935477114f1dd585cd85"); //LSD App
+      console.log('FB SDK initialized for LSD App.');
+    } else {
+        console.log('FB SDK not loaded.');
+    }
 });
 
 
@@ -98,5 +103,5 @@ function link_using_fb(){
                   alert("unknow error");
               }
           });
-    
+
 }
