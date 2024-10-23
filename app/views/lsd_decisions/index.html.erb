@@ -3,6 +3,13 @@
 	//hide the left menu contained in the decision layout			
 	$('#menu_left').hide();			
 </script>
+<%= stylesheet_link_tag 'style' %>
+<%= stylesheet_link_tag 'style_print', :media=>'print'  %>
+<%= javascript_include_tag '/javascripts/jquery.js' %>
+<%= javascript_include_tag '/javascripts/jquery.dimensions.js' %>
+<%= javascript_include_tag '/javascripts/jquery.validate.js' %>
+<%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
+<%= javascript_include_tag '/javascripts/lsd_functions-converted.js' %>
 <div class="content_left2">
   <div id="content_green">
     <div id="upcontent_green"><%=t 'section.My_Decisions.title_my_decisions' %></div>
@@ -173,36 +180,30 @@
                   &nbsp;&nbsp;&nbsp;<img src="/images/icon-small-<%= @ds.ds_style %>_p.gif"  alt='<%=t "section.Decision_Style.#{@ds.ds_style}"%>' />
                   <% end %>
                   <% else %>
-                  <br />
-                  <strong>(<%= ((5-i)*20).to_s + "% "+ "#{t 'section.Life_Profile.txt_percentage_complete'}" %> )</strong>
+                 <strong>
+                    (<%= ((5 - i) * 20).to_s + "% " + t('section.Life_Profile.txt_percentage_complete') %>)
+                  </strong>
                   <% end %>
-                  <br />
-                  <%=(((5-i)*20) == 0 )? "<br />#{(t 'section.Life_Profile.hlp_complete_your_life_profile')}":"" %> </td>
               </tr>
             </table></td>
           </tr>
         </table>
-		<% if ((5-i)*20)==0 #life profile 0% %>
-	  	  <script type="text/javascript">
-			$('#lifeprofile').attr('href', '<%=lsd_lifeprofiles_path%>')
-			$('#completeprofile').hide()
-		  </script>
-		<% end #end if %>
+		
 	    <br />
+      <%= (((5 - i) * 20) == 0) ? " * " + t('section.Life_Profile.hlp_complete_your_life_profile') : "" %></td>
 	  </div>
 	 </div>
-     <div id="recommend">
-       <table width="360" border="0" cellspacing="10" cellpadding="0" align="center">
-         <tr>
-           <td height="137" align="left" valign="top"><%=t 'section.Recommend_Simon.txt_mydecisions_recomend_simon'%></td>
-         </tr>
-         <tr>
-           <td align="center"><%=link_to "#{t 'section.Recommend_Simon.title_recomend_simon'}", "#", 'id'=>'lnk_recommend' %></td>
-         </tr>
-       </table>
-       </div>  
-</div>
-     
+    <div id="recommend">
+      <table width="360" border="0" cellspacing="10" cellpadding="0" align="center">
+        <tr>
+          <td height="137" align="left" valign="top"><%=t 'section.Recommend_Simon.txt_mydecisions_recomend_simon'%></td>
+        </tr>
+        <tr>
+          <td align="center"><%=link_to "#{t 'section.Recommend_Simon.title_recomend_simon'}", "#", 'id'=>'lnk_recommend' %></td>
+        </tr>
+      </table>
+    </div>
+  </div>   
   <div id="sidebar">
   	<a href="<%= lsd_decisions_path+'/new' %>">
 		<img src="/images/<%=@locale%>/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="150" height="200" class="hidden_item" border="0" />
@@ -272,6 +273,59 @@
 	});
   </script>
   <% end %>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var emailClosed = true;
+        var dialog = document.getElementById('emaildialog_recommend');
+        var link = document.getElementById('lnk_recommend');
+        var emailInput = document.getElementById('emailfrom_recommend');
+
+        link.addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent the default link behavior
+
+            // Toggle modal visibility
+            if (emailClosed) {
+                var tbpos = link.getBoundingClientRect(); // Get position of the link
+                dialog.style.left = (tbpos.left + window.scrollX + 25) + 'px'; // Adjust for scroll
+                dialog.style.top = (tbpos.top + window.scrollY - 280) + 'px'; // Adjust for scroll
+                dialog.style.display = 'block'; // Show the dialog
+                emailInput.focus(); // Focus on the email input
+                emailClosed = false; // Update state
+            } else {
+                dialog.style.display = 'none'; // Hide the dialog
+                emailClosed = true; // Update state
+            }
+        });
+
+        // Draggable functionality
+        var isDragging = false;
+        var offset = { x: 0, y: 0 };
+
+        var dragHeader = dialog.querySelector('.jqDrag');
+        dragHeader.addEventListener('mousedown', function(e) {
+            isDragging = true;
+            offset.x = e.clientX - dialog.getBoundingClientRect().left;
+            offset.y = e.clientY - dialog.getBoundingClientRect().top;
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isDragging) {
+                dialog.style.left = (e.clientX - offset.x) + 'px';
+                dialog.style.top = (e.clientY - offset.y) + 'px';
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            isDragging = false;
+        });
+      // Close modal if user clicks outside of it
+          document.addEventListener('click', function(event) {
+              if (!dialog.contains(event.target) && !link.contains(event.target) && !emailClosed) {
+                  jqmClose(); // Use jqmClose function
+              }
+          });
+    });
+  </script>
   <script type="text/javascript">
   	$(document).ready(function() {		
 		//CODE FOR RECOMMEND SIMON EMAIL
@@ -298,7 +352,7 @@
 			}
 			return false;
 		});
-		
+  
 		var quesclosed = true;
 		$('#questdialog').jqDrag('.jqDrag').jqm({ 
 			overlay: 0,

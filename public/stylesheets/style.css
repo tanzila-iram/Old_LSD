@@ -2422,10 +2422,9 @@ b {
 	background-repeat: no-repeat;
 	background-position: center top;
 	width: 347px;
-	height: 213px;
-	font-size: 12px;
-	float: left;
-
+    height: auto;
+    font-size: 12px;
+    float: left;
 }
 .managebold {
 	font-weight: bold;
