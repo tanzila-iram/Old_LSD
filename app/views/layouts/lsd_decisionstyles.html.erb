@@ -12,7 +12,6 @@
 <%= javascript_include_tag '/javascripts/jquery.corners.js' %>
 <%= javascript_include_tag '/javascripts/jquery-ui-171.widgets.min.js' %>
 <%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
-<%= javascript_include_tag 'help-link-modal.js' %>
 
 <!-- js for fbconnect -->
 <script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
@@ -67,80 +66,146 @@ $(document).ready(function() {
 </head>
 <body>
 <div id="head">
-	  <div id="language">
-		<table border="0" align="right" cellspacing="0" cellpadding="0">
-  		<tr>
-                <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
-	        <td class="social_links"><a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
-	        <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
-	        <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
-	        <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
-	        <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
-    	 <td>
-    	<% other_locales = LOCALES_AVAILABLE.clone()
-		   other_locales.delete("#{session[:locale]}")
-                        form_tag "", :id=>"change_language", :method=>:get do %>
-		<%= hidden_field_tag :locale %>
-		  	<% 	for locale in other_locales do %>		
-				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
-			<% 	end #for
-			  end #end form locale %>
-		 </td>
-         <td><span class="line-header">|</span>&nbsp;&nbsp;
-        	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
-			<span class="line-header">|</span>
-	        <a href="<%= lsd_lifeprofiles_path+"/show" %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
-		 </td>
-         <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
-				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
-			<% end #end form %>	  
-		</td>
-  	  </tr>
-	 </table>		
+  <div id="language">
+    <table border="0" align="right" cellspacing="0" cellpadding="0">
+      <tr>
+        <td class="social_links" style="color:#027399"><%= t 'topbar.share_buttons' %></td>
+        <td class="social_links">
+          <a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()">
+            <img src="/images/icon-facebook-small.gif" alt="facebook" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new">
+            <img src="/images/icon-twitter-small.gif" alt="twitter" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new">
+            <img src="/images/icon-delicious-small.gif" alt="delicious" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new">
+            <img src="/images/icon-digg-small.gif" alt="digg" />
+          </a>
+        </td>
+        <td class="social_links_last">
+          <a class="icon_gemail_class" href="#" id="icon_gemail_top">
+            <img src="/images/icon-email-small.gif" alt="email" />
+          </a>
+        </td>
+        <td>
+          <% 
+          other_locales = LOCALES_AVAILABLE.clone()
+          other_locales.delete("#{session[:locale]}")
+          form_tag "", :id => "change_language", :method => :get do 
+          %>
+            <%= hidden_field_tag :locale %>
+            <% other_locales.each do |locale| %>
+              <a href="#" onclick="$('#locale').val('<%= locale %>');$('#change_language').trigger('submit');" class="textnone">
+                <%= t "topbar.#{locale}" %> <img src="/images/arrow_down.gif" />
+              </a>
+            <% end %>
+          <% end %>
+        </td>
+        <td><span class="line-header">|</span>&nbsp;&nbsp;
+          <a href="<%= edit_lsd_userprofile_path(session[:user_id]) %>" class="text">
+            <img src="/images/icon_sing.gif" border="0" />&nbsp;<%= session[:user_publicname] %>
+          </a>
+          <span class="line-header">|</span>
+          <a href="<%= lsd_lifeprofiles_path + '/show' %>" class="text">
+            <img src="/images/icon_mylife.gif" border="0" />&nbsp;<%= t 'topbar.my_life_profile' %>
+          </a>
+        </td>
+        <td>
+          <% form_tag lsd_session_path, :id => "delete_lsd_session", :method => :delete do %>
+            <input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%= t 'navigation.logout' %>" />
+          <% end %>
+        </td>
+      </tr>
+    </table>		
+  </div>
+  <div id="simon">
+    <img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" />
+  </div>
+  <div id="header_left">
+    <div id="logo">
+      <a href="/">
+        <img src="/images/logo-let-simon-decide_<%= I18n.locale %>.gif" alt="let simon decide decision making" width="361" height="62" border="0" />
+      </a>
     </div>
-  	<div id="simon"><img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" /></div>
-  	<div id="header_left">	  
-		<div id="logo"><a href="/"><img src="/images/logo-let-simon-decide_<%=I18n.locale%>.gif" alt="let simon decide decision making" width="361" height="62" border="0" /></a></div>
-		<img src="/images/exclamation_mark.gif" id="excmark" alt="<%=t 'topbar.simon_tip_exclamation'%>" onclick="toggle_simon_tooltip();" />
-		<div id="simon_tooltip"><div><%=@bubble_text%></div></div>
-	</div>
+    <img src="/images/exclamation_mark.gif" id="excmark" alt="<%= t 'topbar.simon_tip_exclamation' %>" onclick="toggle_simon_tooltip();" />
+    <div id="simon_tooltip">
+      <div><%= @bubble_text %></div>
+    </div>
+  </div>
 </div>
-<div id="menuorange"><img src="/images/border_mydecisions_01.gif" alt="<%=t 'topbar.my_decisions'%>" /><%= link_to "#{t 'topbar.my_decisions'}", lsd_decisions_path %><img src="/images/border_mydecisions_02.gif" alt=".." /></div>
+
+<div id="menuorange">
+  <img src="/images/border_mydecisions_01.gif" alt="<%= t 'topbar.my_decisions' %>" />
+  <%= link_to "#{t 'topbar.my_decisions'}", lsd_decisions_path %>
+  <img src="/images/border_mydecisions_02.gif" alt=".." />
+</div>
+
 <div id="submenucontent">
-	<a href="/"><%=t 'Breadcrumbs.home'%></a> <img src="/images/arrow.gif" alt=".." width="5" height="9" />
-	<%= link_to "#{t 'Breadcrumbs.my_life_profile'}", lsd_lifeprofiles_path+"/show" %> <img src="/images/arrow.gif" alt=".." width="5" height="9" />
-	<a href="#"><%=t 'Breadcrumbs.my_decisionstyle'%></a> 
+  <a href="/"><%= t 'Breadcrumbs.home' %></a>
+  <img src="/images/arrow.gif" alt=".." width="5" height="9" />
+  <%= link_to "#{t 'Breadcrumbs.my_life_profile'}", lsd_lifeprofiles_path + '/show' %>
+  <img src="/images/arrow.gif" alt=".." width="5" height="9" />
+  <a href="#"><%= t 'Breadcrumbs.my_decisionstyle' %></a>
 </div>
 <div id="content_internal">
   <div id="menu_left">
-    <p class="title_menuleft"><%=t 'section.where_you_are' %></p>
+    <p class="title_menuleft"><%= t 'section.where_you_are' %></p>
     <div id="note_menu">
       <ul>
-      	<li class="lititle"><%= link_to "#{t 'section.Life_Profile.lnk_life_profile_menu'}", lsd_lifeprofiles_path, 'class'=>"lisubtitle" %></li>
-        <li><%= link_to "#{t 'section.Goals.title_your_goals'}", lsd_goals_path + "/new" %></li></li>
-        <li><%= link_to "#{t 'section.Situation.title_your_current_situation'}", lsd_currentsituations_path + "/new" %></li>
-        <li><%= link_to "#{t 'section.Personality.title_your_personality_type'}", lsd_personalitytypes_path + "/new" %></li>
-        <li><%= link_to "#{t 'section.Activities.title_your_favorite_activities'}", lsd_favoriteactivities_path + "/#{session[:user_id]}/edit" %></li>
-        <li class="liselected"><%= link_to "#{t 'section.Decision_Style.title_your_decision_style'}", lsd_decisionstyles_path + "/new" %></li>
-        <li><%= link_to "#{t 'section.Life_Profile.title_life_profile_summary'}", lsd_lifeprofiles_path + "/show" %></li>				
+        <li class="lititle">
+          <%= link_to "#{t 'section.Life_Profile.lnk_life_profile_menu'}", lsd_lifeprofiles_path, 'class' => "lisubtitle" %>
+        </li>
+        <li>
+          <%= link_to "#{t 'section.Goals.title_your_goals'}", lsd_goals_path + '/new' %>
+        </li>
+        <li>
+          <%= link_to "#{t 'section.Situation.title_your_current_situation'}", lsd_currentsituations_path + '/new' %>
+        </li>
+        <li>
+          <%= link_to "#{t 'section.Personality.title_your_personality_type'}", lsd_personalitytypes_path + '/new' %>
+        </li>
+        <li>
+          <%= link_to "#{t 'section.Activities.title_your_favorite_activities'}", lsd_favoriteactivities_path + "/#{session[:user_id]}/edit" %>
+        </li>
+        <li class="liselected">
+          <%= link_to "#{t 'section.Decision_Style.title_your_decision_style'}", lsd_decisionstyles_path + '/new' %>
+        </li>
+        <li>
+          <%= link_to "#{t 'section.Life_Profile.title_life_profile_summary'}", lsd_lifeprofiles_path + '/show' %>
+        </li>
       </ul>
     </div>
-    <div><img src="/images/left-menu-inf.jpg" alt=".." width="170" height="25" /></div>
+    <div>
+      <img src="/images/left-menu-inf.jpg" alt=".." width="170" height="25" />
+    </div>
   </div>
-  
-<%= yield  %>
-<% if @hide_sidebar_right.nil? %>
-  <div id="sidebar_right"> 
-   <a href="<%= lsd_decisions_path+'/new' %>">
-  	<img src="/images/<%=@locale%>/decision_btn_pressed.jpg" alt="<%=t 'navigation.start_new_decision'%>" width="150" height="200" class="hidden_item" border="0" />
-	<img src="/images/<%=@locale%>/decision_btn_normal.jpg" alt="<%=t 'navigation.start_new_decision'%>" name="decision_btn" width="150" height="200" id="decision_btn" border="0" />
-   </a>
-   <div id="fan_facebook">
-    <fb:fan profile_id="109104300866" stream="" connections="" height="80" width="190" css="http://www.letsimondecide.com/stylesheets/facebook_style.css?1"></fb:fan><div style="font-size:8px; padding-left:10px"></div><a href="http://twitter.com/LetSimonDecide" target="_blank"><img src="/images/twitter_button.gif" alt="simon on twitter" style="padding-right:10px;" /></a>
-   </div>
-  </div>
+
+  <%= yield %>
+
+  <% if @hide_sidebar_right.nil? %>
+    <div id="sidebar_right">
+      <a href="<%= lsd_decisions_path + '/new' %>">
+        <img src="/images/<%= @locale %>/decision_btn_pressed.jpg" alt="<%= t 'navigation.start_new_decision' %>" width="150" height="200" class="hidden_item" border="0" />
+        <img src="/images/<%= @locale %>/decision_btn_normal.jpg" alt="<%= t 'navigation.start_new_decision' %>" name="decision_btn" width="150" height="200" id="decision_btn" border="0" />
+      </a>
+      <div id="fan_facebook">
+        <fb:fan profile_id="109104300866" stream="" connections="" height="80" width="190" css="http://www.letsimondecide.com/stylesheets/facebook_style.css?1"></fb:fan>
+        <div style="font-size:8px; padding-left:10px"></div>
+        <a href="http://twitter.com/LetSimonDecide" target="_blank">
+          <img src="/images/twitter_button.gif" alt="simon on twitter" style="padding-right:10px;" />
+        </a>
+      </div>
+    </div>
+  <% end %>
 </div>
-<% end %>
 
 <div id="footer">
       <div id="footer_menu">
@@ -184,17 +249,13 @@ $(document).ready(function() {
 <div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
 
 <div class="errorExplanation" id="alert_gemail"><h2><%=t 'bottombar.title_generic_email'%></h2><p></p></div>
-  <div id="helpdialog" class="jqmNotice" style="display:none;">
-      <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
-        <div style="display: flex; align-items: center;">
-          <h3 style="margin-right: 10px;">Help</h3>
-        </div>
-        <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
-      </div>
-      <div class="jqmnContent">
-        <p><%= t 'Helpdialog.decisionstyle' %></p>
-      </div>
-  </div>
+  
+<div id="helpdialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'Helpdialog.decisionstyle' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
 </div>
 
 <div id="generic_email" class="jqmNotice" style="display:none">
