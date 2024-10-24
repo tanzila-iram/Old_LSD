@@ -244,13 +244,18 @@ $(document).ready( function() {
             $('#delete_lsd_session').trigger('submit');
 		});
         /* logout with facebook connect */
-        $('#signout').click( function () {
-            $(this).attr('disabled', 'disabled');
-			FB.Connect.logout(function () {
-				window.location = "/lsd_sessions/destroy";
+		if (typeof FB !== 'undefined') {
+			$('#signout').click( function () {
+				$(this).attr('disabled', 'disabled');
+				FB.Connect.logout(function () {
+					window.location = "/lsd_sessions/destroy";
+				});
+				return false;
 			});
-            return false;
-        });
+			console.log('FB SDK initialized for LSD App.');
+		} else {
+			console.log('FB SDK not loaded.');
+		}
 
 	/*************************************************************************************/
 	//send generic email --footer icon	
