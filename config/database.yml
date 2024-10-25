@@ -23,3 +23,7 @@ production:
   database: lsd_production
   port: 3306
   timeout: 5000
+  encoding: utf8
+  username: root
+  password: 12345678
+  host: mysql
