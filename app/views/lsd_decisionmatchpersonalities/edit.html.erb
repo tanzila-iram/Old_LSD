@@ -1,128 +1,160 @@
-<%  form_tag lsd_decisionmatchpersonalities_path+"/"+@actualPersonality.to_s, :class=>"edit_lsd_decisionmatchpersonality", :id=>"edit_lsd_decisionmatchpersonality_"+@actualPersonality.to_s, :method=> :put do %>
-<%= hidden_field_tag :comeback, "0" %>
-<input type="hidden" id="dominant" name="lsd_decisionmatchpersonality[dmp_bestfit]" value="<%=@lsd_decisionmatchpersonality.dmp_bestfit%>" />
-<input type="hidden" id="alternative" name="lsd_decisionmatchpersonality[dmp_goodfit]" value="<%=@lsd_decisionmatchpersonality.dmp_goodfit%>" />
-<div id="content_2cols">
+<% form_tag lsd_decisionmatchpersonalities_path + "/" + @actualPersonality.to_s, :class => "edit_lsd_decisionmatchpersonality", :id => "edit_lsd_decisionmatchpersonality_" + @actualPersonality.to_s, :method => :put do %>
+  <%= hidden_field_tag :comeback, "0" %>
+  <input type="hidden" id="dominant" name="lsd_decisionmatchpersonality[dmp_bestfit]" value="<%= @lsd_decisionmatchpersonality.dmp_bestfit %>" />
+  <input type="hidden" id="alternative" name="lsd_decisionmatchpersonality[dmp_goodfit]" value="<%= @lsd_decisionmatchpersonality.dmp_goodfit %>" />
+
+  <div id="content_2cols">
     <div id="content_yellow">
       <div id="upcontent_orange">
-      	<div class="nav_title"><%=t 'section.Match_Personality.title_match_personality' %></div>
-	  	<div class="nav_buttons">
-			<a href="<%=new_lsd_decisionmatchsituation_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
-		</div>
-	</div>
+        <div class="nav_title"><%= t 'section.Match_Personality.title_match_personality' %></div>
+        <div class="nav_buttons">
+          <a href="<%= new_lsd_decisionmatchsituation_path %>">
+            <img src="/images/<%= session[:locale] %>/button_nav_back.gif" alt="<%= t 'navigation.back' %>" title="<%= t 'navigation.back_title' %>" />
+          </a>
+          <a href="#" onclick="$('#comeback').val(1);validate_submit();return false;">
+            <img src="/images/<%= session[:locale] %>/button_nav_save.gif" alt="<%= t 'navigation.come_back_later' %>" title="<%= t 'navigation.back_later_title' %>" />
+          </a>
+          <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;">
+            <img src="/images/<%= session[:locale] %>/button_nav_next.gif" alt="<%= t 'navigation.next' %>" title="<%= t 'navigation.next_title' %>" />
+          </a>
+        </div>
+      </div>
+
       <div class="note_orangesup_back">
-      <div class="space"></div>
-        <div class="note_orangesup"><%=t 'section.Match_Personality.txt_instructions_match_personality' %><br /></div>
-        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+        <div class="space"></div>
+        <div class="note_orangesup"><%= t 'section.Match_Personality.txt_instructions_match_personality' %><br /></div>
+        <div id="endcontent_orange">
+          <img src="/images/down-orange.jpg" alt=".." />
+        </div>
       </div>
-      <div class="space_12"></div>  
+
+      <div class="space_12"></div>
+
       <div class="note_yellow">
-        <table class="table_text"  width="660" border="0" align="center" cellpadding="0" cellspacing="4">
-		<tr>
-		  <td colspan="2">
-			<div id="check_dominant"></div>
-			<div id="check_alternative"></div>
-		  </td>
-		  <td width="128" height="28" align="center" valign="top"><img src="/images/icon-big-<%= @actualPersonality_dominant %>.gif" alt="Dominant" width="128" height="128" class="draggableitem dominanttype" id="<%= @actualPersonality_dominant %>2" />
-		    <div id="dom_tt" class="tt_left">
-		    <% @typedetails.each do |key,value| 	
-				if(key == @actualPersonality_dominant.to_s)
-					value.each do |typedetail| %>
-            <%=t "section.Personality.#{typedetail}" %><br />
-            <% 		end #end value.each 
-				end #end if
-			end #end typedetails.each %>
-			</div>
-			</td>
-		  <td align="center" valign="top">&nbsp;</td>
-		  <td width="128" align="center" valign="top"><img src="/images/icon-big-<%= @actualPersonality_alternative %>.gif" alt="Alternative" width="128" height="128" class="draggableitem alternativetype" id="<%= @actualPersonality_alternative %>2" />
-		    <div id="alt_tt" class="tt_right">
-			<% @typedetails.each do |key,value| 	
-				if(key == @actualPersonality_alternative.to_s)
-					value.each do |typedetail| %>
-            <%=t "section.Personality.#{typedetail}" %><br />
-            <% 		end #end value.each 
-				end #end if
-			end #end typedetails.each %>
-			</div>
-			</td>
-		  </tr>
-		<tr>
-          	<td width="32">&nbsp;</td>
+        <table class="table_text" width="660" border="0" align="center" cellpadding="0" cellspacing="4">
+          <tr>
+            <td colspan="2">
+              <div id="check_dominant"></div>
+              <div id="check_alternative"></div>
+            </td>
+            <td width="128" height="28" align="center" valign="top">
+              <img src="/images/icon-big-<%= @actualPersonality_dominant %>.gif" alt="Dominant" width="128" height="128" class="draggableitem dominanttype" id="<%= @actualPersonality_dominant %>2" />
+              <div id="dom_tt" class="tt_left">
+                <% @typedetails.each do |key, value| %>
+                  <% if key == @actualPersonality_dominant.to_s %>
+                    <% value.each do |typedetail| %>
+                      <%= t "section.Personality.#{typedetail}" %><br />
+                    <% end %>
+                  <% end %>
+                <% end %>
+              </div>
+            </td>
+            <td align="center" valign="top">&nbsp;</td>
+            <td width="128" align="center" valign="top">
+              <img src="/images/icon-big-<%= @actualPersonality_alternative %>.gif" alt="Alternative" width="128" height="128" class="draggableitem alternativetype" id="<%= @actualPersonality_alternative %>2" />
+              <div id="alt_tt" class="tt_right">
+                <% @typedetails.each do |key, value| %>
+                  <% if key == @actualPersonality_alternative.to_s %>
+                    <% value.each do |typedetail| %>
+                      <%= t "section.Personality.#{typedetail}" %><br />
+                    <% end %>
+                  <% end %>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td width="32">&nbsp;</td>
             <td width="338">&nbsp;</td>
-		  <td width="128" height="28" align="center" valign="middle" background="/images/end-icons.gif"><strong><%=t 'section.Match_Personality.title_dominant' %></strong></td>
-			<td width="10" align="center" valign="middle">&nbsp;</td>
-		  <td width="128" align="center" valign="middle" background="/images/end-icons.gif"><strong><%=t "section.Match_Personality.title_alternative" %></strong></td>
-		</tr>			
-        <%  i = 0		    
-			temp = Array.new
-			for alternative in @lsd_alternatives do 	
-			temp[i] = alternative.id
-			i = i + 1		
-			checkedD=""
-		    checkedA=""	
-		%>	
-		<tr>
-          	<td><img src="/images/icon<%=i%>.gif" alt=".." width="32" height="32" /></td>
-            <td class="whitetextbg2" align="center" style="height:26px" id="alternativename_<%=alternative.id%>"><%= alternative.da_name %></td>
-			<td align="center">
-				<% if @lsd_decisionmatchpersonality.dmp_bestfit == alternative.id %> 
-					<script type="text/javascript">
-						$('#check_dominant').html("<%= alternative.da_name %> <%=t 'section.Match_Personality.txt_dominant_checkphrase'%>");
-					</script>
-				<% checkedD="checked=\"checked\""
-				   end %>
-				<input type="checkbox" name="chb_dominant" id="dom_<%=alternative.id%>" class="chbclickimg chdominant" value="<%=alternative.id%>" <%=checkedD%> />
-			</td>
-			<td align="center">&nbsp;</td>
-			<td align="center">
-				<% if @lsd_decisionmatchpersonality.dmp_goodfit == alternative.id %>
-					<script type="text/javascript">
-						$('#check_alternative').html("<%= alternative.da_name %> <%=t 'section.Match_Personality.txt_alternative_checkphrase'%>");
-					</script>
-				<% checkedA="checked=\"checked\""
-				   end %>
-				<input type="checkbox" name="chb_alternative" id="alt_<%=alternative.id%>" class="chbclickimg chalternative" value="<%=alternative.id%>" <%=checkedA%> />
-			</td>
-		</tr>
-		 <% end 
-			checkedD=""
-		    checkedA="" 
-		%>
-		 <tr>
+            <td width="128" height="28" align="center" valign="middle" background="/images/end-icons.gif">
+              <strong><%= t 'section.Match_Personality.title_dominant' %></strong>
+            </td>
+            <td width="10" align="center" valign="middle">&nbsp;</td>
+            <td width="128" align="center" valign="middle" background="/images/end-icons.gif">
+              <strong><%= t "section.Match_Personality.title_alternative" %></strong>
+            </td>
+          </tr>
+
+          <% i = 0 %>
+          <% temp = Array.new %>
+          <% @lsd_alternatives.each do |alternative| %>
+            <% temp[i] = alternative.id %>
+            <% i += 1 %>
+            <% checkedD = "" %>
+            <% checkedA = "" %>
+            <tr>
+              <td>
+                <img src="/images/icon<%= i %>.gif" alt=".." width="32" height="32" />
+              </td>
+              <td class="whitetextbg2" align="center" style="height:26px" id="alternativename_<%= alternative.id %>">
+                <%= alternative.da_name %>
+              </td>
+              <td align="center">
+                <% if @lsd_decisionmatchpersonality.dmp_bestfit == alternative.id %>
+                  <script type="text/javascript">
+                    $('#check_dominant').html("<%= alternative.da_name %> <%= t 'section.Match_Personality.txt_dominant_checkphrase' %>");
+                  </script>
+                  <% checkedD = "checked=\"checked\"" %>
+                <% end %>
+                <input type="checkbox" name="chb_dominant" id="dom_<%= alternative.id %>" class="chbclickimg chdominant" value="<%= alternative.id %>" <%= checkedD %> />
+              </td>
+              <td align="center">&nbsp;</td>
+              <td align="center">
+                <% if @lsd_decisionmatchpersonality.dmp_goodfit == alternative.id %>
+                  <script type="text/javascript">
+                    $('#check_alternative').html("<%= alternative.da_name %> <%= t 'section.Match_Personality.txt_alternative_checkphrase' %>");
+                  </script>
+                  <% checkedA = "checked=\"checked\"" %>
+                <% end %>
+                <input type="checkbox" name="chb_alternative" id="alt_<%= alternative.id %>" class="chbclickimg chalternative" value="<%= alternative.id %>" <%= checkedA %> />
+              </td>
+            </tr>
+          <% end %>
+
+          <tr>
             <td></td>
-			<td align="center" class="personalitymatch_neither" id="alternativename_0"><%=t 'navigation.opt_neither'%></td>
-			<td align="center">
-				<% if @lsd_decisionmatchpersonality.dmp_bestfit == 0 %> 
-					<script type="text/javascript">
-						$('#check_dominant').html("");
-					</script>
-				<% checkedD="checked=\"checked\""
-				   end %>
-				<input type="checkbox" name="chb_dominant" id="dom_0" class="chbclickimg chdominant" value="0" <%=checkedD%> />
-			</td>
-			<td align="center">&nbsp;</td>
-			<td align="center">
-				<% if @lsd_decisionmatchpersonality.dmp_goodfit == 0 %>
-					<script type="text/javascript">
-						$('#check_alternative').html("");
-					</script>
-				<% checkedA="checked=\"checked\""
-				   end %>
-				<input type="checkbox" name="chb_alternative" id="alt_0" class="chbclickimg chalternative" value="0" <%=checkedA%> />
-			</td>
-		</tr>
+            <td align="center" class="personalitymatch_neither" id="alternativename_0"><%= t 'navigation.opt_neither' %></td>
+            <td align="center">
+              <% if @lsd_decisionmatchpersonality.dmp_bestfit == 0 %>
+                <script type="text/javascript">
+                  $('#check_dominant').html("");
+                </script>
+                <% checkedD = "checked=\"checked\"" %>
+              <% end %>
+              <input type="checkbox" name="chb_dominant" id="dom_0" class="chbclickimg chdominant" value="0" <%= checkedD %> />
+            </td>
+            <td align="center">&nbsp;</td>
+            <td align="center">
+              <% if @lsd_decisionmatchpersonality.dmp_goodfit == 0 %>
+                <script type="text/javascript">
+                  $('#check_alternative').html("");
+                </script>
+                <% checkedA = "checked=\"checked\"" %>
+              <% end %>
+              <input type="checkbox" name="chb_alternative" id="alt_0" class="chbclickimg chalternative" value="0" <%= checkedA %> />
+            </td>
+          </tr>
         </table>
-		<input type="hidden" name="lsd_decisionmatchpersonality[dmp_poorfit]" value="<%=temp.join(":")%>" />
+        <input type="hidden" name="lsd_decisionmatchpersonality[dmp_poorfit]" value="<%= temp.join(":") %>" />
       </div>
-        <div class="note_inf_yellow"></div>
+
+      <div class="note_inf_yellow"></div>
       <div class="space_12"></div>
     </div>
+
     <div id="endcontent_yellow">
-	  	<div class="nav_buttons_bottom">
-			<a href="<%=new_lsd_decisionmatchsituation_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Match_Activities.title_match_activities' %> -->
-		</div>
+      <div class="nav_buttons_bottom">
+        <a href="<%= new_lsd_decisionmatchsituation_path %>">
+          <img src="/images/<%= session[:locale] %>/button_nav_back.gif" alt="<%= t 'navigation.back' %>" title="<%= t 'navigation.back_title' %>" />
+        </a>
+        <a href="#" onclick="$('#comeback').val(1);validate_submit();return false;">
+          <img src="/images/<%= session[:locale] %>/button_nav_save.gif" alt="<%= t 'navigation.come_back_later' %>" title="<%= t 'navigation.back_later_title' %>" />
+        </a>
+        <a href="#" onclick="$('#comeback').val(0);validate_submit();return false;">
+          <img src="/images/<%= session[:locale] %>/button_nav_next.gif" alt="<%= t 'navigation.next' %>" title="<%= t 'navigation.next_title' %>" />
+        </a>
+      </div>
     </div>
   </div>
-
 <% end %>
