@@ -315,27 +315,38 @@
         <table width="700" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#dbb10c">
           <tr>
             <td width="20" align="center" bgcolor="#FFFFFF">1</td>
-            <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %> <img src="/images/small_red_star.gif" width="15" height="15" border="0" /> </td>
-            <td align="left" width="350" bgcolor="#FFFFFF"><img src="/images/Line_table.jpg" width="<%= ((@min_to_max[@min_to_max.size-1][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" /></td>
-            <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@min_to_max[@min_to_max.size-1][1], :precision => 2, :separator => '.')%></td>
+            <td bgcolor="#FFFFFF">
+              <%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %>
+              <img src="/images/small_red_star.gif" width="15" height="15" border="0" />
+            </td>
+            <td align="left" width="350" bgcolor="#FFFFFF">
+              <img src="/images/Line_table.jpg" width="<%= ((@min_to_max[@min_to_max.size-1][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" />
+            </td>
+            <td align="center" bgcolor="#FFFFFF">
+              <%= number_with_precision(@min_to_max[@min_to_max.size-1][1], :precision => 2, :separator => '.') %>
+            </td>
           </tr>
-         <%  i = 1			   
-            (@min_to_max.size-2).downto(0) do |alternative| 
-            i = i + 1
-          %>	
-          <tr>
-            <td width="20" align="center" bgcolor="#FFFFFF"><%=i%></td>
-            <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[alternative][0]}"] %></td>
-            <td align="left" width="350" bgcolor="#FFFFFF"><img src="/images/Line_table.jpg" width="<%= ((@min_to_max[alternative][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" /></td>
-            <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@min_to_max[alternative][1], :precision => 2, :separator => '.')%></td>
-          </tr>
-		      <% end %>
+          <% i = 1 %>			   
+          <% (@min_to_max.size-2).downto(0) do |alternative| %>
+            <% i = i + 1 %>	
+            <tr>
+              <td width="20" align="center" bgcolor="#FFFFFF"><%= i %></td>
+              <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[alternative][0]}"] %></td>
+              <td align="left" width="350" bgcolor="#FFFFFF">
+                <img src="/images/Line_table.jpg" width="<%= ((@min_to_max[alternative][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" />
+              </td>
+              <td align="center" bgcolor="#FFFFFF">
+                <%= number_with_precision(@min_to_max[alternative][1], :precision => 2, :separator => '.') %>
+              </td>
+            </tr>
+          <% end %>
         </table>
-        </div>
+      </div>
+      <div class="space"></div>
+      <div class="note_yellow">
         <% if(@tools.size > 1)
           i=1
         %>
-        <br />
         <table width="700" border="0" align="center" cellpadding="0" cellspacing="0">
           <tr>
             <td height="20" valign="top"><strong><%=t 'section.Summary_Analytics.title_result_by_tool'%></strong></td>
@@ -375,7 +386,7 @@
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.')%></td>
           </tr>
           <%   i = i+1
-            end #end include chk_selectedtools_myscores %>
+            end  %>
           <% if @tools.include?("chk_selectedtools_mylifematch") %>
           <tr>
             <td align="center" bgcolor="#FFFFFF"><%=i%></td>
@@ -396,7 +407,7 @@
 			      <% end %>
           </tr>
           <%   i = i+1
-          end #end include chk_selectedtools_mylifematch %>
+          end  %>
 		       <% if @tools.include?("chk_selectedtools_mypointsofview") %>
           <tr>
             <td align="center" bgcolor="#FFFFFF"><%=i%></td>
@@ -416,7 +427,7 @@
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.')  %></td>
 			      <% end %>
           </tr>
-          <% end #end include chk_selectedtools_mypointsofview %>
+          <% end  %>
           <tr>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td bgcolor="#FFFFFF"><strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
@@ -431,6 +442,7 @@
           </tr>
         </table>
         <% end %>
+      </div>
       <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
 	  <div  id="btn_view_detail">
       <div class="note_yellow6">
@@ -446,7 +458,7 @@
 	 	  <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt=".." width="720" height="10" /></div>
 	    <div class="space"></div>
 	  </div>	  	
-<% else #more than one tool %>
+<% else  %>
 	  </div>	  
  	  <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
 <% end %>
@@ -1038,9 +1050,8 @@
 </map>-->
   
 <script type="text/javascript">
-//<!--
 	$(document).ready(function() {
-                <% if @lsd_decision.d_public.to_i == 2 #|| @lsd_decision.d_useragree.to_i == 2 %>
+                <% if @lsd_decision.d_public.to_i == 2 %>
                   $("a:not(:radio)").click(function() {
                     window.location='<%= lsd_decisions_path+"/show/decisionsummary#upcontent_orange" %>';
                     $('#alert_nextbutton').jqm({
@@ -1238,5 +1249,4 @@
           else
             alert("<%=t 'Alerts.txt_decision_share'%>");*/
         }
-//-->
 </script>
