@@ -114,7 +114,9 @@ class LsdSessionsController < ApplicationController
           redirect_to lsd_users_path+'/show/activatemessage'
         end #end if logged
       else #no login
-
+        if self.current_lsd_user.nil?
+          flash[:alert] = "User does not exist. Please check your login credentials or Register."
+        end        
          #----new jucachap
          if params[:disp] == "iphone"
             render :text => "{ \"result\" : [ { \"status\" : \"500\" } ] }", :status => "500"

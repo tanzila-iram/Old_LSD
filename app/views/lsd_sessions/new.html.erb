@@ -1,6 +1,19 @@
 <% form_tag lsd_session_path, :id=>"new_lsd_session1"  do %>
 <div id="content_internal">
   <div class="upcontent_yellow2"><%=t 'section.Login.title_new_users' %></div>
+  <% if flash[:alert] %>
+  <div class="errorExplanation" id="alertError">
+    <h2><%= t 'section.Login.alert_error_title' %></h2>
+    <p><%= flash[:alert] %></p>
+  </div>
+  <script type="text/javascript">
+    $(document).ready(function() {
+      $('#alertError').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+      $('#alertError').jqmShow();
+    });
+  </script>
+<% end %>
+
   <div id="content_green2">
     <div id="upcontent_green2"><%=@pagetitle%></div>
     <div class="note_green2">

@@ -24,26 +24,26 @@
               <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_education" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0  ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+             <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0  ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>
+				<% end  %>
+  			  <% end %>
 			</td>
 	        <td width="50%" align="left" valign="top">				
 			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_work_business'%>	</div>
                <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_work_business" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+              <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+             <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>			  
+				<% end  %>
+  			  <% end %>			  
 			</td>
           </tr>
 		  <tr>
@@ -52,26 +52,26 @@
               <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_financial" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+             <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>
+				<% end  %>
+  			  <% end  %>
 			</td>
 	        <td width="50%" align="left" valign="top">				
 			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_life_family_friends'%> </div>
                <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_life_family_friends" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+             <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>			  
+				<% end  %>
+  			  <% end  %>			  
 			</td>
           </tr>
 		  <tr>
@@ -80,26 +80,26 @@
               <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_purchase" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+              <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>
+				<% end  %>
+  			  <% end  %>
 			</td>
 	        <td width="50%" align="left" valign="top">				
 			   <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_health'%> </div>
                <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_health" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+              <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>			  
+				<% end  %>
+  			  <% end  %>			  
 			</td>
           </tr>
 		  <tr>
@@ -108,26 +108,26 @@
               <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_leisure" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+              <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>
+				<% end  %>
+  			  <% end  %>
 			</td>
 	        <td width="50%" align="left" valign="top"> 
 			  <div class="checklist_category_key"><%=t 'pages.Checklists.txt_category_opt_student'%></div>
               <% for checklist in @lsd_checklists %>
 			    <% if checklist.category_key == "opt_student" %>
 				  	<% if (!session[:user_id].nil?) %>
-                                            <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+              <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
 					<% else %>
-                                            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-					<% end #end if session %>
+            <%= link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
+					<% end  %>
 					<br />
-				<% end #end if categoy_key %>
-  			  <% end #end for %>
+				<% end  %>
+  			  <% end  %>
 			</td>
           </tr>
           <tr>
@@ -139,10 +139,10 @@
                         <%= link_to checklist.locale, new_lsd_decision_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
                     <% else %>
                         <%=link_to checklist.locale, new_lsd_session_path+"?ch=#{checklist.id}" %> &nbsp; <%= checklist[:count] == 0 ? "" : (link_to "("+checklist[:count].to_s+")", {:controller => 'online-simon-community', :action => 'decisions', :pdid => checklist[:pdid].id}) %>
-                    <% end #end if session %>
+                    <% end  %>
                   <br />
-                  <% end #end if categoy_key %>
-                <% end #end for %>
+                  <% end  %>
+                <% end  %>
               </td>
               <td width="50%" align="left" valign="top"> </td>
           </tr>

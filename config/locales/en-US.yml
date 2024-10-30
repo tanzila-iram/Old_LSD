@@ -320,6 +320,7 @@
       txt_msg_login: "Enter your e-mail address and password"
       txt_msg_checksession: "You must Sign in to see this page!"      
       txt_remember_me: "Remember me on this computer"
+      alert_error_title: "User Not Found"
     Personal_information:
       title_personal_information:  "Personal Information (Required)"
       lbl_firstname:  "First Name"
