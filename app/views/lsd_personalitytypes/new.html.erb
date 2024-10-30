@@ -158,40 +158,78 @@
 <% end %>
 <script type="text/javascript">
 	$(document).ready(function() {
+		// Hide elements with class 'trhide' on page load
 		$('.trhide').hide();
-		$(".draggableitem").draggable({helper: 'clone'});
+		
+		// Make elements with class 'draggableitem' draggable with a custom helper clone
+		$(".draggableitem").draggable({
+			helper: function() {
+				// Clone the dragged item and create a helper element
+				var clone = $(this).clone();
+				clone.css({
+					'width': $(this).width(),
+					'height': $(this).height()
+				});
+				return clone;
+			},
+			start: function(event, ui) {
+				// Ensure the helper has absolute positioning
+				ui.helper.css('position', 'absolute');
+			},
+			drag: function(event, ui) {
+				// Adjust the helper's position to follow the cursor exactly
+				ui.position.left = event.clientX - (ui.helper.width() / 2);
+				ui.position.top = event.clientY - (ui.helper.height() / 2);
+			}
+		});
+
+		// Make elements with class 'dropcontainer' droppable
 		$(".dropcontainer").droppable({
 			accept: ".draggableitem",
 			activeClass: 'dropcontainer-active',
 			hoverClass: 'dropcontainer-hover',
 			drop: function(ev, ui) {
+				var droppedItemId = $(ui.draggable).attr('id');
+				var imgSrc = '/images/icon-big-' + droppedItemId + '.gif';
+
 				if ($(this).is('#cont_dominant')) {
-					$(this).html("<img src='/images/icon-big-"+ $(ui.draggable).attr('id') +".gif' alt='dominant' />");
-					$("#dominanttype").val($(ui.draggable).attr('id'));
-					if($('#alternativetype').val() == $("#dominanttype").val()) {
+					$(this).html("<img src='" + imgSrc + "' alt='dominant' />");
+					$("#dominanttype").val(droppedItemId);
+
+					// Check if the selected dominant type is the same as the alternative type
+					if ($('#alternativetype').val() == droppedItemId) {
 						$('#cont_alternative').html("");
 						$("#alternativetype").val('');
 					}
 				} else {
-					$(this).html("<img src='/images/icon-big-"+ $(ui.draggable).attr('id') +".gif' alt='alternative' />");
-					$("#alternativetype").val($(ui.draggable).attr('id'));
-					if($('#alternativetype').val() == $("#dominanttype").val()) {
+					$(this).html("<img src='" + imgSrc + "' alt='alternative' />");
+					$("#alternativetype").val(droppedItemId);
+
+					// Check if the selected alternative type is the same as the dominant type
+					if ($('#alternativetype').val() == $("#dominanttype").val()) {
 						$('#cont_dominant').html("");
 						$("#dominanttype").val('');
 					}
 				}
 			}
 		});
+
+		// Apply custom corner styling using the 'corners' plugin
 		$('#endcontent_orange2').corners("bottom 9px");
+
+		// Set the help dialog text using Rails i18n translation
 		$('#helpdialog').find('p').html("<%=t 'Helpdialog.personality_type'%>");
 	});
 
+	// Validate the form submission to ensure that both personality types are selected
 	function validate_submit() {
-		if($('#dominanttype').val() != '' && $('#alternativetype').val() != '')
+		if ($('#dominanttype').val() != '' && $('#alternativetype').val() != '') {
 			$('#new_lsd_personalitytype').trigger('submit');
-		else
+		} else {
 			alert("<%=t 'Alerts.txt_must_select_personality' %>");
+		}
 		return false;
 	}
 </script>
+
 
