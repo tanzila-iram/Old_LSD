@@ -143,11 +143,11 @@
 					</td>
 					<td width="14"></td>
                                         <!--<td width="500"></td>-->
-			<% 	 	 	end #for   %>
+			<% 	 	 	end    %>
 					<td id="tietextfor_alltools" style="display:none"><%=t 'section.Summary_Analytics.txt_tietext_alltools'%></td>
 			<%
-					end #end if check all
-			    else
+					end %>
+			   <% else
 			%>
 			&nbsp;
 			<%
@@ -270,28 +270,39 @@
         <table width="690" border="0" align="center" cellpadding="3" cellspacing="1" bgcolor="#dbb10c">
           <tr>
             <td width="20" align="center" bgcolor="#FFFFFF">1</td>
-            <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %> <img src="/images/small_red_star.gif" width="15" height="15" border="0" /> </td>
-            <td align="left" width="350" bgcolor="#FFFFFF"><img src="/images/Line_table.jpg" width="<%= ((@min_to_max[@min_to_max.size-1][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" /></td>
-            <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@min_to_max[@min_to_max.size-1][1], :precision => 2, :separator => '.')%></td>
+            <td bgcolor="#FFFFFF">
+              <%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %>
+              <img src="/images/small_red_star.gif" width="15" height="15" border="0" />
+            </td>
+            <td align="left" width="350" bgcolor="#FFFFFF">
+              <img src="/images/Line_table.jpg" width="<%= ((@min_to_max[@min_to_max.size-1][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" />
+            </td>
+            <td align="center" bgcolor="#FFFFFF">
+              <%= number_with_precision(@min_to_max[@min_to_max.size-1][1], :precision => 2, :separator => '.') %>
+            </td>
           </tr>
-         <%  i = 1			   
-			   (@min_to_max.size-2).downto(0) do |alternative| 
-				i = i + 1
-		  %>	
-          <tr>
-            <td width="20" align="center" bgcolor="#FFFFFF"><%=i%></td>
-            <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[alternative][0]}"] %></td>
-            <td align="left" width="350" bgcolor="#FFFFFF"><img src="/images/Line_table.jpg" width="<%= ((@min_to_max[alternative][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" /></td>
-            <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@min_to_max[alternative][1], :precision => 2, :separator => '.')%></td>
-          </tr>
-		  <% end %>
+          <% i = 1 %>			   
+          <% (@min_to_max.size-2).downto(0) do |alternative| %>
+            <% i = i + 1 %>	
+            <tr>
+              <td width="20" align="center" bgcolor="#FFFFFF"><%= i %></td>
+              <td bgcolor="#FFFFFF"><%= @name["#{@min_to_max[alternative][0]}"] %></td>
+              <td align="left" width="350" bgcolor="#FFFFFF">
+                <img src="/images/Line_table.jpg" width="<%= ((@min_to_max[alternative][1] * @max_bar_size_new)/@dividedby).round %>%" height="15" />
+              </td>
+              <td align="center" bgcolor="#FFFFFF">
+                <%= number_with_precision(@min_to_max[alternative][1], :precision => 2, :separator => '.') %>
+              </td>
+            </tr>
+          <% end %>
         </table>
-
-<% if(@tools.size > 1) 
-	i=1
-%>
-		<br />   
-		<table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
+      </div>
+      <div class="space"></div>
+      <div class="note_yellow">
+        <% if(@tools.size > 1) 
+          i=1
+        %>
+		    <table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
           <tr>
             <td><strong><%=t 'section.Summary_Analytics.title_result_by_tool'%></strong></td>
           </tr>
@@ -302,58 +313,58 @@
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td align="center" bgcolor="#FFFFFF">
             	<img src="/images/small_red_star.gif" width="15" height="15" border="0" /><strong><%= @name["#{@min_to_max[@min_to_max.size-1][0]}"] %></strong>
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td align="center" bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-2][0]}"] %></td>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
-			<% if @min_to_max.size-3 >= 0 %>
+			      <% if @min_to_max.size-3 >= 0 %>
             <td align="center" bgcolor="#FFFFFF"><%= @name["#{@min_to_max[@min_to_max.size-3][0]}"] %></td>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
-			<% end %>
+			      <% end %>
           </tr>
-		  <% if @tools.include?("chk_selectedtools_myscores") && (@factorsSort.size>0 && @factorsScore.size>0) %>
+		      <% if @tools.include?("chk_selectedtools_myscores") && (@factorsSort.size>0 && @factorsScore.size>0) %>
           <tr>
             <td align="center" bgcolor="#FFFFFF"><%=i%></td>
             <td bgcolor="#FFFFFF"><%=t 'Breadcrumbs.decision_scorefactors'%><!-- <%=number_with_precision(@factorsScore["percentage"], :precision=>2)%>%--></td>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-1][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.')%></td>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.')%></td>
-			<% if @min_to_max.size-3 >= 0 %>
+			      <% if @min_to_max.size-3 >= 0 %>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.')%></td>
-			<% end %>
+			      <% end %>
           </tr>
-		  <%   i = i+1 
-			 end #end include chk_selectedtools_myscores %>
-		  <% if @tools.include?("chk_selectedtools_mylifematch") %>
+          <%   i = i+1 
+          end  %>
+		      <% if @tools.include?("chk_selectedtools_mylifematch") %>
           <tr>
             <td align="center" bgcolor="#FFFFFF"><%=i%></td>
             <td bgcolor="#FFFFFF"><%=t 'Breadcrumbs.decision_lifematch'%><!--  <%=number_with_precision(@lifematch["percentage"], :precision=>2)%>% --></td>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-1][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.')%></td>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
             </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.')%></td>
-			<% if @min_to_max.size-3 >= 0 %>
+			      <% if @min_to_max.size-3 >= 0 %>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@lifematch["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
             </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.')%></td>
-			<% end %>
+			      <% end %>
           </tr>
-		  <%   i = i+1 
-			 end #end include chk_selectedtools_mylifematch %>
-		  <% if @tools.include?("chk_selectedtools_mypointsofview") %>
+          <%   i = i+1 
+          end %>
+		      <% if @tools.include?("chk_selectedtools_mypointsofview") %>
           <tr>
             <td align="center" bgcolor="#FFFFFF"><%=i%></td>
             <td bgcolor="#FFFFFF"><%=t 'Breadcrumbs.decision_pointsofview'%><!--  <%=number_with_precision(@pointsofView["percentage"],:precision=>2)%>% --></td>
@@ -363,16 +374,16 @@
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-1][0]}"], :precision => 2, :separator => '.')%></td>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
-			</td>
+			      </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-2][0]}"], :precision => 2, :separator => '.')%></td>
-			<% if @min_to_max.size-3 >= 0 %>
+			      <% if @min_to_max.size-3 >= 0 %>
             <td align="left" width="100" bgcolor="#FFFFFF">
             	<img src="/images/Line_table.jpg" width="<%= ((@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"]*@max_bar_size_new)/@dividedby).round %>%" height="15" />
             </td>
             <td align="center" bgcolor="#FFFFFF"><%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.')  %></td>
-			<% end %>
+			      <% end %>
           </tr>
-		  <% end #end include chk_selectedtools_mypointsofview %>
+		      <% end %>
           <tr>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td bgcolor="#FFFFFF"><strong><%=t 'section.Summary_Analytics.txt_total_points'%></strong></td>
@@ -380,10 +391,10 @@
             <td align="center" bgcolor="#FFFFFF"><strong><%=number_with_precision((@total_scores[0]+@total_life[0]+@total_points[0]), :precision => 2, :separator => '.')%></strong></td>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td align="center" bgcolor="#FFFFFF"><strong><%=number_with_precision((@total_scores[1]+@total_life[1]+@total_points[1]), :precision => 2, :separator => '.')%></strong></td>
-			<% if @min_to_max.size-3 >= 0 %>
+			      <% if @min_to_max.size-3 >= 0 %>
             <td align="center" bgcolor="#FFFFFF">&nbsp;</td>
             <td align="center" bgcolor="#FFFFFF"><strong><%=number_with_precision((@total_scores[2]+@total_life[2]+@total_points[2]), :precision => 2, :separator => '.')%></strong></td>
-			<% end %>
+			      <% end %>
           </tr>
         </table>
       </div>
@@ -403,7 +414,7 @@
 	      <div class="space"></div>
 	  </div>
 <% end %>	  
-<% else #more than one tool %>
+<% else  %>
 	  </div>
  	  <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
 <% end %>
@@ -418,8 +429,7 @@
 		jQuery('#view_detail').show(); 
 	</script>
 <% end %>
-	  <% # ------------------------------------------------------------------------------------------------------------------------------ 
-		if( (@alltools==1 || @tools.include?("chk_selectedtools_myscores")) && (@factorsSort.size>0 && @factorsScore.size>0) ) %>
+		<% if( (@alltools==1 || @tools.include?("chk_selectedtools_myscores")) && (@factorsSort.size>0 && @factorsScore.size>0) ) %>
       <div class="space"></div>
 	  <div class="note_yellow">
 	    <table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
@@ -489,10 +499,8 @@
         </table>               
       </div>
       <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
-	  <% end #end if scores is a selected tool 
-		# ------------------------------------------------------------------------------------------------------------------------------
-	    if( @alltools==1 || @tools.include?("chk_selectedtools_mylifematch")) 
-	  %>
+	  <% end %> 
+	   <% if( @alltools==1 || @tools.include?("chk_selectedtools_mylifematch")) %>
          <div class="space"></div>
       <div class="note_yellow">
         <table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
@@ -610,10 +618,8 @@
         </table>        
       </div>
       <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
-	  <% end # end if life match is a selected tool 
-		# ------------------------------------------------------------------------------------------------------------------------------
-		 if( @alltools==1 || @tools.include?("chk_selectedtools_mypointsofview")) 
-	  %>
+	  <% end %>
+    <% if( @alltools==1 || @tools.include?("chk_selectedtools_mypointsofview")) %>
       <div class="space"></div>
       <div class="note_yellow">
         <table width="690" border="0" align="center" cellpadding="4" cellspacing="0">
@@ -731,7 +737,7 @@
         </table>        
       </div>
       <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
-	  <% end #end if points of view is a selected tool %>
+	  <% end  %>
 	  
 	  <% if(@tools.size > 1) %>
 	  <div id="btn_close_detail">
@@ -746,7 +752,7 @@
 	      </div>
 	 	  <div class="note_inf_yellow"><img src="/images/down-yellow.jpg" alt="" width="720" height="10" /></div>
 	  </div>
-	  <% end #@tools.size for close btn %>
+	  <% end  %>
     </div>	
 <% end %>
       <!-- space -->
@@ -930,6 +936,7 @@
                 <%=link_to image_tag("/images/#{session[:locale]}/button_nav_back_r.gif", :alt =>  "#{t 'navigation.back'}"), :action => 'helpothers', :controller => 'pages'%>
         </div>
     </div>
+  </div>
 </div>
 
 <!-- bb -->
