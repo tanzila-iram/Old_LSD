@@ -13,7 +13,6 @@
 <%= javascript_include_tag '/javascripts/jquery.ui.widgets.js' %>
 <%= javascript_include_tag '/javascripts/jquery.ui.interaction.js' %>
 <%= javascript_include_tag '/javascripts/jquery.jqmodal.js' %>
-<%= javascript_include_tag 'help-link-modal.js' %>
 
 <!-- js for fbconnect -->
 <script src="http://static.ak.connect.facebook.com/js/api_lib/v0.4/FeatureLoader.js.php/<%= (I18n.locale == "en-US" ? "en_US" : "en_US") %>" type="text/javascript"></script>
@@ -70,47 +69,88 @@ function validate_submit() {
 <body>
 <div id="head">
 	  <div id="language">
-		<table border="0" align="right" cellspacing="0" cellpadding="0">
-  		<tr>
-                <td class="social_links" style="color:#027399"><%=t 'topbar.share_buttons'%></td>
-                <td class="social_links"><a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()"><img src="/images/icon-facebook-small.gif" alt="facebook" /></a></td>
-                <td class="social_links"><a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new"><img src="/images/icon-twitter-small.gif" alt="twitter" /></a></td>
-                <td class="social_links"><a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new"><img src="/images/icon-delicious-small.gif" alt="delicious" /></a></td>
-                <td class="social_links"><a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new"><img src="/images/icon-digg-small.gif" alt="digg" /></a></td>
-                <td class="social_links_last"><a class="icon_gemail_class" href="#" id="icon_gemail_top"><img src="/images/icon-email-small.gif" alt="email" /></a></td>
-    	 <td>
-    	<% other_locales = LOCALES_AVAILABLE.clone()
-		   other_locales.delete("#{session[:locale]}")
-			form_tag "", :id=>"change_language", :method=>:get do %>
-		<%= hidden_field_tag :locale %>
-		  	<% 	for locale in other_locales do %>		
-				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
-			<% 	end 
-			  end %>
-		 </td>
-         <td><span class="line-header">|</span>&nbsp;&nbsp;
-        	<% if (session[:user_id].nil?)  %>
-	        <%=t 'topbar.already_member'%><a href="#" class="text" onclick="void(toggle_loginbox());"><img src="/images/icon_sing.gif" border="0">&nbsp;<%=t 'topbar.sign_in' %></a>
-                <span class="line-header">|</span>
-                  <!--facebook-connect-->
-                  <div class="light">
-                    <fb:login-button size="medium" background="light" length="short"  onlogin="auth_using_fb();"></fb:login-button>
-                  </div>
-                  <span class="line-header">|</span>
-                  <a href="<%= new_lsd_user_path %>" class="text"><img src="/images/icon_register.gif" border="0">&nbsp;<%=t 'topbar.register' %></a>
-		<% else %>
-        	<a href="<%=edit_lsd_userprofile_path(session[:user_id])%>" class="text"><img src="/images/icon_sing.gif" border="0">&nbsp;<%= session[:user_publicname] %></a>
-			<span class="line-header">|</span>
-	        <a href="<%= lsd_lifeprofiles_path+'/show' %>" class="text"><img src="/images/icon_mylife.gif" border="0">&nbsp;<%=t 'topbar.my_life_profile' %></a>          
-		</td>
-         <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
-				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
-			<% end %>	  
-		<% end %>  
-		</td>
-  	  </tr>
-	 </table>
-    </div>
+    <table border="0" align="right" cellspacing="0" cellpadding="0">
+      <tr>
+        <td class="social_links" style="color:#027399"><%= t 'topbar.share_buttons' %></td>
+        <td class="social_links">
+          <a href="http://www.facebook.com/share.php?u=<url>" onclick="return fbs_click()">
+            <img src="/images/icon-facebook-small.gif" alt="facebook" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://twitter.com/home?status=Let Simon Decide - Decision making site - www.letsimondecide.com" target="_new">
+            <img src="/images/icon-twitter-small.gif" alt="twitter" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://del.icio.us/post?url=http://www.letsimondecide.com/&title=Let+Simon+Decide,+Decisions+Made+Easy" target="_new">
+            <img src="/images/icon-delicious-small.gif" alt="delicious" />
+          </a>
+        </td>
+        <td class="social_links">
+          <a href="http://www.digg.com/submit?phase=2&url=http://www.letsimondecide.com/" target="_new">
+            <img src="/images/icon-digg-small.gif" alt="digg" />
+          </a>
+        </td>
+        <td class="social_links_last">
+          <a class="icon_gemail_class" href="#" id="icon_gemail_top">
+            <img src="/images/icon-email-small.gif" alt="email" />
+          </a>
+        </td>
+        <td>
+          <% other_locales = LOCALES_AVAILABLE.clone() %>
+          <% other_locales.delete("#{session[:locale]}") %>
+          <% form_tag "", :id => "change_language", :method => :get do %>
+            <%= hidden_field_tag :locale %>
+            <% other_locales.each do |locale| %>
+              <a href="#" onclick="$('#locale').val('<%= locale %>');$('#change_language').trigger('submit');" class="textnone">
+                <%= t "topbar.#{locale}" %> <img src="/images/arrow_down.gif" />
+              </a>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+          <span class="line-header">|</span>&nbsp;&nbsp;
+          <% if session[:user_id].nil? %>
+            <%= t 'topbar.already_member' %>
+            <a href="#" class="text" onclick="void(toggle_loginbox());">
+              <img src="/images/icon_sing.gif" border="0" />&nbsp;<%= t 'topbar.sign_in' %>
+            </a>
+            <span class="line-header">|</span>
+            <!--facebook-connect-->
+            <div class="light">
+              <fb:login-button size="medium" background="light" length="short" onlogin="auth_using_fb();"></fb:login-button>
+            </div>
+            <span class="line-header">|</span>
+            <a href="<%= new_lsd_user_path %>" class="text">
+              <img src="/images/icon_register.gif" border="0" />&nbsp;<%= t 'topbar.register' %>
+            </a>
+          <% else %>
+            <a href="<%= edit_lsd_userprofile_path(session[:user_id]) %>" class="text">
+              <img src="/images/icon_sing.gif" border="0" />&nbsp;<%= session[:user_publicname] %>
+            </a>
+            <span class="line-header">|</span>
+            <a href="<%= lsd_lifeprofiles_path + '/show' %>" class="text">
+              <img src="/images/icon_mylife.gif" border="0" />&nbsp;<%= t 'topbar.my_life_profile' %>
+            </a>
+        </td>
+        <td>
+          <% form_tag lsd_session_path, :id => "delete_lsd_session", :method => :delete do %>
+            <input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%= t 'navigation.logout' %>" />
+          <% end %>
+        <% end %>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div id="simon">
+    <img src="/images/simon.gif" alt="logo let simon decide decision making" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" />
+  </div>
+  <div id="header_left">
+    <div id="logo">
+      <a href="/">
+        <img src="/images/logo-let-simon-decide_<%= I18n.locale %>.gif" alt="let simon decide decision making" width="361" height="62" border="0" />
+      </a>
     <img src="/images/exclamation_mark.gif" id="excmark" alt="<%= t 'topbar.simon_tip_exclamation' %>" onclick="toggle_simon_tooltip();" />
     <div id="simon_tooltip">
       <div><%= t "section.SimonBubble.#{@simonBubbleSays}" %></div>
