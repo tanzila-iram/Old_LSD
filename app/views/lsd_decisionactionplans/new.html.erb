@@ -50,7 +50,7 @@
 				<td><strong><%=t 'section.Action_Plan.txt_status' %></strong></td>
               </tr>
               <tr>
-				<td><strong>1.</strong><%= f.text_field :ap_what, 'class'=>"required", 'size'=>"30", 'maxlength'=>"35" %></td>
+				<td><strong>1.</strong><%= f.text_field :ap_what, 'class'=>"required", 'size'=>"26", 'maxlength'=>"35" %></td>
 				<td class="dpiv_separator"></td>
 				<td><%= f.text_field :ap_who, 'class'=>"required", 'size'=>"15" %></td>
 				<td class="dpiv_separator"></td>
@@ -63,7 +63,7 @@
               </tr>
 			  <% (2..10).each do |i| %>
               <tr<% if(i > 5) %> class="activity_<%=(i-5) %>" style="display: none;"<% end %>>
-				<td><strong><%=i %>.</strong><input name="what<%=i %>" type="text" id="what<%=i %>" size="30" maxlength="35" /></td>
+				<td><strong><%=i %>.</strong><input name="what<%=i %>" type="text" id="what<%=i %>" size="26" maxlength="35" /></td>
 				<td class="dpiv_separator"></td>
 				<td><input name="who<%=i %>" type="text" id="who<%=i %>" size="15" /></td>
 				<td class="dpiv_separator"></td>
