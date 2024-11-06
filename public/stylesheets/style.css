@@ -4631,9 +4631,10 @@ em{
 	color: #027399;
 	width: 158px;
 	background: no-repeat top #daeaf1;
-	border-left: 1px solid #bbdee8;
-	border-right: 1px solid #bbdee8;
-	padding: 1px 5px;
+	border: 1px solid #bbdee8;
+	padding: 1px 2.5px;
+	margin-top: 20px;
+	border-radius: 9px;
 }
 #facebook_sidebar{
 	margin-top: 55px;
@@ -4850,6 +4851,12 @@ background: url(/images/update_user_green_white_end.gif) no-repeat bottom;
 
 .messagelike_show {
    height: 12px;
+}
+
+.lsd_decisioncomments {
+    width: 280px;
+    height: 110px;
+    resize: none;
 }
 
 #messageup {

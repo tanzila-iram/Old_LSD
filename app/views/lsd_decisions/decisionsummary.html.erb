@@ -896,7 +896,7 @@
                   <td colspan="2" align="center">
                     <input id="lsd_decisioncomments_dc_name" name="lsd_decisioncomments[dc_name]" value="<%= session[:user_publicname].nil? ? "" : session[:user_publicname] %>" type="hidden" />
                     <input id="lsd_decisioncomments_dc_email" name="lsd_decisioncomments[dc_email]" value="<%= @user_login %>" type="hidden" />
-                    <textarea id="lsd_decisioncomments_dc_message" name="lsd_decisioncomments[dc_message]" cols="40" rows="2"></textarea>
+                    <textarea class="lsd_decisioncomments" id="lsd_decisioncomments_dc_message" name="lsd_decisioncomments[dc_message]" cols="40" rows="2"></textarea>
                   </td>
                 </tr>
                 <tr>
