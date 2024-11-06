@@ -69,7 +69,7 @@ $(document).ready(function() {
 			<span style="color:#EBC013"><%=(I18n.locale=="en-US")?"Your e-mail address is your username":"Tu correo electrónico es tu nombre de usuario"%></span>
 			</div>
 			<div id="rememberme"><input name="rememberme" type="checkbox" id="rememberme" value="1" class="labeled" style="text-align:center"/><%= t 'section.Login.txt_remember_me' %></div>
-		<% end #end form %>
+		<% end %>
 		<div id="search"><%=link_to "#{t 'topbar.register'}", new_lsd_user_path %> &nbsp;/&nbsp; <%=link_to "#{t 'topbar.forgot_password'}", lsd_users_path+"/show/forgotpassword" %>
 		</div>
 		<a id="lnk_clgbox" href="#" onclick="void(close_loginbox());"><%=t 'topbar.close_login'%>&nbsp;&nbsp;<img src="/images/icon_close.gif" alt="" /></a>	
@@ -93,8 +93,8 @@ $(document).ready(function() {
 		<%= hidden_field_tag :locale %>
 		  	<% 	for locale in other_locales do %>
 				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
-			<% 	end #for
-			  end #end form locale %>
+			<% 	end %>
+			<%  end %>
 		 </td>
          <td><span class="line-header">|</span>&nbsp;&nbsp;
 	        <%=t 'topbar.already_member'%><a href="#" class="text" onclick="void(toggle_loginbox(<%=cookies[:user_token]? 1 : 0%>));"><img src="/images/icon_sing.gif" border="0">&nbsp;<%=t 'topbar.sign_in' %></a>

@@ -73,8 +73,8 @@
 		<%= hidden_field_tag :locale %>
 		  	<% 	for locale in other_locales do %>		
 				<a href="#" onclick="$('#locale').val('<%=locale%>');$('#change_language').trigger('submit');" class="textnone"><%=t "topbar.#{locale}"%> <img src="/images/arrow_down.gif" /></a>
-			<% 	end #for
-			  end #end form locale %>
+			<% 	end %>
+			 <% end %>
 			  </td>
         <td><span class="line-header">|</span>&nbsp;&nbsp;
 		<% if (session[:user_id].nil?)  %>
@@ -93,7 +93,7 @@
 		</td>
          <td><% form_tag lsd_session_path, :id=>"delete_lsd_session", :method=> :delete do %>
 				<input type="submit" name="signout" id="signout" class="button_sigin_search" value="<%=t 'navigation.logout' %>" />
-			<% end #end form %>	  
+			<% end %>	  
 		<% end %>
 		</td>
   	  </tr>
