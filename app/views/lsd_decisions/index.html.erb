@@ -147,11 +147,11 @@
 				 if(@g == 0) 
 				    i = i+1 %>
                       <%= link_to "#{t 'section.Goals.lnk_complete_my_goals'}", new_lsd_goal_path, :id=>'lifegoals' %> <br />
-                      <% end #goals %>
+                      <% end %>
                       <%  if(@cs == 0) 
 					i = i+1 %>
                       <%= link_to "#{t 'section.Situation.lnk_complete_my_current_situation'}", new_lsd_currentsituation_path, :id=>'lifesituation' %> <br />
-                      <% end #end current situation %>
+                      <% end %>
                       <%  if(@pt.nil?) 
 					i = i+1 %>
                       <%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", new_lsd_personalitytype_path, :id=>'lifepersonality' %> <br />
@@ -164,11 +164,11 @@
                       <%  if(@fa == 0) 
 					i = i+1 %>
                       <%= link_to "#{t 'section.Activities.lnk_complete_my_favorite_activities'}", new_lsd_favoriteactivity_path, :id=>'lifeactivities' %> <br />
-                      <% end #end favorite activities %>
+                      <% end %>
                       <%  if(@ds.nil?)
 					i = i+1 %>
                       <%= link_to "#{t 'section.Decision_Style.lnk_complete_my_decision_style'}", new_lsd_decisionstyle_path, :id=>'lifedecisionstyle' %> <br />
-                      <% end #decision style %>
+                      <% end %>
                     </div>
                   <% if(i == 0)%>
                     <strong>( 100% <%=t 'section.Life_Profile.txt_percentage_complete'%> )</strong><br />
@@ -212,7 +212,7 @@
 	
 		
 	 
-	<br />	<br />	
+	<br />	<br /> <br />	
     <div align="center">
 			<input type="button" name="questionnaire" class="button_yellow4" value="<%=t 'section.Save.txt_btn_send'%>" class="lnk_questbox" id="lnk_quest"/></div>
     <% if @put_button_link_accounts %>
