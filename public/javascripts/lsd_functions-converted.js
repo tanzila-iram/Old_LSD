@@ -258,56 +258,64 @@ $(document).ready( function() {
 		}
 
 	/*************************************************************************************/
-	//send generic email --footer icon	
-	var gmailclosed = true;
-        var gemail_top = 1;
+	// Send generic email -- footer icon
+	var gemail_top = 1;
+
 	$('#generic_email').jqDrag('.jqDrag').jqm({ 
 		overlay: 0,
 		onShow: function(h) {
-			/* callback executed when a trigger click. Show notice */
-                        if(gemail_top==1)
-                            hbpos = $('#icon_gemail_top').offset();
-                        else
-                            hbpos = $('#icon_gemail').offset();
-                        //alert('left' + hbpos.left + ', top: ' + hbpos.top);
-                        if(hbpos.top > 1000){ //icono en la barra inferior
-                            $('#generic_email').css({left: parseInt(hbpos.left)-250 +'px', top: parseInt(hbpos.top)-58 +'px', width: '250px' });
-                        }
-                        else{
-                            $('#generic_email').css({left: parseInt(hbpos.left)-250 +'px', top: parseInt(hbpos.top) +'px', width: '250px' });
-                        }
-                        h.w.slideDown();
-                        gmailclosed = !gmailclosed;
+			// Set position based on which icon was clicked
+			if (gemail_top === 1)
+				hbpos = $('#icon_gemail_top').offset();
+			else
+				hbpos = $('#icon_gemail').offset();
+
+			if (hbpos.top > 1000) { // Icon in the bottom bar
+				$('#generic_email').css({
+					left: parseInt(hbpos.left) - 250 + 'px',
+					top: parseInt(hbpos.top) - 58 + 'px',
+					width: '250px'
+				});
+			} else {
+				$('#generic_email').css({
+					left: parseInt(hbpos.left) - 250 + 'px',
+					top: parseInt(hbpos.top) + 'px',
+					width: '250px'
+				});
+			}
+
+			h.w.slideDown();
 		},
 		onHide: function(h) {
-			/* callback executed on window hide. Hide notice, overlay. */
-			h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
-			gmailclosed = !gmailclosed;
-		} 
+			h.w.slideUp("slow", function() {
+				if (h.o) h.o.remove();
+			});
+		}
 	});
-        $('#icon_gemail_top').click(function() {
-                gemail_top = 1;
-		if(gmailclosed) {
+
+	$('#icon_gemail_top').click(function() {
+		gemail_top = 1;
+		// Open modal only if it's not already visible
+		if (!$('#generic_email').is(':visible')) {
 			$('#generic_email').jqmShow();
-		} else {
-			$('#generic_email').jqmHide();
 		}
 		return false;
 	});
-        $('#icon_gemail').click(function() {
-                gemail_top = 0;
-		if(gmailclosed) {
+
+	$('#icon_gemail').click(function() {
+		gemail_top = 0;
+		// Open modal only if it's not already visible
+		if (!$('#generic_email').is(':visible')) {
 			$('#generic_email').jqmShow();
-		} else {
-			$('#generic_email').jqmHide();
 		}
 		return false;
 	});
+
 	$('#alert_gemail').jqm({
 		overlay: 70,
 		modal: true,
 		onShow: function(h) { h.w.fadeIn('normal'); },
-		onHide: function(h) { h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); }); }
+		onHide: function(h) { h.w.fadeOut("slow", function() { if (h.o) h.o.remove(); }); }
 	});
 });
 
@@ -331,106 +339,101 @@ function lsd_swap_image(thenewimg, obj) {
 	$(obj).attr('src', 'images/'+thenewimg);
 }
 
-//send generic email --footer icon
-function sendgEmail(urlemailer, onerecipient, validemail, emailok){
+function sendgEmail(urlemailer, onerecipient, validemail, emailok) {
+	// Remove any existing OK button before appending a new one
+	$('#alert_gemail').find(".jqmClose").remove();
 	$('#alert_gemail').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-	$('#btn_gemail').attr('disabled',true);
+	$('#btn_gemail').attr('disabled', true);
 	$('#new_lsd_generic_email textarea').html($.trim($('#new_lsd_generic_email textarea').html()));
-	
-	epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i
+
+	const epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i;
 	$('#new_lsd_generic_email :text').each(function() {
 		this.value = $.trim(this.value);
 	});
 	if ($('#gemail_to').val() != "") {
-		$('#new_lsd_generic_email textarea').html($.trim($('#new_lsd_generic_email textarea').html()));
-		em2ch = $('#new_lsd_generic_email .emailto').val().split(/\,\s*/);
-		for (i = 0; i < em2ch.length; i++) {
+		let em2ch = $('#new_lsd_generic_email .emailto').val().split(/\,\s*/);
+		for (let i = 0; i < em2ch.length; i++) {
 			em2ch[i] = $.trim(em2ch[i]);
-			if (em2ch[i] != "") {
-				if (!epat.test(em2ch[i])) {
-					alert(validemail);
-					$('#btn_gemail').removeAttr('disabled');
-					return false;
-				}
+			if (em2ch[i] != "" && !epat.test(em2ch[i])) {
+				alert(validemail);
+				$('#btn_gemail').removeAttr('disabled');
+				return false;
 			}
 		}
 		$.get(urlemailer, { 
-		 authenticity_token: $("input[name='authenticity_token']").val(),
-		 emailto: $('#gemail_to').val(), message: $('#gemail_msg').val()
-		},
-		 function (data){
-			 if(data=="1"){
-				 $('#alert_gemail p').eq(0).html(emailok);
-				 $('#generic_email').jqmHide();
-			 }	
-			 else{
-				 $('#alert_gemail p').eq(0).html(emailok);
-			 }
-			 $('#alert_gemail').jqmShow();
-			 $('#btn_gemail').removeAttr('disabled');
-		 } //end function			 
-		); //end get		 
-	}
-	else{
+			authenticity_token: $("input[name='authenticity_token']").val(),
+			emailto: $('#gemail_to').val(),
+			message: $('#gemail_msg').val()
+		}, function(data) {
+			if (data == "1") {
+				$('#alert_gemail p').eq(0).html(emailok);
+				$('#generic_email').jqmHide();
+				// Clear form fields
+				$('#new_lsd_generic_email').find("input[type=text], textarea").val("");
+			} else {
+				$('#alert_gemail p').eq(0).html("Error sending email");
+			}
+			$('#alert_gemail').jqmShow();
+			$('#btn_gemail').removeAttr('disabled');
+		});
+	} else {
 		alert(onerecipient);
 		$('#btn_gemail').removeAttr('disabled');
 		return false;
-	}				
+	}
 }
 
 function sendgEmail2(urlemailer, onerecipient, validemail, emailok, fillfileds) {
-	//$('#alert_gemail').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-	$('#btn_gemail').attr('disabled',true);
+	// Remove any existing OK button before appending a new one
+	$('#alert_gemail').find(".jqmClose").remove();
+	$('#alert_gemail').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+	$('#btn_gemail').attr('disabled', true);
 	$('#new_lsd_generic_email textarea').html($.trim($('#new_lsd_generic_email textarea').html()));
 
-	epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i
+	const epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i;
 	$('#new_lsd_generic_email :text').each(function() {
 		this.value = $.trim(this.value);
 	});
 	if ($('#gemail_to').val() != "") {
-            if($('#gemail_name').val() != "" && $('#gemail_from').val() != "" && epat.test($('#gemail_from').val())) {
-		$('#new_lsd_generic_email textarea').html($.trim($('#new_lsd_generic_email textarea').html()));
-		em2ch = $('#new_lsd_generic_email .emailto').val().split(/\,\s*/);
-		for (i = 0; i < em2ch.length; i++) {
-			em2ch[i] = $.trim(em2ch[i]);
-			if (em2ch[i] != "") {
-				if (!epat.test(em2ch[i])) {
+		if ($('#gemail_name').val() != "" && $('#gemail_from').val() != "" && epat.test($('#gemail_from').val())) {
+			let em2ch = $('#new_lsd_generic_email .emailto').val().split(/\,\s*/);
+			for (let i = 0; i < em2ch.length; i++) {
+				em2ch[i] = $.trim(em2ch[i]);
+				if (em2ch[i] != "" && !epat.test(em2ch[i])) {
 					alert(validemail);
 					$('#btn_gemail').removeAttr('disabled');
 					return false;
 				}
 			}
+			$.get(urlemailer, {
+				authenticity_token: $("input[name='authenticity_token']").val(),
+				emailto: $('#gemail_to').val(),
+				message: $('#gemail_msg').val(),
+				gemailname: $('#gemail_name').val(),
+				gemailfrom: $('#gemail_from').val()
+			}, function(data) {
+				if (data == "1") {
+					$('#alert_gemail p').eq(0).html(emailok);
+					$('#generic_email').jqmHide();
+					// Clear form fields
+					$('#new_lsd_generic_email').find("input[type=text], textarea").val("");
+				} else {
+					$('#alert_gemail p').eq(0).html("Error sending email");
+				}
+				$('#alert_gemail').jqmShow();
+				$('#btn_gemail').removeAttr('disabled');
+			});
+		} else {
+			alert(fillfileds);
+			$('#btn_gemail').removeAttr('disabled');
+			return false;
 		}
-		$.get(urlemailer, {
-		 authenticity_token: $("input[name='authenticity_token']").val(),
-		 emailto: $('#gemail_to').val(), message: $('#gemail_msg').val(),
-                 gemailname: $('#gemail_name').val(), gemailfrom: $('#gemail_from').val()
-		},
-		 function (data){
-                         $('#alert_gemail').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-			 if(data=="1"){
-				 $('#alert_gemail p').eq(0).html(emailok);
-				 $('#generic_email').jqmHide();
-			 }
-			 else{
-				 $('#alert_gemail p').eq(0).html(emailok);
-			 }
-			 $('#alert_gemail').jqmShow();
-			 $('#btn_gemail').removeAttr('disabled');
-		 } //end function
-		); //end get
-            }else{
-                    alert(fillfileds);
-                    $('#btn_gemail').removeAttr('disabled');
-                    return false;
-            }
-	}
-	else{
+	} else {
 		alert(onerecipient);
 		$('#btn_gemail').removeAttr('disabled');
 		return false;
 	}
-        return false;
+	return false;
 }
 
 function fbs_click() {

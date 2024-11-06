@@ -381,34 +381,39 @@
 		$('#simon_tooltip').html('<div><%=@tips[rand(@tips.length)].st_tip.gsub(/('|"|\0)/, "\\\\\\1")%></div>').slideDown('slow');
 		$('#simon_tooltip').show();				
 	});
-	//send questionnaire email
-	function sendQuest(){
-		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-		$('#btn_sendquestionaire').attr('disabled',true);
-		$('#new_lsd_emailer_your_thoughts textarea').html($.trim($('#new_lsd_emailer_your_thoughts textarea').html()));
-		if ($('#quest_p1').val() == "") {
-			alert("<%=t 'Alerts.txt_contactus_message' %>");
-			$('#btn_sendquestionaire').removeAttr('disabled');
-			return false;
-		}
-		else {
-			$.get("<%='/lsd_emailer/sendquestionnaire/new'%>", { 
-				 authenticity_token: $("input[name='authenticity_token']").val(),
-				 q1: $('#quest_p1').val(), q2: $('#p2').val()
-			 },
-			 function (data){
-				 if(data=="1"){
-					 $('#errorExplanation p').eq(0).html("<%=t 'section.Save.txt_msg_email_ok'%>");
-					 $('#questdialog').jqmHide();
-				 }	
-				 else{
-					 $('#errorExplanation p').eq(0).html("<%=t 'section.Save.txt_msg_email_ok'%>...");
-				 }
-				 $('#errorExplanation').jqmShow();
-				 $('#btn_sendquestionaire').removeAttr('disabled');
-			 } //end function			 
-		 ); //end get		 
-	  }//end else
-	}
-  </script>
+	function sendQuest() {
+    // Ensure only one OK button is added
+    if (!$('#errorExplanation .jqmClose').length) {
+        $('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
+    }
+    
+    $('#btn_sendquestionaire').attr('disabled', true);
+    $('#new_lsd_emailer_your_thoughts textarea').html($.trim($('#new_lsd_emailer_your_thoughts textarea').html()));
+    
+    if ($('#quest_p1').val() === "") {
+        alert("<%=t 'Alerts.txt_contactus_message' %>");
+        $('#btn_sendquestionaire').removeAttr('disabled');
+        return false;
+    } else {
+        $.get("<%='/lsd_emailer/sendquestionnaire/new'%>", { 
+            authenticity_token: $("input[name='authenticity_token']").val(),
+            q1: $('#quest_p1').val(), q2: $('#p2').val()
+        },
+        function (data) {
+            if (data === "1") {
+                $('#errorExplanation p').eq(0).html("<%=t 'section.Save.txt_msg_email_ok'%>");
+                $('#questdialog').jqmHide();
+
+                // Clear input fields after successful submission
+                $('#quest_p1').val('');
+                $('#p2').val('');
+            } else {
+                $('#errorExplanation p').eq(0).html("<%=t 'section.Save.txt_msg_email_ok'%>...");
+            }
+            $('#errorExplanation').jqmShow();
+            $('#btn_sendquestionaire').removeAttr('disabled');
+        }); // end get
+    } // end else
+  }
+</script>
  
