@@ -3,12 +3,11 @@
   var infocus = "";
 </script>
 <% form_for(@lsd_decisionfactor) do |f| %>
-<%= f.hidden_field :df_importance, 'value' => "3"  %>
-<%= hidden_field_tag :factors, @factorList  %>
-<%= hidden_field_tag :actualfactors, @factorList  %>
-<%= hidden_field_tag :importance, @total_factors  %>
-<%= hidden_field_tag :comeback, "0" %>
-
+  <%= f.hidden_field :df_importance, 'value' => "3" %>
+  <%= hidden_field_tag :factors, @factorList %>
+  <%= hidden_field_tag :actualfactors, @factorList %>
+  <%= hidden_field_tag :importance, @total_factors %>
+  <%= hidden_field_tag :comeback, "0" %>
   <div id="content_2cols">
     <div id="content_yellow">
       <div id="upcontent_orange">
@@ -17,24 +16,28 @@
           <a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>">
             <img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" />
           </a>
-          <a href="#" onclick="document.getElementById('comeback').value = 1; this.closest('form').submit(); return false;">
+          <a href="#" onclick="$('#comeback').val(1);<%=@js_alert%> return false;">
             <img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" />
           </a>
-          <a href="#" onclick="document.getElementById('comeback').value = 0; this.closest('form').submit(); return false;">
+          <a href="#" onclick="$('#comeback').val(0);<%=@js_alert%> return false;">
             <img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" />
-          </a>
+          </a> <!-- <%=t 'section.Decision_Process.title_decision_process' %> -->
         </div>
       </div>
       <div class="note_orangesup_back">
         <div class="space"></div>
         <div class="note_orangesup">
-          <%=t 'section.Factors.txt_instructions_factor_importance' %><br />
+        	<%=t 'section.Factors.txt_instructions_factor_importance' %><br />
           <div class="helplink">
             <img src="/images/arrow.gif" alt=".." width="5" height="9" />
-            <a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+            <a href="#" class="lnk_helpbox" id="lnk_help">
+              <%=t 'Breadcrumbs.help'%>
+            </a>
           </div>
         </div>
-        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
+        <div id="endcontent_orange">
+          <img src="/images/down-orange.jpg" alt=".." />
+        </div>
       </div>
       <div class="space_12"></div>
       <div class="note_yellow">
@@ -45,65 +48,59 @@
                 <tr>
                   <td>
                     <div id="thesortable" class="sortable">
-                      <% i = 0 
-                        for decisionfactor in @lsd_decisionfactorData 
+                      <% i = 0
+                        for decisionfactor in @lsd_decisionfactorData
                         i = i + 1
                       %>
-                      <div class="portlet whitetextbg torder" id="factor_<%=decisionfactor.id%>" draggable="true" ondragstart="dragStart(event)" ondragover="allowDrop(event)" ondrop="drop(event)" style="width: 424px;">
-                        <%= decisionfactor.df_name %>
-                      </div>
+                        <div class="portlet whitetextbg torder" id="factor_<%=decisionfactor.id%>" style="width: 424px;"><%= decisionfactor.df_name %></div>
                       <% end %>
                     </div>
                   </td>
-                </tr>					  
+                </tr>
               </table>
-            </td>            
+            </td>
           </tr>
         </table>
       </div>
-      <div class="note_inf_yellow"><img width="720" height="10" alt=".." src="/images/down-yellow.jpg" /></div>
+      <div class="note_inf_yellow">
+        <img width="720" height="10" alt=".." src="/images/down-yellow.jpg"/>
+      </div>
       <div class="space_12"></div>
     </div>
     <div id="endcontent_yellow">
-     <div class="nav_buttons_bottom">
-			<a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>">
-        <img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a>
-        <a href="#" onclick="$('#comeback').val(1);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
-        <a href="#" onclick="$('#comeback').val(0);<%=@js_alert%> return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
-		</div>
+      <div class="nav_buttons_bottom">
+        <a href="<%= edit_lsd_decisionfactor_path(session[:user_id]) %>">
+          <img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" />
+        </a>
+        <a href="#" onclick="$('#comeback').val(1);<%=@js_alert%> return false;">
+          <img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" />
+        </a>
+        <a href="#" onclick="$('#comeback').val(0);<%=@js_alert%> return false;">
+          <img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" />
+        </a> <!-- <%=t 'section.Decision_Process.title_decision_process' %> -->
+      </div>
     </div>
   </div>
 <% end %>
-
-<!-- Error message section -->
-<div class="errorExplanation" id="errorExplanation">
-  <h2><%=t 'section.Factors.title_alert_update_message'%></h2>
-  <p><%=t 'section.Factors.txt_alert_update_message'%></p>
-</div>
-
+<div class="errorExplanation" id="errorExplanation"><h2><%=t 'section.Factors.title_alert_update_message'%></h2><p><%=t 'section.Factors.txt_alert_update_message'%></p></div>
 <script type="text/javascript">
-  function allowDrop(ev) {
-    ev.preventDefault(); // Allow elements to be dropped
-  }
+	$(document).ready(function() {
+		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' onclick=\"$('#<%= @jQuery %>').trigger('submit')\" />&nbsp;<input type='button' value='Cancel' class='jqmClose' /></div>"));
+		$('.whitetextbg').corners();
+		// $('#endcontent_yellow').corners("bottom 9px");
+		$('#helpdialog').find('p').html("<%=t 'Helpdialog.factors_importance' %>");
+		$('#thesortable').sortable({placeholder: 'ui-state-highlight'});
+		$("#<%= @jQuery %>").submit(function() {
+			fimp = $('#thesortable').sortable('toArray');
+			for ( i=0; i<fimp.length; i++ )
+				fimp[i] = fimp[i].split('_')[1];
 
-  function dragStart(ev) {
-    ev.dataTransfer.setData("text", ev.target.id);
-  }
-
-  function drop(ev) {
-    ev.preventDefault();
-    var data = ev.dataTransfer.getData("text");
-    var draggedElement = document.getElementById(data);
-    var dropTarget = ev.target;
-
-    if (dropTarget.classList.contains("portlet") && dropTarget !== draggedElement) {
-      var targetRect = dropTarget.getBoundingClientRect();
-      var middleY = targetRect.top + (targetRect.height / 2);
-      if (ev.clientY > middleY) {
-        dropTarget.parentNode.insertBefore(draggedElement, dropTarget.nextSibling);
-      } else {
-        dropTarget.parentNode.insertBefore(draggedElement, dropTarget);
-      }
-    }
-  }
+			$('#factors').val(fimp.join('|'));
+		});
+		$('#simon_tooltip').show();
+	});
+	function showmessage()
+	{
+		$('#errorExplanation').jqmShow();
+	}
 </script>
