@@ -87,7 +87,7 @@
 	$(document).ready(function() {
 		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' onclick=\"$('#<%= @jQuery %>').trigger('submit')\" />&nbsp;<input type='button' value='Cancel' class='jqmClose' /></div>"));
 		$('.whitetextbg').corners();
-		// $('#endcontent_yellow').corners("bottom 9px");
+		$('#endcontent_yellow').corners("bottom 9px");
 		$('#helpdialog').find('p').html("<%=t 'Helpdialog.factors_importance' %>");
 		$('#thesortable').sortable({placeholder: 'ui-state-highlight'});
 		$("#<%= @jQuery %>").submit(function() {

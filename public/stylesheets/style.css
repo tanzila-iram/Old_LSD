@@ -1056,6 +1056,7 @@ h2.title-home1 p{
 	border: 1px solid #FFF;
 }
 #endcontent_yellow {
+	padding-bottom: 9px;
 	width: 750px;
 	float: left;
 	background-color: #eb8d00;
@@ -1067,6 +1068,7 @@ h2.title-home1 p{
 	background-color: #eb8d00;
 }
 #endcontent_yellow3 {
+	padding-bottom: 9px;
 	width: 900px;
 	float: left;
 	background-color: #eb8d00;
@@ -1158,6 +1160,7 @@ h2.title-home1 p{
 	margin-left: 12px;
 }
 #endcontent_orange2, #endcontent_orange2b {
+	padding-bottom: 9px;
 	width: 570px;
 	float: left;
 	background-color: #EB8D00;
@@ -3296,6 +3299,7 @@ form {
 	width: 632px;
 }
 .background600 {
+	padding: 5px;
 	height: 29px;
 	/*background-image: url(/images/text_area_preview4.jpg);*/
 	background-color: #DAEAF1;
@@ -3381,7 +3385,7 @@ form {
 	background-color: #fff;
 	height: 21px;
 	width: 154px;
-	padding: 2px;
+	padding: 5px;
 }
 .background219 {
 	background: url(/images/background-factors2.jpg);
@@ -3606,11 +3610,13 @@ label.error {
 }
 /** for applying rounded corners **/
 .whitetextbg {
+	padding: 5px;
 	background-color: #daeaf1;
 	background-repeat: no-repeat;
 	font-size: 14px;
 }
 .whitetextbg2 {
+	padding: 5px;
 	background-color: #daeaf1;
 	background-repeat: no-repeat;
 }
