@@ -253,7 +253,7 @@
           	<input type="button" name="button" class="button_yellow9" value="<%=t 'section.Goals.btn_need_help' %>" onclick="$('#simon_tooltip').hide().html('<div>'+title_2+'</div>'); $('#helplist').show(); $('#headcontent').css('visibility','visible'); $('#goalsform').hide(); $('.nav_buttons').hide();" />
 		  </td>
           <td align="right">
-			<input type="button" name="button" class="button_yellow3" value="<%=t 'section.Goals.btn_add_more_goals' %>" onclick="$('.obj_'+(more)).show(); more++; if(more==7)$('.button_yellow4').hide();" />
+			<input type="button" name="button" class="button_yellow3" value="<%=t 'section.Goals.btn_add_more_goals' %>" onclick="$('.obj_'+(more)).show(); more++; if(more==7)$(this).hide();" />
 		  </td>
         </tr>
       </table>

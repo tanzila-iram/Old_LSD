@@ -132,14 +132,11 @@
 				<td width="96" align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;color: #454B5A;"><img src="<%=t 'Emailer.simonURL' %>images/icon-<%= tool %>.gif" width="72" height="71" /><br />
 							<%=t "section.Select_Tool.#{tool}" %> </td>
 				<td width="14"></td>
-				<% 			end #if for
-						end #end if check all
-					else
-				%>
+				<% end %>
+				<% end %>
+				 <%	else %>
 				&nbsp;
-				<%
-					end #end if #no tools
-				%>
+				<% end %>
 			</tr>
 			</table>
 			</td>
@@ -335,7 +332,7 @@
 			<%=number_with_precision(@factorsScore["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
 			<% end %>
 		</tr>
-		<% end #end include chk_selectedtools_myscores %>
+		<% end %>
 		<% if @tools.include?("chk_selectedtools_mylifematch") %>
 		<tr>
 			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">2</td>
@@ -356,7 +353,7 @@
 			<%=number_with_precision(@lifematch["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
 			<% end %>
 		</tr>
-		<% end #end include chk_selectedtools_mylifematch %>
+		<% end  %>
 		<% if @tools.include?("chk_selectedtools_mypointsofview") %>
 		<tr>
 			<td align="center" bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 12px;line-height: normal;color: #454B5A;">3</td>
@@ -377,7 +374,7 @@
 			<%=number_with_precision(@pointsofView["#{@min_to_max[@min_to_max.size-3][0]}"], :precision => 2, :separator => '.') %></td>
 			<% end %>
 		</tr>
-		<% end #end include chk_selectedtools_mypointsofview %>
+		<% end %>
 		<tr>
 			<td align="center" bgcolor="#FFFFFF">&nbsp;</td>
 			<td bgcolor="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;font-size: 14px;line-height: normal;color: #454B5A;">
@@ -396,7 +393,7 @@
 		</tr>
 		</table>
 
-<% else #more than one tool %>
+<% else %>
 	</div>
 <% end %>
 	<div id="view_detail">
@@ -474,9 +471,8 @@
 			<% end %>
 		</tr>
 		</table>
-	<% end #end if scores is a selected tool
-	if( @alltools==1 || @tools.include?("chk_selectedtools_mylifematch"))
-	%>
+	<% end %>
+	<% if( @alltools==1 || @tools.include?("chk_selectedtools_mylifematch")) %>
 		<div style="height:10px; width:715px;"></div>
 		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
 		<tr>
@@ -598,9 +594,8 @@
 			<% end %>
 		</tr>
 		</table>
-	<% end # end if life match is a selected tool
-	if( @alltools==1 || @tools.include?("chk_selectedtools_mypointsofview"))
-	%>
+	<% end %>
+	<% if( @alltools==1 || @tools.include?("chk_selectedtools_mypointsofview")) %>
 		<div style="height:10px; width:715px;"></div>
 		<table width="660" border="0" align="center" cellpadding="4" cellspacing="0">
 		<tr>
@@ -721,7 +716,7 @@
 			<% end %>
 		</tr>
 		</table>
-	<% end #end if points of view is a selected tool %>
+	<% end %>
 	</div>
 	<div style="width: 715px"><img src="<%=t 'Emailer.simonURL' %>images/email_end.gif" alt=".." width="715" height="8" /></div>
 	</td>
