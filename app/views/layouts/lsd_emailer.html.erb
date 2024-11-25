@@ -52,8 +52,8 @@
 	      </tr>
 		  <tr>
 	          <td height="85" align="center"><h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 10px; color: #454B5A;">
-	            Let Simon Decide, Decisions Made Easy and Simon&rsquo;s logo are registered trademarks of Strategic Connections Enterprises LLC.<br />
-	            in the United States and/or other countries. Copyright 2008 Strategic Connections Enterprises LLC. All rights reserved.</h3>
+	            Let Simon Decide, Decisions Made Easy and Simon&rsquo;s logo are registered trademarks of Ayax Systems Inc.<br />
+	            in the United States and/or other countries. Copyright 2008 Ayax Systems Incorporated. All rights reserved.</h3>
 	            </td>
 	        </tr>
 	    </table>
@@ -146,126 +146,31 @@
 		<td style="padding-top:5px;background-color:#fff">
 		<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
 		<tr>
-			<td height="173" bgcolor="#FFFFFF">
-				<a href="<%= t 'Emailer.simonURL' %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/email_header_<%= @locale %>.jpg" alt="Let Simon Decide" width="560" height="173" border="0" /></a>
-			</td>
+			<td width="91"><img src="<%=t 'Emailer.simonURL' %>images/footer_email_top.gif" alt=".." width="715" height="7" /></td>
 		</tr>
 		<tr>
 			<td bgcolor="#daeaf1">
 			<table width="650" border="0" align="center" cellpadding="0" cellspacing="0">
 			<tr>
 				<td height="85" align="center"><h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 10px; color: #454B5A;">
-				Let Simon Decide, Decisions Made Easy and Simon&rsquo;s logo are registered trademarks of Strategic Connections Enterprises LLC.<br />
-				in the United States and/or other countries. Copyright 2008 Strategic Connections Enterprises LLC. All rights reserved.</h3>
+				Let Simon Decide, Decisions Made Easy and Simon&rsquo;s logo are registered trademarks of Ayax Systems Inc.<br />
+				in the United States and/or other countries. Copyright 2008 Ayax Systems Incorporated. All rights reserved.</h3>
 				</td>
 			</tr>
 			</table>
 			</td>
 		</tr>
 		<tr>
-			<td height="18" valign="bottom" bgcolor="#4e4e4e"><img src="<%= t 'Emailer.simonURL' %>images/email_footer.jpg" width="560" height="18" /></td>
+			<td><img src="<%=t 'Emailer.simonURL' %>images/footer_email_end.gif" alt=".." width="715" height="7" /></td>
 		</tr>
+		</table>
+		</td>
+	</tr>
+	<!--</div>
+	</div> -->
+
 	</table>
-<% else %>
-	<% if @fromdecisionsummary.nil? %>
-		<table width="560" border="0" align="center" cellpadding="0" cellspacing="0">
-			<tr>
-				<td height="173" bgcolor="#daeaf1">
-					<% if @recipient_activation_code.nil? %>
-						<a href="<%= t 'Emailer.simonURL' %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/email_header_<%= @locale %>.jpg" alt="Let Simon Decide" width="560" height="173" border="0" /></a>
-					<% else %>
-						<a href="<%= (t 'Emailer.simonURL') + "activate/#{@recipient_activation_code}" %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/email_header_<%= @locale %>.jpg" alt="Let Simon Decide" width="560" height="173" border="0" /></a>
-					<% end %>
-				</td>
-			</tr>
-			<tr>
-				<td bgcolor="#daeaf1">
-					<table width="532" border="0" align="center" cellpadding="0" cellspacing="0">
-						<tr>
-							<td height="85" background="<%= t 'Emailer.simonURL' %>images/email_title.jpg">
-								<table width="512" border="0" align="center" cellpadding="0" cellspacing="0">
-									<tr>
-										<td width="512">
-											<h1 style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; margin-top: 0px; color: #454B5A;">
-												<%= @email_title %>
-											</h1>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-						<tr>
-							<td bgcolor="#FFFFFF">
-								<table width="512" border="0" align="center" cellpadding="0" cellspacing="0">
-									<tr style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #454B5A">
-										<td width="349" valign="top">
-											<%= yield %>
-										</td>
-										<td align="center" valign="top">
-											<% if @recipient_activation_code.nil? %>
-												<a href="<%= t 'Emailer.simonURL' %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/email_icono.jpg" alt="start" width="153" height="121" border="0" /></a><br />
-												<%= t 'Emailer.txt_take_decision' %>
-												<p><a style="color:#80ae11; text-decoration: none;" href="<%= t 'Emailer.simonURL' %>" target="_blank"><%= t 'Emailer.txt_click' %></a></p>
-											<% else %>
-												<a href="<%= (t 'Emailer.simonURL') + "activate/#{@recipient_activation_code}" %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/email_icono.jpg" alt="start" width="153" height="121" border="0" /></a><br />
-												<%= t 'Emailer.txt_take_decision' %>
-												<p><a style="color:#80ae11; text-decoration: none;" href="<%= (t 'Emailer.simonURL') + "activate/#{@recipient_activation_code}" %>" target="_blank"><%= t 'Emailer.txt_click' %></a></p>
-											<% end %>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-						<tr>
-							<td height="10" valign="bottom" bgcolor="#FFFFFF"><img src="<%= t 'Emailer.simonURL' %>images/email_footer_cont.jpg" width="532" height="10" /></td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-			<tr>
-				<td height="18" valign="bottom" bgcolor="#4e4e4e"><img src="<%= t 'Emailer.simonURL' %>images/email_footer.jpg" width="560" height="18" /></td>
-			</tr>
-		</table>
-	<% else %>
-		<table style="width:715px;" cellpadding="0" cellspacing="0" border="0">
-			<tr>
-				<td width="100%" style="padding-bottom: 5px; background-color: #fff">
-					<a href="<%= t 'Emailer.simonURL' %>" target="_blank"><img src="<%= t 'Emailer.simonURL' %>images/header_email_<%= @locale %>.gif" width="715" height="186" border="0" /></a>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<%= yield %>
-				</td>
-			</tr>
-			<tr>
-				<td style="padding-top:5px;background-color:#fff">
-					<table width="685" border="0" align="center" cellpadding="0" cellspacing="0">
-						<tr>
-							<td width="91"><img src="<%= t 'Emailer.simonURL' %>images/footer_email_top.gif" alt=".." width="715" height="7" /></td>
-						</tr>
-						<tr>
-							<td bgcolor="#daeaf1">
-								<table width="650" border="0" align="center" cellpadding="0" cellspacing="0">
-									<tr>
-										<td height="85" align="center">
-											<h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 10px; color: #454B5A;">
-												Let Simon Decide, Decisions Made Easy and Simon&rsquo;s logo are registered trademarks of Ayax Systems Inc.<br />
-												in the United States and/or other countries. Copyright 2008 Ayax Systems Incorporated. All rights reserved.
-											</h3>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-						<tr>
-							<td><img src="<%= t 'Emailer.simonURL' %>images/footer_email_end.gif" alt=".." width="715" height="7" /></td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-	<% end %>
-<% end %>
+	<%  end %>
+<%  end %>
 </body>
 </html>
