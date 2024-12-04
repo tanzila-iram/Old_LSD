@@ -21,84 +21,84 @@
 	      <div class="note_orangesup_back">
 		      <div class="space"></div>
 	        <div class="note_orangesup"><%=t 'section.Alternatives.txt_instructions_alternatives' %><br />
-						<div class="helplink">
-							<% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>
-								<%=link_to (t 'section.Alternatives.txt_instructions_alternatives_link_to_help'), "#helplist", :onclick=>"$('#alternativeshelp').show();helplist_display=1;" %>
-								&nbsp;&nbsp;&nbsp;
-							<% end %>
-							<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
-						</div>
+				<div class="helplink">
+					<% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>
+						<%=link_to (t 'section.Alternatives.txt_instructions_alternatives_link_to_help'), "#helplist", :onclick=>"$('#alternativeshelp').show();helplist_display=1;" %>
+						&nbsp;&nbsp;&nbsp;
+					<% end %>
+					<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
+				</div>
 	        </div>
 	        <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
 		       <div class="space_6"></div>
 	      </div>
 	      <div class="space_12"></div>
 	      <div class="note_yellow">
-					<table width="521" border="0" align="center" cellpadding="0" cellspacing="11">
-					<tr>
-					<td align="center"><img src="/images/icon1.gif" alt=".." width="32" height="32" /></td>
-					<td width="448" height="32" align="center" background="/images/background-factors.jpg">
-						<%= f.text_field :da_name, 'id'=>'alternative_1', 'value' => @val1, 'class'=>"textfield_1 required", 'maxlength'=>"70"  %> <!-- cambie aqui el id -->
-					<input type="hidden" name="alternative_list_1" id="alternative_list_1" value="0" />			</td>
-					</tr>
-					<tr>
-					<td align="center"><img src="/images/icon2.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative2" type="text" class="textfield_1 required" id="alternative_2" maxlength="70" />
-					<input type="hidden" name="alternative_list_2" id="alternative_list_2" value="0" />			</td>
-					</tr>
-					<tr class="pair_2" style="display: none">
-					<td align="center"><img src="/images/icon3.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative3" type="text" class="textfield_1" id="alternative_3" maxlength="70" />
-					<input type="hidden" name="alternative_list_3" id="alternative_list_3" value="0" />			</td>
-					</tr>
-					<tr class="pair_3" style="display: none">
-					<td align="center"><img src="/images/icon4.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative4" type="text" class="textfield_1" id="alternative_4" maxlength="70" />
-					<input type="hidden" name="alternative_list_4" id="alternative_list_4" value="0" />			</td>
-					</tr>
-					<tr class="pair_4" style="display: none">
-					<td align="center"><img src="/images/icon5.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative5" type="text" class="textfield_1" id="alternative_5" maxlength="70" />
-					<input type="hidden" name="alternative_list_5" id="alternative_list_5" value="0" />			</td>
-					</tr>
-					<tr class="pair_5" style="display: none">
-					<td align="center"><img src="/images/icon6.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative6" type="text" class="textfield_1" id="alternative_6" maxlength="70" />
-					<input type="hidden" name="alternative_list_6" id="alternative_list_6" value="0" />			</td>
-					</tr>
-					<tr class="pair_6" style="display: none">
-					<td align="center"><img src="/images/icon7.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative7" type="text" class="textfield_1" id="alternative_7" maxlength="70" />
-					<input type="hidden" name="alternative_list_7" id="alternative_list_7" value="0" />			</td>
-					</tr>
-					<tr class="pair_7" style="display: none">
-					<td align="center"><img src="/images/icon8.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative8" type="text" class="textfield_1" id="alternative_8" maxlength="70" />
-					<input type="hidden" name="alternative_list_8" id="alternative_list_8" value="0" />			</td>
-					</tr>
-					<tr class="pair_8" style="display: none">
-					<td align="center"><img src="/images/icon9.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative9" type="text" class="textfield_1" id="alternative_9" maxlength="70" />
-					<input type="hidden" name="alternative_list_9" id="alternative_list_9" value="0" />			</td>
-					</tr>
-					<tr class="pair_9" style="display: none">
-					<td align="center"><img src="/images/icon10.gif" alt=".." width="32" height="32" /></td>
-					<td height="32" align="center" background="/images/background-factors.jpg">
-					      <input name="alternative10" type="text" class="textfield_1" id="alternative_10" maxlength="70" />
-					<input type="hidden" name="alternative_list_10" id="alternative_list_10" value="0" />			</td>
-					</tr>
-					<tr>
-					<td align="right">&nbsp;</td>
-					<td height="30" align="right"><input type="button" name="button" id="btn_addmore" class="button_yellow2" value="<%=t 'section.Alternatives.btn_add_more' %>" onclick="$('.pair_'+ pair).show(); pair++; if(pair==10)$(this).hide();"/></td>
-					</tr>
+			<table width="521" border="0" align="center" cellpadding="0" cellspacing="11">
+			<tr>
+			<td align="center"><img src="/images/icon1.gif" alt=".." width="32" height="32" /></td>
+			<td width="448" height="32" align="center" background="/images/background-factors.jpg">
+				<%= f.text_field :da_name, 'id'=>'alternative_1', 'value' => @val1, 'class'=>"textfield_1 required", 'maxlength'=>"70"  %> <!-- cambie aqui el id -->
+			<input type="hidden" name="alternative_list_1" id="alternative_list_1" value="0" />			</td>
+			</tr>
+			<tr>
+			<td align="center"><img src="/images/icon2.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative2" type="text" class="textfield_1 required" id="alternative_2" maxlength="70" />
+			<input type="hidden" name="alternative_list_2" id="alternative_list_2" value="0" />			</td>
+			</tr>
+			<tr class="pair_2" style="display: none">
+			<td align="center"><img src="/images/icon3.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative3" type="text" class="textfield_1" id="alternative_3" maxlength="70" />
+			<input type="hidden" name="alternative_list_3" id="alternative_list_3" value="0" />			</td>
+			</tr>
+			<tr class="pair_3" style="display: none">
+			<td align="center"><img src="/images/icon4.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative4" type="text" class="textfield_1" id="alternative_4" maxlength="70" />
+			<input type="hidden" name="alternative_list_4" id="alternative_list_4" value="0" />			</td>
+			</tr>
+			<tr class="pair_4" style="display: none">
+			<td align="center"><img src="/images/icon5.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative5" type="text" class="textfield_1" id="alternative_5" maxlength="70" />
+			<input type="hidden" name="alternative_list_5" id="alternative_list_5" value="0" />			</td>
+			</tr>
+			<tr class="pair_5" style="display: none">
+			<td align="center"><img src="/images/icon6.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative6" type="text" class="textfield_1" id="alternative_6" maxlength="70" />
+			<input type="hidden" name="alternative_list_6" id="alternative_list_6" value="0" />			</td>
+			</tr>
+			<tr class="pair_6" style="display: none">
+			<td align="center"><img src="/images/icon7.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative7" type="text" class="textfield_1" id="alternative_7" maxlength="70" />
+			<input type="hidden" name="alternative_list_7" id="alternative_list_7" value="0" />			</td>
+			</tr>
+			<tr class="pair_7" style="display: none">
+			<td align="center"><img src="/images/icon8.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative8" type="text" class="textfield_1" id="alternative_8" maxlength="70" />
+			<input type="hidden" name="alternative_list_8" id="alternative_list_8" value="0" />			</td>
+			</tr>
+			<tr class="pair_8" style="display: none">
+			<td align="center"><img src="/images/icon9.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative9" type="text" class="textfield_1" id="alternative_9" maxlength="70" />
+			<input type="hidden" name="alternative_list_9" id="alternative_list_9" value="0" />			</td>
+			</tr>
+			<tr class="pair_9" style="display: none">
+			<td align="center"><img src="/images/icon10.gif" alt=".." width="32" height="32" /></td>
+			<td height="32" align="center" background="/images/background-factors.jpg">
+					<input name="alternative10" type="text" class="textfield_1" id="alternative_10" maxlength="70" />
+			<input type="hidden" name="alternative_list_10" id="alternative_list_10" value="0" />			</td>
+			</tr>
+			<tr>
+			<td align="right">&nbsp;</td>
+			<td height="30" align="right"><input type="button" name="button" id="btn_addmore" class="button_yellow2" value="<%=t 'section.Alternatives.btn_add_more' %>" onclick="$('.pair_'+ pair).show(); pair++; if(pair==10)$(this).hide();"/></td>
+			</tr>
 
 			  <% if(!@help_alternatives.nil? && @help_alternatives.size>0) %>
 	   	     	<tr>
@@ -121,7 +121,9 @@
 	                        <% end %>
 	                    </td>
 	                    <td align="right">&nbsp;</td>
+						</tr>
 	                   </table>
+					   </div>
 	              		<div class="endcontent_yellow_alternatives"></div>
 	             		</div>
 	           		</div>
@@ -142,7 +144,7 @@
 					<img src="/images/en-US/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" />
 				</a>
 				<a href="#" onclick="$('#comeback').val(1);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);validate_submit();return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a> <!-- <%=t 'section.Factors.title_factors' %> -->
-			</div>
+		</div>
     </div>
   </div>
 <% end %>
