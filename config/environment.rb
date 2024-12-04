@@ -49,7 +49,7 @@ Rails::Initializer.run do |config|
   # no regular words or you'll be exposed to dictionary attacks.
   config.action_controller.session = {
     :session_key => '_lsd_session',
-    :secret      => '3b9564ec5b772cb7c002ffaa29a1b94410afd00fed8fe6892613ec4787dad1f2b3c29f274af5922b380d2af09be55b5252b7e21241c9454ee01dc398502b7f87'
+    :secret      => ENV['SESSION_SECRET']
   }
 
   # Use the database for sessions instead of the cookie-based default,
@@ -68,17 +68,19 @@ Rails::Initializer.run do |config|
   #config.gem 'fiveruns_tuneup'
 end
 
-ActionMailer::Base.delivery_method = :sendmail
+# ActionMailer::Base.delivery_method = :sendmail
 
-#ActionMailer::Base.delivery_method = :smtp
-#ActionMailer::Base.smtp_settings = {
-#  :address  => "smtpout.secureserver.net",
-#  :port  => 25,
-#  :domain => "letsimondecide.com",
-#  :authentication => :login,
-#  :user_name => "simon@letsimondecide.com",
-#  :password => "simondecide"
-# }
+ActionMailer::Base.delivery_method = :smtp
+ActionMailer::Base.smtp_settings = {
+ :address  => "smtp.sendgrid.net",
+ :port  => ENV['RAILS_ENV']=='development' ? ENV['SENDGRID_TLS_PORT'] : ENV['SENDGRID_SSL_PORT'],
+ :domain => ENV['DOMAIN_NAME'],
+ :authentication => :plain,
+ :user_name => ENV['SENDGRID_USERNAME'],
+ :password => ENV['SENDGRID_PASSWORD'],
+ :enable_starttls_auto => true
+}
+ActionMailer::Base.raise_delivery_errors = true
 
 ActionMailer::Base.default_content_type = "text/html"
 

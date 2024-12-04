@@ -6,8 +6,8 @@ development:
   port: 3306
   timeout: 10000
   encoding: utf8
-  username: root
-  password: 12345678
+  username: <%= ENV['DB_USERNAME'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
   host: mysql
 
 # Warning: The database defined as "test" will be erased and
@@ -24,6 +24,6 @@ production:
   port: 3306
   timeout: 5000
   encoding: utf8
-  username: root
-  password: 12345678
+  username: <%= ENV['DB_USERNAME'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
   host: mysql
