@@ -15,9 +15,11 @@
 			<img src="/images/arrow.gif" alt=".." width="5" height="9" /><a href="#" class="lnk_helpbox" id="lnk_help"><%=t 'Breadcrumbs.help'%></a>
 		</div>
 	  </div>
-      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="525" height="10" /></div>
+      <div class="note_inf_orange2"><img src="/images/down-orange2.jpg" alt=".." width="543" height="10" /></div>
     </div>
-    <div class="content_yellow2">
+    <div class="content_yellow2_no_pading">
+    <div class="space_small"></div>
+    <div class="note_yellow2">
       <table width="100" border="0">
         <tr>  
           <td colspan="3" align="center"><strong><%=t 'section.Decision_Style.txt_decision_style_car_question' %></strong></td>
@@ -324,6 +326,9 @@
         </tr>
       </table>
       </div>
+      <div class="note_inf_yellow2"></div>
+    <div class="space_small"></div>
+    </div>
     <div id="endcontent_orange2">
     	<div class="nav_buttons_bottom">
 			<a href="<%=new_lsd_favoriteactivity_path%>"><img src="/images/<%=session[:locale]%>/button_nav_back.gif" alt="<%=t 'navigation.back' %>" title="<%=t 'navigation.back_title' %>" /></a><a href="#" onclick="$('#comeback').val(1);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a><a href="#" onclick="$('#comeback').val(0);$('#new_lsd_decisionstyle').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_next.gif" alt="<%=t 'navigation.next' %>" title="<%=t 'navigation.next_title' %>" /></a>
