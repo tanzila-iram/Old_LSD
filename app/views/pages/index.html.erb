@@ -40,11 +40,11 @@
 		});
 		// decision button for homepage
 		$('#decision_btn_h, #img_decison_trigger').bind('mousedown', function() {
-			$('#decision_btn_h').attr('src','/images/decision_btn_pressed_home.jpg');
+			$('#decision_btn_h').attr('src','/images/<%=@images_lang%>/decision_btn_pressed.jpg');
 		}).bind('mouseup', function() {
-			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+			$('#decision_btn_h').attr('src','/images/<%=@images_lang%>/decision_btn_normal.jpg');
 		}).bind('mouseout', function() {
-			$('#decision_btn_h').attr('src','/images/decision_btn_normal_home.jpg');
+			$('#decision_btn_h').attr('src','/images/<%=@images_lang%>/decision_btn_normal.jpg');
 		});
 		//$('#video').flashembed({src: 'video/video.swf', wmode: 'transparent', width: 281, height: 202});
 
@@ -134,7 +134,8 @@
   <td valign="top">
 		<div id="sidebar_home">
 			<a href="<%=(session[:user_id].nil?) ? new_lsd_user_path : new_lsd_decision_path %>">
-			<img id="decision_btn_h" src="/images/decision_btn_normal_home.jpg" alt="decision button" border="0" /><img src="/images/decision_btn_pressed_home.jpg" style="display:none;" alt="decision button-pressed" border="0" />
+				<img id="decision_btn_h" src="/images/<%=@images_lang%>/decision_btn_normal.jpg" alt="decision button" border="0" />
+				<img src="/images/<%=@images_lang%>/decision_btn_pressed.jpg" style="display:none;" alt="decision button-pressed" border="0" />
 			</a>
 		</div>
 </td>
