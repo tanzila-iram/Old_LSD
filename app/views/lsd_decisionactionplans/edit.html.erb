@@ -18,19 +18,19 @@
 	  </div>
       <div id="endcontent_orange"><img src="/images/down-orange.jpg" alt=".." /></div>
     </div>
-   
+
     <div class="note_yellow_title3">
       <table width="732" border="0" cellspacing="2" cellpadding="0" align="left">
         <tr>
-          <td>&nbsp;</td>		  
+          <td>&nbsp;</td>
 		  <td width="75" align="center"><input type="button" name="button2" id="lnk_tip" class="button_print" value="<%=t 'navigation.btn_email'%>" /></td>
-          <td width="75"><input type="button" name="button3" class="button_print" value="<%=t 'navigation.btn_print'%>" /></td>
+          <td width="75"><input type="button" name="button3" class="button_print" value="<%=t 'navigation.btn_print'%>"  onClick="window.print();" /></td>
         </tr>
       </table>
         </div>
-     
-   
-<% form_for(@lsd_decisionactionplans) do |f| %>		
+				
+
+<% form_for(@lsd_decisionactionplans) do |f| %>
 <%= hidden_field_tag :comeback, "0" %>
     <div class="note_yellow">
      <strong><%=t 'section.Action_Plan.txt_date_time' %>: </strong><%=@decisionCreateDate%><br />
@@ -48,8 +48,8 @@
 				<td width="12" class="dpiv_separator"></td>
 				<td><img src="/images/top-yellow7-b.jpg" width="125" height="9" /></td>
 				<td width="12" class="dpiv_separator"></td>
-				<td width="134"><img src="/images/top-yellow7-b.jpg" width="134" height="9" /></td>				
-          </tr>				
+				<td width="134"><img src="/images/top-yellow7-b.jpg" width="134" height="9" /></td>
+          </tr>
               <tr>
               	<td><strong><%=t 'section.Action_Plan.txt_what_next' %></strong></td>
 				<td class="dpiv_separator"></td>
@@ -108,7 +108,7 @@
     </div>
     <div class="space"></div>
 </div>
-  
+
   <div id="endcontent_yellow">
     <div class="nav_buttons_bottom">
 	    <%=link_to image_tag("/images/#{session[:locale]}/button_nav_back.gif", "alt"=>(t 'navigation.back'), "title"=>(t 'navigation.back_title')), lsd_decisions_path %><a href="#" onclick="$('#comeback').val(0);$('#edit_lsd_decisionactionplan_<%=@lsd_decisionactionplans.id%>').trigger('submit');return false;"><img src="/images/<%=session[:locale]%>/button_nav_save_rr.gif" alt="<%=t 'navigation.come_back_later' %>" title="<%=t 'navigation.back_later_title' %>" /></a>
@@ -121,19 +121,19 @@
   <script type="text/javascript">
 	$(document).ready(function() {
 		$('#errorExplanation').append($("<div style='text-align: center'><input type='button' value='OK' class='jqmClose' /></div>"));
-		$('#errorExplanation').jqmShow();		
+		$('#errorExplanation').jqmShow();
 	});
   </script>
-  <% end %>  
-  
+  <% end %>
+
 <script type="text/javascript">
 	$(document).ready(function() {
-		$('.background154, .background600, .whitetextbg').corners();		
-		$('#endcontent_yellow').corners("bottom 9px");	
+		$('.background154, .background600, .whitetextbg').corners();
+		$('#endcontent_yellow').corners("bottom 9px");
 
 		//CODE FOR ACTION PLAN EMAIL
 		var emailclosed = true;
-		$('#emaildialog').jqDrag('.jqDrag').jqm({ 
+		$('#emaildialog').jqDrag('.jqDrag').jqm({
 			overlay: 0,
 			onShow: function(t) {
 				tbpos = $('#lnk_tip').offset();
@@ -143,9 +143,9 @@
 				emailclosed = !emailclosed;
 			},
 			onHide: function(t) {
-				t.w.fadeOut("slow", function() { if(t.o) t.o.remove(); }); 
+				t.w.fadeOut("slow", function() { if(t.o) t.o.remove(); });
 				emailclosed = !emailclosed;
-			} 
+			}
 		});
 		$('#lnk_tip').click(function() {
 			if(emailclosed) {
