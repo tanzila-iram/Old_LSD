@@ -12,6 +12,9 @@ body {
 	color: #454b5a;
 
 }
+textarea{
+	resize: none;
+}
 .jqmnContent {
 	/*text-align: justify;*/
 	border-top:1px;
@@ -4932,4 +4935,3 @@ h3.title-home2{
 	width: 16px;
 	color: aqua; /* This works with SVG files to change their color */
   }
-  
