@@ -58,7 +58,15 @@ class LsdDecisionscorefactorsController < ApplicationController
         #uri = nil
         if !uri.nil?
           @gsearch = Net::HTTP.get(URI.parse("http://ajax.googleapis.com/ajax/services/search/web?v=1.0&q=#{@decisionName.gsub(' ','%20').gsub('¿','')}")) #&callback=foo&context=bar
-          @gsearchYAML = ActiveSupport::JSON.decode( @gsearch )
+          begin
+            # Check if @gsearch is a valid JSON object
+            valid_json = JSON.parse(@gsearch)
+            decoded = ActiveSupport::JSON.decode(@gsearch)
+            @gsearchYAML = decoded.presence || { 'responseData' => { 'results' => [] } }
+          rescue JSON::ParserError, TypeError
+            # Send the empty response
+            @gsearchYAML = { 'responseData' => { 'results' => [] } }
+          end
         end
       else # se hace la busqueda usando los patrones establecidos en checklisttranslation (patterns)
         patron_google = LsdChecklist.google(checklistId, session[:locale])
@@ -289,7 +297,6 @@ class LsdDecisionscorefactorsController < ApplicationController
   # PUT /lsd_decisionscorefactors/1
   # PUT /lsd_decisionscorefactors/1.xml
   def update
-    
     @factorsArray = Array.new
     @factorsArray = params[:factors].split("|")  #come by _|id|id|id
 
