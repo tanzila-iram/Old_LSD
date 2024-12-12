@@ -58,7 +58,7 @@
                           <input id="lsd_simoncomments_sc_publicname" name="lsd_simoncomments[sc_publicname]" value="<%= session[:user_publicname].nil? ? session[:user_login] : session[:user_publicname] %>" type="hidden" />
                           <% end %>
                           <input id="lsd_simoncomments_lsd_users_id" name="lsd_simoncomments[lsd_users_id]" value="<%= !session[:user_id].nil? ? session[:user_id] : 0 %>" type="hidden" />
-                          <textarea id="lsd_simoncomments_sc_message" name="lsd_simoncomments[sc_message]" cols="40" rows="2"></textarea>
+                          <textarea id="lsd_simoncomments_sc_message" class="emailmsg lsd_decisioncomments" name="lsd_simoncomments[sc_message]" cols="40" rows="2"></textarea>
                         </td>
                       </tr>
                       <tr>

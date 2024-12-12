@@ -89,53 +89,63 @@
     </div>
     <div class="space_small"></div>
 
-    <div class="note_yellow2">
-      <table width="513" border="0">
-        <tr>
-          <td align="left" valign="top">
-            <% if @pt.nil? %>
-              <% noemail += 1 %>
-              <%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>
-            <% else %>
-              <% if @pt.pt_tieparams.to_s != "foo" %>
-                <% noemail += 1 %>
-                <%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>
-              <% else %>
-                <strong><%= t 'section.Personality.txt_inbox_dominant' %></strong>: <%= t "section.Personality.#{@pt.pt_dominanttype}" %><br />
-                <div class="pt_featureslist">
-                  <% @typedetails.each do |key, value| %>
-                    <% if key == @actualPersonality_dominant.to_s %>
-                      <% value.each do |typedetail| %>
-                        <%= t "section.Personality.#{typedetail}" %>, 
-                      <% end %>
-                    <% end %>
+   <div class="note_yellow2">
+  <table width="513" border="0">
+    <tr>
+      <td align="left" valign="top">
+        <% if @pt.nil? %>
+          <% noemail += 1 %>
+          <%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>
+        <% else %>
+          <% if @pt.pt_tieparams.to_s != "foo" %>
+            <% noemail += 1 %>
+            <%= link_to "#{t 'section.Personality.lnk_complete_my_personality_type'}", @personality_link %>
+          <% else %>
+            <strong><%= t 'section.Personality.txt_inbox_dominant' %></strong>: <%= t "section.Personality.#{@pt.pt_dominanttype}" %><br />
+            <div class="pt_featureslist">
+              <% @typedetails.each do |key, value| %>
+                <% if key == @actualPersonality_dominant.to_s %>
+                  <% value.each do |typedetail| %>
+                    <%= t "section.Personality.#{typedetail}" %>, 
                   <% end %>
-                </div>
-                <strong><%= t 'section.Personality.txt_inbox_alternative' %></strong>: <%= t "section.Personality.#{@pt.pt_alternativetype}" %><br />
-                <div class="pt_featureslist">
-                  <% @typedetails.each do |key, value| %>
-                    <% if key == @actualPersonality_alternative.to_s %>
-                      <% value.each do |typedetail| %>
-                        <%= t "section.Personality.#{typedetail}" %>, 
-                      <% end %>
-                    <% end %>
-                  <% end %>
-                </div>
-                <%= link_to "#{t 'navigation.update'}", @personality_link %>
+                <% end %>
               <% end %>
-            <% end %>
-          </td>
-          <td width="80" align="right" valign="top">
-            <% dominant_type = @pt.try(:pt_dominanttype) || 'default' %>
-            <img src="/images/icon-small-<%= h(dominant_type) %>.gif" width="71" height="71" />
-          </td>
-          <td width="80" align="right" valign="top">
-            <% alternative_type = @pt.try(:pt_alternativetype) || 'default' %>
-            <img src="/images/icon-small-<%= h(alternative_type) %>.gif" alt=".." width="71" height="71" />
-          </td>
-        </tr>
-      </table>
-    </div>
+            </div>
+            <strong><%= t 'section.Personality.txt_inbox_alternative' %></strong>: <%= t "section.Personality.#{@pt.pt_alternativetype}" %><br />
+            <div class="pt_featureslist">
+              <% @typedetails.each do |key, value| %>
+                <% if key == @actualPersonality_alternative.to_s %>
+                  <% value.each do |typedetail| %>
+                    <%= t "section.Personality.#{typedetail}" %>, 
+                  <% end %>
+                <% end %>
+              <% end %>
+            </div>
+            <%= link_to "#{t 'navigation.update'}", @personality_link %>
+          <% end %>
+        <% end %>
+      </td>
+      <td width="80" align="right" valign="top">
+        <% dominant_type = @pt && @pt.pt_dominanttype ? @pt.pt_dominanttype : 'default' %>
+        <% dominant_image_path = "/images/icon-small-#{h(dominant_type)}.gif" %>
+        <% if File.exist?("#{Rails.root}/public#{dominant_image_path}") %>
+          <%= image_tag dominant_image_path, :width => "71", :height => "71" %>
+        <% else %>
+          <%= image_tag '/images/placeholder1.png', :style=> "border-radius: 6px;", :width => "71", :height => "71" %>
+        <% end %>
+      </td>
+      <td width="80" align="right" valign="top">
+        <% alternative_type = @pt && @pt.pt_alternativetype ? @pt.pt_alternativetype : 'default' %>
+        <% alternative_image_path = "/images/icon-small-#{h(alternative_type)}.gif" %>
+        <% if File.exist?("#{Rails.root}/public#{alternative_image_path}") %>
+          <%= image_tag alternative_image_path, :width => "71", :height => "71" %>
+        <% else %>
+          <%= image_tag '/images/placeholder1.png', :style=> "border-radius: 6px;", :width => "71", :height => "71" %>
+        <% end %>
+      </td>
+    </tr>
+  </table>
+</div>
     <div class="note_inf_yellow2">
       <img src="/images/down-yellow2.jpg" alt=".." width="543" height="10" />
     </div>

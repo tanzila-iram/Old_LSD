@@ -27,10 +27,10 @@
   //<!--
   $(document).ready(function() {
     var icoleft = 20; // positioning fix for padding
-    var defvals = new Array("<%=t 'Emailer.txt_lbl_send_email_from'%>", "<%=t 'Emailer.txt_lbl_send_email_to'%>", "<%=t 'Emailer.txt_lbl_send_email_message'%>", "<%=t 'section.Recommend_Simon.txt_write_introduction'%>");	
+    var defvals = new Array("<%=t 'Emailer.txt_lbl_send_email_from'%>", "<%=t 'Emailer.txt_lbl_send_email_to'%>", "<%=t 'Emailer.txt_lbl_send_email_message'%>", "<%=t 'section.Recommend_Simon.txt_write_introduction'%>");
 
     var hpclosed = true;
-    $('#helpdialog').jqDrag('.jqDrag').jqm({ 
+    $('#helpdialog').jqDrag('.jqDrag').jqm({
       overlay: 0,
       onShow: function(h) {
         /* callback executed when a trigger click. Show notice */
@@ -41,9 +41,9 @@
       },
       onHide: function(h) {
         /* callback executed on window hide. Hide notice, overlay. */
-        h.w.slideUp("slow",function() { if(h.o) h.o.remove(); }); 
+        h.w.slideUp("slow",function() { if(h.o) h.o.remove(); });
         hpclosed = !hpclosed;
-      } 
+      }
     });
     $('#lnk_help').click(function() {
       if(hpclosed) {
@@ -53,7 +53,7 @@
       }
       return false;
     });
-    
+
     /** email form **/
     $('.emailfrom').val(defvals[0]).focus(function() {
       if(this.value == defvals[0]) {
@@ -98,7 +98,7 @@
       }
       if ($('#new_lsd_emailer .emailto').val() != defvals[1]) {
         em2ch = $('#new_lsd_emailer .emailto').val().split(/\,\s*/);
-        
+
         for( i=0; i<em2ch.length; i++ ) {
           em2ch[i] = $.trim(em2ch[i]);
           if (em2ch[i] != "") {
@@ -107,7 +107,7 @@
               return false;
             }
           }
-        } 
+        }
       } else {
         alert("<%=t 'Alerts.txt_min_1_recipient' %>");
         return false;
@@ -118,7 +118,7 @@
         $('#emailmsg').val($('#fk_emailmsg').html());
       return true;
     });
-    
+
     /** recommend email form validation **/
     $('#new_lsd_emailer_recommend').submit(function() {
       epat = /^[a-z][a-z0-9\.\_\-]*@[a-z][a-z0-9\-\_]*(\.[a-z]+)+$/i
@@ -132,7 +132,7 @@
       }
       if ($('#new_lsd_emailer_recommend .emailto').val() != defvals[1]) {
         em2ch = $('#new_lsd_emailer_recommend .emailto').val().split(/\,\s*/);
-        
+
         for( i=0; i<em2ch.length; i++ ) {
           em2ch[i] = $.trim(em2ch[i]);
           if (em2ch[i] != "") {
@@ -141,7 +141,7 @@
               return false;
             }
           }
-        } 
+        }
       } else {
         alert("<%=t 'Alerts.txt_min_1_recipient' %>");
         return false;
@@ -150,15 +150,15 @@
       return true;
     });
 
-    $('#errorExplanation').jqm({ 
+    $('#errorExplanation').jqm({
       overlay: 70,
       modal: true,
       onShow: function(h) {
           h.w.fadeIn('normal');
       },
       onHide: function(h) {
-        h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); }); 
-      } 
+        h.w.fadeOut("slow",function() { if(h.o) h.o.remove(); });
+      }
     });
     $('.with_tooltip').cluetip({
       splitTitle:"|",
@@ -169,7 +169,7 @@
       leftOffset: 10,
       topOffset: 10
     });
-    
+
     $('#username').focus(function (){
       this.select();
     });
@@ -178,13 +178,13 @@
 </script>
 </head>
 <body>
-	
+
 <% if (!@selected_simon_says.nil? && @selected_simon_says==1) %>
 	<%= yield  %>
-	
+
 <% else %>
 
-<% if(session[:user_id].nil?) %>  
+<% if(session[:user_id].nil?) %>
   <div id="loginbox">
   	<div id="loginbox-top"></div>
   	<div id="loginbox-middle">
@@ -199,12 +199,12 @@
 		<% end #end form %>
 		<div id="search"><%=link_to "#{t 'topbar.register'}", new_lsd_user_path %> &nbsp;/&nbsp; <%=link_to "#{t 'topbar.forgot_password'}", lsd_users_path+"/show/forgotpassword" %>
 		</div>
-		<a id="lnk_clgbox" href="#" onclick="void(close_loginbox());"><%=t 'topbar.close_login'%>&nbsp;&nbsp;<img src="/images/icon_close.gif" alt="" /></a>	
+		<a id="lnk_clgbox" href="#" onclick="void(close_loginbox());"><%=t 'topbar.close_login'%>&nbsp;&nbsp;<img src="/images/icon_close.gif" alt="" /></a>
 	</div>
   	<div id="loginbox-bottom"></div>
   </div>
-<% end %>	
-<div id="smsg"><strong><%=t 'section.SimonBubble.simonsays'%></strong></div>	
+<% end %>
+<div id="smsg"><strong><%=t 'section.SimonBubble.simonsays'%></strong></div>
 
 <div id="head">
   <div id="language">
@@ -285,7 +285,7 @@
   <div id="simon">
     <img src="/images/simon.gif" alt="<%= t 'section.app_name' %>" name="simon_icon" width="151" height="154" id="simon_icon" title="Simon" />
   </div>
-  
+
   <div id="header_left">
     <div id="logo">
       <a href="/">
@@ -313,7 +313,7 @@
   <% end %>
 </div>
 <div id="submenucontent">
-  <a href="/"><%=t 'Breadcrumbs.home'%></a> 
+  <a href="/"><%=t 'Breadcrumbs.home'%></a>
   <img src="/images/arrow.gif" alt=".." width="5" height="9" />
   <%= @breadcrumb %>
 </div>
@@ -321,7 +321,7 @@
 <div id="content_internal">
   <div id="menu_left">
     <p class="title_menuleft"><%= t 'section.where_you_are' %></p>
-    
+
     <div class="main_menu">
       <ul>
         <% if !session[:user_decisionNavigation][0].nil? && session[:user_decisionNavigation][0] == 1 %>
@@ -382,36 +382,36 @@
       </div>
     <% end %>
 
-    <% if @hidden_tools["hide_lifematch"] == 0 && session[:user_decisionNavigation][6] == 1 && session[:user_decisionNewTools][0] == 0 %>  
+    <% if @hidden_tools["hide_lifematch"] == 0 && session[:user_decisionNavigation][6] == 1 && session[:user_decisionNewTools][0] == 0 %>
       <div class="main_menu">
         <ul>
           <li class="lititle"><%= t 'section.Select_Tool.lnk_life_match_menu' %></li>
-          <% if session[:user_decisionNavigation][6] == 1 %>  
+          <% if session[:user_decisionNavigation][6] == 1 %>
             <li class="limenutitle">
               <a href="<%= new_lsd_decisionmatchgoal_path %>">
                 <%= t 'section.Match_Goals.lnk_match_goals_menu' %>
               </a>
-            </li>    
+            </li>
           <% end %>
-          <% if session[:user_decisionNavigation][7] == 1 %>  
+          <% if session[:user_decisionNavigation][7] == 1 %>
             <li class="limenutitle">
               <a href="<%= new_lsd_decisionmatchsituation_path %>">
                 <%= t 'section.Match_Situations.lnk_match_situations_menu' %>
               </a>
             </li>
           <% end %>
-          <% if session[:user_decisionNavigation][8] == 1 %>  
+          <% if session[:user_decisionNavigation][8] == 1 %>
             <li class="limenutitle">
               <a href="<%= new_lsd_decisionmatchpersonality_path %>">
                 <%= t 'section.Match_Personality.lnk_match_personality_menu' %>
               </a>
             </li>
           <% end %>
-          <% if session[:user_decisionNavigation][9] == 1 %>  
+          <% if session[:user_decisionNavigation][9] == 1 %>
             <li class="limenutitle">
               <a href="<%= new_lsd_decisionmatchactivity_path %>">
                 <%= t 'section.Match_Activities.lnk_match_activities_menu' %>
-              </a> 
+              </a>
             </li>
           <% end %>
         </ul>
@@ -430,7 +430,7 @@
       </div>
     <% end %>
 
-    <% if session[:user_decisionNavigation][11] == 1 && session[:user_decisionNewTools][0] == 0 && session[:user_decisionNewTools][1] == 0 && session[:user_decisionNewTools][2] == 0 %>  
+    <% if session[:user_decisionNavigation][11] == 1 && session[:user_decisionNewTools][0] == 0 && session[:user_decisionNewTools][1] == 0 && session[:user_decisionNewTools][2] == 0 %>
       <div class="main_menu">
         <ul>
           <li>
@@ -442,7 +442,7 @@
       </div>
     <% end %>
 
-    <% if session[:user_decisionNavigation][12] == 1 && session[:user_decisionNewTools][0] == 0 && session[:user_decisionNewTools][1] == 0 && session[:user_decisionNewTools][2] == 0 %>  
+    <% if session[:user_decisionNavigation][12] == 1 && session[:user_decisionNewTools][0] == 0 && session[:user_decisionNewTools][1] == 0 && session[:user_decisionNewTools][2] == 0 %>
       <div class="main_menu">
         <ul>
           <li>
@@ -459,7 +459,7 @@
   </div>
   <%= yield %>
 </div>
-<div id="footer">	
+<div id="footer">
   <div id="footer_menu">
     <ul class="list">
       <li class="title-list"><%= t 'topbar.about' %></li>
@@ -505,16 +505,12 @@
   <p></p>
 </div>
 
-<div id="helpdialog" class="jqmNotice" style="display:none;">
-  <div class="jqmnTitle" style="display: flex; justify-content: space-between; align-items: center;">
-    <div style="display: flex; align-items: center;">
-      <h3 style="margin-right: 10px;">Help</h3>
-    </div>
-    <img src="/images/close_icon.png" alt="close" id="helpCloseBtn" style="cursor: pointer;" />
-  </div>
-  <div class="jqmnContent">
-    <p><%= t 'Helpdialog.decision_process' %></p>
-  </div>
+<div id="helpdialog" class="jqmNotice" style="display:none">
+	<div class="jqmnTitle jqDrag"><h3><%=t 'Helpdialog.help' %></h3></div>
+	<div class="jqmnContent">
+		<p><%=t 'Helpdialog.decision_process' %></p>
+	</div>
+	<img src="/images/close_icon.png" alt="close" class="jqmClose" />
 </div>
 
 <div id="emaildialog" class="jqmNotice" style="display:none">
@@ -524,7 +520,7 @@
   <div class="jqmnContent">
     <p>
       <% form_tag "/lsd_emailer/decisionsummary/new", :id => "new_lsd_emailer", :class => "new_lsd_emailer", :action => "decisionsummary", :method => :post do %>
-        <input type="hidden" id="fk_fld" />   	
+        <input type="hidden" id="fk_fld" />
         <table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
           <tr>
             <td valign="middle">
@@ -538,9 +534,9 @@
               <%= t 'Emailer.txt_lbl_send_email_to' %><br />
               <input name="email[to]" type="text" id="emailto" class="required emailto" value="" style="width: 211px;font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
             </td>
-          </tr>		        
+          </tr>
           <tr>
-            <td colspan="2" align="left">		          	
+            <td colspan="2" align="left">
               <%= t 'Emailer.txt_lbl_send_email_message' %><br />
               <textarea name="email[fkmsg]" id="fk_emailmsg" class="emailmsg lsd_decisioncomments" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"></textarea>
               <input type="hidden" name="email[message]" id="emailmsg" value="" />
@@ -550,10 +546,10 @@
             <td>
               <input id="btn_sendsummary" type="submit" name="button2" class="button_send_green" value="<%= t 'navigation.btn_send' %>" />
             </td>
-          </tr>				
+          </tr>
         </table>
-      <% end %>				
-    </p>	
+      <% end %>
+    </p>
   </div>
   <img src="/images/close_icon.png" alt="close" class="jqmClose" />
 </div>
@@ -565,7 +561,7 @@
   <div class="jqmnContent">
     <p>
       <% form_tag "/lsd_emailer/recommendsimon/new", :id => "new_lsd_emailer_recommend", :class => "new_lsd_emailer", :action => "recommendsimon", :method => :post do %>
-        <input type="hidden" id="fk_fld" />   	
+        <input type="hidden" id="fk_fld" />
         <table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
           <tr>
             <td valign="middle">
@@ -579,9 +575,9 @@
               <%= t 'Emailer.txt_lbl_send_email_to' %><br />
               <input name="email[to]" type="text" id="emailto_recommend" class="required emailto" value="" style="width: 211px; font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
             </td>
-          </tr>		        
+          </tr>
           <tr>
-            <td colspan="2" align="left">		          	
+            <td colspan="2" align="left">
               <%= t 'Emailer.txt_lbl_send_email_message' %><br />
               <textarea name="email[fkmsg]" id="fk_emailmsg_recommend" class="emailmsg lsd_decisioncomments" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"><%= t 'section.Recommend_Simon.txt_write_introduction' %></textarea>
               <input type="hidden" name="email[message]" id="emailmsg_recommend" value="<%= t 'section.Recommend_Simon.txt_write_introduction' %>" />
@@ -591,10 +587,10 @@
             <td>
               <input id="btn_sendrecommend" type="submit" name="button2" class="button_send_green" value="<%= t 'navigation.btn_send' %>" />
             </td>
-          </tr>				
+          </tr>
         </table>
-      <% end %>				
-    </p>	
+      <% end %>
+    </p>
   </div>
   <img src="/images/close_icon.png" alt="close" class="jqmClose" />
 </div>
@@ -612,12 +608,12 @@
     $('#submenucontent').hide();
     $('#headcontent').hide();
     $('#menuorange').hide();
-    $('.button_back').hide();		
+    $('.button_back').hide();
     $('#footer').hide();
     $('.nav_buttons').hide();
     $('#endcontent_yellow').hide();
-    $('#content_internal, body').css('width', '715px');	
-  });		
+    $('#content_internal, body').css('width', '715px');
+  });
   </script>
 <% end %>
 
@@ -627,11 +623,11 @@
     <div class="jqmnContent">
       <p>
         <%  form_tag "/lsd_emailer/genericemail/new", :id=>"new_lsd_generic_email", :class=>"new_lsd_generic_email", :action=>"genericemail", :method=> :post do %>
-        <input type="hidden" id="fk_fld" />   	
+        <input type="hidden" id="fk_fld" />
         <table width="200" border="0" align="center" cellpadding="2" cellspacing="0">
               <tr>
             <td valign="middle">
-                  <%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />					
+                  <%=t 'Emailer.txt_lbl_send_email_from'%><%=t 'Emailer.email_from_name'%><br />
             <%=t 'Emailer.txt_lbl_send_email_subject_form'%><%=session[:user_publicname]+ " "+(t "bottombar.txt_generic_email_subject")%><br />
             </td>
               </tr>
@@ -640,8 +636,8 @@
                   <%=t 'Emailer.txt_lbl_send_email_to'%><br />
                   <input name="email[to]" type="text" id="gemail_to" class="emailto" value="" style="width: 211px; font-family: Arial, Helvetica, sans-serif; font-size:11px;" />
             </td>
-              </tr>		        
-                <td colspan="2" align="left">		          	
+              </tr>
+                <td colspan="2" align="left">
               <%=t 'Emailer.txt_lbl_send_email_message'%><br />
                   <textarea name="email[msg]" id="gemail_msg" class="emailmsg lsd_decisioncomments" style="width: 211px;height: 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11px;" rows="3"></textarea>
             </td>
@@ -650,10 +646,10 @@
                 <td>
                   <input id="btn_gemail" type="button" name="button2" class="button_send_green" value="<%=t 'navigation.btn_send'%>" onclick="sendgEmail('<%='/lsd_emailer/sendgemail/new'%>', '<%=t 'Alerts.txt_min_1_recipient'%>', '<%=t 'Alerts.txt_provide_valid_emails'%>', '<%=t 'bottombar.txt_msg_email_ok'%>' )" />
             </td>
-              </tr>				
+              </tr>
         </table>
-            <% end %>				
-      </p>	
+            <% end %>
+      </p>
     </div>
     <img src="/images/close_icon.png" alt="close" class="jqmClose" />
   </div>
